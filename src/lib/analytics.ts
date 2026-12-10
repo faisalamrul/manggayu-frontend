@@ -113,7 +113,9 @@ export function pushDataLayerEvent(
 ): boolean {
   const queue =
     target ??
-    (typeof window !== 'undefined' ? (window.dataLayer ??= []) : null);
+    (typeof window !== 'undefined' && Array.isArray(window.dataLayer)
+      ? window.dataLayer
+      : null);
   if (!queue) return false;
   queue.push({ ...event });
   return true;

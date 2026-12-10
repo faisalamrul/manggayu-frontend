@@ -19,10 +19,25 @@ const DEFAULT_CTA: HeaderCta = {
 const {
   homeHref = '#a-top',
   logoSrc = defaultLogo,
-  logoAlt = 'Logo Website',
+  logoAlt = 'Logo Manggayu',
   navItems = DEFAULT_NAV_ITEMS,
   cta = DEFAULT_CTA,
 } = Astro.props;
+
+function trackAttrs(
+  item: { label: string; href: string },
+  location: 'desktop' | 'mobile',
+  kind: 'nav' | 'cta',
+) {
+  return {
+    'data-header-track': true,
+    'data-track-label': item.label,
+    'data-track-href': item.href,
+    'data-track-location': location,
+    'data-track-kind': kind,
+    ...(location === 'mobile' ? { 'data-mobile-nav-link': true } : {}),
+  };
+}
 ---
 
 <header class="sticky top-0 z-30 bg-warm-cream/90 backdrop-blur border-b border-forest-green/10">
@@ -34,26 +49,14 @@ const {
     <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-6 text-sm font-medium">
       {
         navItems.map((item) => (
-          <a
-            href={item.href}
-            data-header-track
-            data-track-label={item.label}
-            data-track-href={item.href}
-            data-track-location="desktop"
-            data-track-kind="nav"
-            class="hover:text-terracotta transition"
-          >
+          <a href={item.href} {...trackAttrs(item, 'desktop', 'nav')} class="hover:text-terracotta transition">
             {item.label}
           </a>
         ))
       }
       <a
         href={cta.href}
-        data-header-track
-        data-track-label={cta.label}
-        data-track-href={cta.href}
-        data-track-location="desktop"
-        data-track-kind="cta"
+        {...trackAttrs(cta, 'desktop', 'cta')}
         class="hover:bg-forest-green hover:text-white px-6 py-2 rounded-full border border-[#8ba091] text-forest-green font-semibold text-sm hover:opacity-90 transition"
       >
         {cta.label}
@@ -100,12 +103,7 @@ const {
       navItems.map((item) => (
         <a
           href={item.href}
-          data-mobile-nav-link
-          data-header-track
-          data-track-label={item.label}
-          data-track-href={item.href}
-          data-track-location="mobile"
-          data-track-kind="nav"
+          {...trackAttrs(item, 'mobile', 'nav')}
           class="block py-2 text-ink-dark hover:text-terracotta transition"
         >
           {item.label}
@@ -114,12 +112,7 @@ const {
     }
     <a
       href={cta.href}
-      data-mobile-nav-link
-      data-header-track
-      data-track-label={cta.label}
-      data-track-href={cta.href}
-      data-track-location="mobile"
-      data-track-kind="cta"
+      {...trackAttrs(cta, 'mobile', 'cta')}
       class="block text-center px-6 py-2.5 rounded-full border border-[#8ba091] text-forest-green font-semibold text-sm hover:bg-forest-green hover:text-white transition"
     >
       {cta.label}

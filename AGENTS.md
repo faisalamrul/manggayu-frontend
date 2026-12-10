@@ -2,7 +2,7 @@
 
 ### Issue tracker
 
-Issues and specs are tracked as local markdown files under `.scratch/`. See `docs/agents/issue-tracker.md`.
+Issues and specs live as GitHub issues in `faisalamrul/manggayu-frontend` (via `gh` CLI). See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 

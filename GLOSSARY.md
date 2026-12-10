@@ -21,5 +21,5 @@ A specific purchasable option of a **Product** defined by size, weight, or pack 
 _Avoid_: Option, SKU, size
 
 **Order Inquiry**:
-A pre-filled purchase request initiated by a visitor toward an external sales channel (WhatsApp or marketplace) for a specific **Product** and **Variant**.
+A pre-filled purchase or store inquiry initiated by a visitor toward an external sales channel (WhatsApp or marketplace), optionally targeting a specific **Product** and **Variant**.
 _Avoid_: Checkout, cart, transaction

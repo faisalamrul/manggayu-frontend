@@ -8,12 +8,12 @@
     "tagline": "Sari mangga gedong gincu Indramayu murni tanpa pemanis buatan.",
     "description": "Diperas dari mangga matang pohon pilihan petani Indramayu, menghasilkan rasa manis-segar alami dengan aroma khas.",
     "shelfLife": "7 hari (chiller)",
-    "accent": "#EAA023",
+    "accent": "mango",
     "variants": [
       { "label": "250ml Botol", "priceIDR": 18000, "inStock": true },
       { "label": "500ml Botol", "priceIDR": 32000, "inStock": true }
     ],
-    "image_url":"/images/manisan.jpeg"
+    "imageKey": "manisan"
   },
   {
     "id": "prod-2",
@@ -23,12 +23,12 @@
     "tagline": "Renyah alami dengan teknologi vacuum frying, tanpa tepung tambahan.",
     "description": "Irisan mangga asli yang dikeringkan pada suhu rendah agar warna keemasan, nutrisi, dan rasa manis-asam alaminya tetap terjaga.",
     "shelfLife": "3 bulan suhu ruang",
-    "accent": "#2E5A44",
+    "accent": "forest",
     "variants": [
       { "label": "100g Pouch", "priceIDR": 28000, "inStock": true },
       { "label": "200g Pouch", "priceIDR": 52000, "inStock": true }
     ],
-    "image_url":"/images/manisan.jpeg"
+    "imageKey": "manisan"
   },
   {
     "id": "prod-3",
@@ -38,12 +38,12 @@
     "tagline": "Kulit pie renyah berpadu isian selai mangga lembut legit.",
     "description": "Oleh-oleh favorit keluarga dengan tekstur crust mentega yang rapuh di luar dan selai mangga gedong gincu di dalam.",
     "shelfLife": "10 hari suhu ruang",
-    "accent": "#A0522D",
+    "accent": "terracotta",
     "variants": [
       { "label": "Isi 4 pcs", "priceIDR": 38000, "inStock": true },
       { "label": "Isi 8 pcs", "priceIDR": 72000, "inStock": true }
     ],
-    "image_url":"/images/manisan.jpeg"
+    "imageKey": "pie"
   },
   {
     "id": "prod-4",
@@ -53,11 +53,11 @@
     "tagline": "Resep warisan Indramayu dengan sentuhan kemasan modern higienis.",
     "description": "Dimasak perlahan bersama gula aren dan daging buah mangga asli, kenyal lembut tanpa lengket berlebih.",
     "shelfLife": "30 hari suhu ruang",
-    "accent": "#A0522D",
+    "accent": "terracotta",
     "variants": [
       { "label": "Box 250g", "priceIDR": 30000, "inStock": true }
     ],
-    "image_url":"/images/manisan.jpeg"
+    "imageKey": "dodol"
   },
   {
     "id": "prod-5",
@@ -67,11 +67,11 @@
     "tagline": "Potongan mangga muda-matang dalam toples kaca kedap udara.",
     "description": "Sensasi segar manis-asam-pedas ringan yang pas untuk camilan sore atau buah tangan praktis.",
     "shelfLife": "21 hari suhu ruang",
-    "accent": "#EAA023",
+    "accent": "mango",
     "variants": [
       { "label": "Jar 350g", "priceIDR": 35000, "inStock": true }
     ],
-    "image_url":"/images/manisan.jpeg"
+    "imageKey": "manisan"
   },
   {
     "id": "prod-6",
@@ -81,12 +81,12 @@
     "tagline": "Kurasi lengkap olahan mangga Indramayu dalam kotak eksklusif.",
     "description": "Cocok untuk bingkisan Lebaran, tamu kantor, atau buah tangan istimewa. Sudah termasuk kartu ucapan Manggayu.",
     "shelfLife": "Sesuai produk (10–90 hari)",
-    "accent": "#2E5A44",
+    "accent": "forest",
     "bundleItems": ["Keripik Mangga 100g", "Pie Mangga Isi 4 pcs", "Manisan Mangga Jar 350g"],
     "variants": [
       { "label": "Hampers Reguler", "priceIDR": 115000, "inStock": true },
       { "label": "Hampers Eksklusif + Minuman", "priceIDR": 145000, "inStock": true }
     ],
-    "image_url":"/images/manisan.jpeg"
+    "imageKey": "manisan"
   }
 ]
