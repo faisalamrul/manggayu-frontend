@@ -1,0 +1,24 @@
+---
+// PROTOTYPE ONLY: "Three variants of the Manggayu landing page & product carousel, switchable via ?variant=, on /prototype."
+import VariantA from '../components/prototype/VariantA.astro';
+---
+
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manggayu — UI Prototype (?variant=A|B|C)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-warm-cream antialiased">
+    <div id="proto-variant-A">
+      <VariantA />
+    </div>
+  </body>
+</html>

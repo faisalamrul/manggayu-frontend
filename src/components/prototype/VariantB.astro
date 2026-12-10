@@ -1,0 +1,163 @@
+---
+// PROTOTYPE Variant B: Carousel-First Hero & Bento Showcase
+import products from '../../data/prototype-products.json';
+
+const formatIDR = (n: number) => 'Rp ' + n.toLocaleString('id-ID');
+---
+
+<div class="bg-warm-cream text-ink-dark font-sans min-h-screen pb-24">
+  <!-- Compact Top Bar -->
+  <header class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <span class="w-9 h-9 rounded-xl bg-mango-gold text-forest-green font-serif font-bold flex items-center justify-center text-lg">M</span>
+      <div>
+        <strong class="font-serif text-lg text-forest-green block leading-none">Manggayu</strong>
+        <span class="text-[11px] text-terracotta tracking-wider uppercase">Oleh-Oleh Khas Indramayu</span>
+      </div>
+    </div>
+    <a
+      href="https://wa.me/6281234567890"
+      target="_blank"
+      rel="noopener"
+      class="px-4 py-2 rounded-xl bg-terracotta text-warm-cream text-xs sm:text-sm font-semibold"
+    >
+      WhatsApp Order
+    </a>
+  </header>
+
+  <!-- Carousel IS the Hero Above the Fold -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-2 pb-10">
+    <div class="rounded-3xl bg-forest-green text-warm-cream p-6 sm:p-10 shadow-xl relative overflow-hidden">
+      <div class="flex items-center justify-between gap-4 mb-6">
+        <span class="px-3 py-1 rounded-full bg-mango-gold text-ink-dark text-xs font-bold uppercase tracking-wider">
+          Produk Unggulan
+        </span>
+        <div class="flex gap-2">
+          <button type="button" id="b-prev" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 transition">←</button>
+          <button type="button" id="b-next" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 transition">→</button>
+        </div>
+      </div>
+
+      <div id="b-stage" class="grid md:grid-cols-12 gap-6 items-center">
+        {products.map((p, idx) => (
+          <div data-b-slide={idx} class={`md:col-span-12 grid md:grid-cols-12 gap-6 items-center ${idx === 0 ? '' : 'hidden'}`}>
+            <div class="md:col-span-7 space-y-4">
+              <p class="text-xs uppercase tracking-widest text-mango-gold font-semibold">{p.category} · {p.shelfLife}</p>
+              <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">{p.name}</h1>
+              <p class="text-sm sm:text-base text-warm-cream/85 max-w-lg">{p.tagline} {p.description}</p>
+              <div class="flex flex-wrap items-center gap-4 pt-2">
+                <span class="text-2xl font-bold text-mango-gold">{formatIDR(p.variants[0].priceIDR)}</span>
+                <a
+                  href={`https://wa.me/6281234567890?text=${encodeURIComponent(`Halo Manggayu, saya ingin pesan ${p.name}`)}`}
+                  target="_blank"
+                  rel="noopener"
+                  class="px-5 py-2.5 rounded-xl bg-mango-gold text-ink-dark font-bold text-sm hover:opacity-90 transition"
+                >
+                  Pesan Sekarang
+                </a>
+              </div>
+            </div>
+            <div class="md:col-span-5">
+              <div class="aspect-square rounded-2xl bg-warm-cream/10 border border-white/15 flex flex-col items-center justify-center p-6">
+                <span class="font-serif text-5xl font-bold text-mango-gold">0{idx + 1}</span>
+                <span class="text-xs text-warm-cream/80 mt-2">Visual {p.name}</span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Thumbnail Strip Navigation -->
+      <div class="mt-8 pt-5 border-t border-white/15 flex overflow-x-auto gap-2" style="scrollbar-width: none;">
+        {products.map((p, idx) => (
+          <button
+            type="button"
+            data-b-thumb={idx}
+            class={`shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition text-left ${
+              idx === 0 ? 'bg-mango-gold text-ink-dark' : 'bg-white/10 text-warm-cream hover:bg-white/20'
+            }`}
+          >
+            {p.name}
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento Grid Showcase & Story -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="md:col-span-2 rounded-3xl bg-white p-6 sm:p-8 border border-forest-green/10 flex flex-col justify-between">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Asal Usul</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-green mt-1">Dari Petani Kota Mangga ke Rumah Anda</h2>
+        <p class="text-sm text-ink-dark/80 mt-3 leading-relaxed">
+          Tanah pesisir Indramayu melahirkan mangga beraroma wangi dan daging tebal. Manggayu bermitra langsung dengan petani lokal untuk mengolah hasil panen terbaik menjadi oleh-oleh tahan lama.
+        </p>
+      </div>
+      <div class="mt-6 flex flex-wrap gap-2 text-xs font-semibold text-forest-green">
+        <span class="px-3 py-1 rounded-full bg-warm-cream">100% Mangga Indramayu</span>
+        <span class="px-3 py-1 rounded-full bg-warm-cream">Kemasan Modern</span>
+        <span class="px-3 py-1 rounded-full bg-warm-cream">Siap Kirim Luar Kota</span>
+      </div>
+    </div>
+
+    <div class="rounded-3xl bg-terracotta text-warm-cream p-6 sm:p-8 flex flex-col justify-between">
+      <div>
+        <span class="text-xs uppercase tracking-wider text-mango-gold font-semibold">Best Seller Gift</span>
+        <h3 class="font-serif text-2xl font-bold mt-2">Paket Hampers</h3>
+        <p class="text-sm text-warm-cream/85 mt-2">Gabungan Keripik, Pie Mangga, dan Manisan dalam kotak eksklusif.</p>
+      </div>
+      <div class="mt-6">
+        <strong class="block text-xl text-mango-gold mb-3">Mulai Rp 115.000</strong>
+        <a href="https://wa.me/6281234567890" class="inline-block w-full text-center py-2.5 rounded-xl bg-warm-cream text-terracotta font-bold text-sm">
+          Tanya Hampers
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2-Column Testimonials + FAQ -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-8 grid md:grid-cols-2 gap-6">
+    <div class="rounded-3xl bg-white p-6 border border-forest-green/10 space-y-4">
+      <h2 class="font-serif text-xl font-bold text-forest-green">Kata Pembeli</h2>
+      <blockquote class="p-4 rounded-2xl bg-warm-cream text-sm italic">
+        "Pie mangganya lembut banget dan aman sampai Jakarta!" — <strong>Rina, Jakarta</strong>
+      </blockquote>
+      <blockquote class="p-4 rounded-2xl bg-warm-cream text-sm italic">
+        "Hampers Lebaran Manggayu paling berkesan buat klien kantor." — <strong>Dimas, Bandung</strong>
+      </blockquote>
+    </div>
+    <div class="rounded-3xl bg-white p-6 border border-forest-green/10 space-y-3">
+      <h2 class="font-serif text-xl font-bold text-forest-green">FAQ Singkat</h2>
+      <details class="p-3 rounded-xl bg-warm-cream">
+        <summary class="text-sm font-semibold cursor-pointer">Tersedia di Shopee &amp; Tokopedia?</summary>
+        <p class="text-xs mt-2 text-ink-dark/80">Ya, tersedia di official store Manggayu atau langsung via WhatsApp.</p>
+      </details>
+      <details class="p-3 rounded-xl bg-warm-cream">
+        <summary class="text-sm font-semibold cursor-pointer">Berapa lama daya tahan produk?</summary>
+        <p class="text-xs mt-2 text-ink-dark/80">7 hari untuk minuman (chiller), 10–90 hari untuk pie, dodol, manisan, dan keripik.</p>
+      </details>
+    </div>
+  </section>
+</div>
+
+<script>
+  const bSlides = Array.from(document.querySelectorAll('[data-b-slide]')) as HTMLElement[];
+  const bThumbs = Array.from(document.querySelectorAll('[data-b-thumb]')) as HTMLElement[];
+  let bIdx = 0;
+
+  function showB(i: number) {
+    bIdx = (i + bSlides.length) % bSlides.length;
+    bSlides.forEach((s, idx) => s.classList.toggle('hidden', idx !== bIdx));
+    bThumbs.forEach((t, idx) => {
+      t.classList.toggle('bg-mango-gold', idx === bIdx);
+      t.classList.toggle('text-ink-dark', idx === bIdx);
+      t.classList.toggle('bg-white/10', idx !== bIdx);
+      t.classList.toggle('text-warm-cream', idx !== bIdx);
+    });
+  }
+
+  document.getElementById('b-prev')?.addEventListener('click', () => showB(bIdx - 1));
+  document.getElementById('b-next')?.addEventListener('click', () => showB(bIdx + 1));
+  bThumbs.forEach((t, idx) => t.addEventListener('click', () => showB(idx)));
+</script>
