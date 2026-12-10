@@ -1,0 +1,171 @@
+---
+import { Image } from 'astro:assets';
+import defaultLogo from '@/assets/logo.png';
+import type { HeaderCta, HeaderProps, NavItem } from './type';
+
+type Props = HeaderProps;
+
+const DEFAULT_NAV_ITEMS: readonly NavItem[] = [
+  { label: 'Produk', href: '#a-carousel' },
+  { label: 'Cerita Kami', href: '#a-story' },
+  { label: 'FAQ', href: '#a-faq' },
+];
+
+const DEFAULT_CTA: HeaderCta = {
+  label: 'Hubungi Kami',
+  href: '#a-faq',
+};
+
+const {
+  homeHref = '#a-top',
+  logoSrc = defaultLogo,
+  logoAlt = 'Logo Website',
+  navItems = DEFAULT_NAV_ITEMS,
+  cta = DEFAULT_CTA,
+} = Astro.props;
+---
+
+<header class="sticky top-0 z-30 bg-warm-cream/90 backdrop-blur border-b border-forest-green/10">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <a href={homeHref} class="flex items-center gap-2 font-serif font-bold text-xl text-forest-green">
+      <Image src={logoSrc} class="w-[100px]" alt={logoAlt} />
+    </a>
+
+    <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-6 text-sm font-medium">
+      {
+        navItems.map((item) => (
+          <a
+            href={item.href}
+            data-header-track
+            data-track-label={item.label}
+            data-track-href={item.href}
+            data-track-location="desktop"
+            data-track-kind="nav"
+            class="hover:text-terracotta transition"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <a
+        href={cta.href}
+        data-header-track
+        data-track-label={cta.label}
+        data-track-href={cta.href}
+        data-track-location="desktop"
+        data-track-kind="cta"
+        class="hover:bg-forest-green hover:text-white px-6 py-2 rounded-full border border-[#8ba091] text-forest-green font-semibold text-sm hover:opacity-90 transition"
+      >
+        {cta.label}
+      </a>
+    </nav>
+
+    <button
+      id="mobile-menu-toggle"
+      type="button"
+      class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-forest-green hover:bg-forest-green/10 transition"
+      aria-expanded="false"
+      aria-controls="mobile-nav-menu"
+      aria-label="Buka menu navigasi"
+    >
+      <svg
+        id="mobile-menu-icon-open"
+        class="w-6 h-6"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+      <svg
+        id="mobile-menu-icon-close"
+        class="w-6 h-6 hidden"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <nav
+    id="mobile-nav-menu"
+    aria-label="Navigasi mobile"
+    class="hidden md:hidden bg-warm-cream border-t border-forest-green/10 px-4 py-4 space-y-3 text-sm font-medium"
+  >
+    {
+      navItems.map((item) => (
+        <a
+          href={item.href}
+          data-mobile-nav-link
+          data-header-track
+          data-track-label={item.label}
+          data-track-href={item.href}
+          data-track-location="mobile"
+          data-track-kind="nav"
+          class="block py-2 text-ink-dark hover:text-terracotta transition"
+        >
+          {item.label}
+        </a>
+      ))
+    }
+    <a
+      href={cta.href}
+      data-mobile-nav-link
+      data-header-track
+      data-track-label={cta.label}
+      data-track-href={cta.href}
+      data-track-location="mobile"
+      data-track-kind="cta"
+      class="block text-center px-6 py-2.5 rounded-full border border-[#8ba091] text-forest-green font-semibold text-sm hover:bg-forest-green hover:text-white transition"
+    >
+      {cta.label}
+    </a>
+  </nav>
+</header>
+
+<script>
+  import { buildHeaderNavClickEvent, pushDataLayerEvent } from '@/lib/analytics';
+
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const mobileMenu = document.getElementById('mobile-nav-menu');
+  const openIcon = document.getElementById('mobile-menu-icon-open');
+  const closeIcon = document.getElementById('mobile-menu-icon-close');
+
+  function setMenuOpen(open: boolean) {
+    if (!toggleBtn || !mobileMenu) return;
+    mobileMenu.classList.toggle('hidden', !open);
+    openIcon?.classList.toggle('hidden', open);
+    closeIcon?.classList.toggle('hidden', !open);
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    toggleBtn.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+  }
+
+  toggleBtn?.addEventListener('click', () => {
+    const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+    setMenuOpen(!isOpen);
+  });
+
+  document.querySelectorAll('[data-mobile-nav-link]').forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      setMenuOpen(false);
+    }
+  });
+
+  document.querySelectorAll<HTMLAnchorElement>('[data-header-track]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const label = link.dataset.trackLabel || '';
+      const href = link.dataset.trackHref || '';
+      const location = link.dataset.trackLocation === 'mobile' ? 'mobile' : 'desktop';
+      const kind = link.dataset.trackKind === 'cta' ? 'cta' : 'nav';
+      pushDataLayerEvent(buildHeaderNavClickEvent({ label, href, location, kind }));
+    });
+  });
+</script>
