@@ -1,103 +1,155 @@
 ---
 import { Image } from 'astro:assets';
 import hero from '@/assets/hero.jpeg';
+import pie from '@/assets/pie.jpeg';
+import manisan from '@/assets/manisan.jpeg';
 import { Header } from '@/components/ui/header';
+import { HeroCarousel } from '@/components/ui/hero-carousel';
 import { CATEGORY_FILTERS, getCatalog } from '@/lib/catalog';
 import { buildOrderInquiry, formatPrice, getStartingPrice } from '@/lib/order-inquiry';
 import { resolveProductAsset } from '@/lib/catalog-assets';
 
 const products = getCatalog();
+
+const heroPromos = [
+  {
+    eyebrow: 'Katalog Unggulan',
+    title: 'Olahan Mangga Segar dari Indramayu',
+    body: 'Minuman, keripik, dodol, pie, hingga hampers — semuanya diolah bersama petani lokal Kota Mangga.',
+    cta: 'Jelajahi Produk',
+    image: pie,
+    alt: 'Pie mangga Manggayu',
+  },
+  {
+    eyebrow: 'Hampers & Kemitraan',
+    title: 'Bingkisan Manis untuk Keluarga & Mitra',
+    body: 'Paket hampers eksklusif dan kemitraan oleh-oleh khas Indramayu, dikirim ke seluruh Indonesia.',
+    cta: 'Lihat Hampers',
+    image: manisan,
+    alt: 'Manisan mangga Manggayu',
+  },
+];
 ---
 
 <div class="bg-warm-cream text-ink-dark font-sans min-h-screen pb-24">
   <!-- 1. Sticky Navbar -->
   <Header />
 
-  <!-- 2. Editorial Split Hero -->
-  <section id="a-top" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 lg:py-20 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-    <div class="lg:col-span-7 space-y-6">
-      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mango-gold/20 text-terracotta text-xs font-semibold tracking-wider uppercase">
-        Oleh-Oleh Khas Indramayu
-      </span>
-      <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-forest-green leading-tight">
-        Manisnya Mangga Indramayu, Dalam Kemasan Modern
-      </h1>
-      <p class="text-base sm:text-lg text-ink-dark/80 max-w-xl leading-relaxed">
-        Diolah langsung bersama petani lokal Kota Mangga menjadi minuman segar, keripik renyah, dodol, pie, hingga hampers eksklusif untuk keluarga di seluruh Indonesia.
-      </p>
-      <div class="flex flex-wrap gap-3 pt-2">
-        <a href="#a-carousel" class="px-6 py-3 rounded-full bg-terracotta text-warm-cream font-semibold text-sm hover:opacity-90 transition">
-          Jelajahi Produk
-        </a>
-        <a href="#a-carousel" class="px-6 py-3 rounded-full border border-[#8ba091] text-forest-green font-semibold text-sm hover:bg-forest-green hover:text-white transition">
-          Tentang Kami
-        </a>
-      </div>
-      <div class="flex flex-wrap items-center gap-5 text-xs font-medium text-[#4a554e]">
-      <!-- 6+ Varian Olahan -->
-        <div class="flex items-center gap-2">
-          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F2ECE1] text-[#8c4a27]">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
-              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
-              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
-              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
-            </svg>
+  <!-- 2. Hero Carousel -->
+  <section id="a-top">
+    <HeroCarousel label="Sorotan Manggayu">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 lg:py-20 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mango-gold/20 text-terracotta text-xs font-semibold tracking-wider uppercase">
+            Oleh-Oleh Khas Indramayu
           </span>
-          <span>6+ Varian Olahan</span>
-        </div>
+          <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-forest-green leading-tight">
+            Manisnya Mangga Indramayu, Dalam Kemasan Modern
+          </h1>
+          <p class="text-base sm:text-lg text-ink-dark/80 max-w-xl leading-relaxed">
+            Diolah langsung bersama petani lokal Kota Mangga menjadi minuman segar, keripik renyah, dodol, pie, hingga hampers eksklusif untuk keluarga di seluruh Indonesia.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#a-carousel" class="px-6 py-3 rounded-full bg-terracotta text-warm-cream font-semibold text-sm hover:opacity-90 transition">
+              Jelajahi Produk
+            </a>
+            <a href="#a-carousel" class="px-6 py-3 rounded-full border border-[#8ba091] text-forest-green font-semibold text-sm hover:bg-forest-green hover:text-white transition">
+              Tentang Kami
+            </a>
+          </div>
+          <div class="flex flex-wrap items-center gap-5 text-xs font-medium text-[#4a554e]">
+          <!-- 6+ Varian Olahan -->
+            <div class="flex items-center gap-2">
+              <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F2ECE1] text-[#8c4a27]">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                  <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                </svg>
+              </span>
+              <span>3 Varian Olahan</span>
+            </div>
 
-        <!-- 100% Halal & Higienis -->
-        <div class="flex items-center gap-2">
-          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F2ECE1] text-[#8c4a27]">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-              <path d="m9 12 2 2 4-4"></path>
-            </svg>
-          </span>
-          <span>100% Halal &amp; Higienis</span>
-        </div>
+            <!-- 100% Halal & Higienis -->
+            <div class="flex items-center gap-2">
+              <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F2ECE1] text-[#8c4a27]">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+              </span>
+              <span>100% Mangga asli </span>
+            </div>
 
-        <!-- Kirim Se-Indonesia -->
-        <div class="flex items-center gap-2">
-          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F2ECE1] text-[#8c4a27]">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path>
-              <path d="M15 18H9"></path>
-              <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path>
-              <circle cx="17" cy="18" r="2"></circle>
-              <circle cx="7" cy="18" r="2"></circle>
-            </svg>
-          </span>
-          <span>Kirim Se-Indonesia</span>
-        </div>
-      </div>
-    </div>
-    <div class="lg:col-span-5">
-      <div 
-        style={
-        `background-image: url(${hero.src});
-         background-size:cover;
-        `
-        }
-        class="aspect-[4/3] lg:aspect-square rounded-3xl from-mango-gold/30 via-warm-cream to-forest-green/15 p-6 flex flex-col justify-between">
-        <!-- <div class="flex justify-between items-start">
-          <span class="px-3 py-1 rounded-full bg-white/80 text-forest-green text-xs font-semibold">100% Petani Lokal</span>
-        </div> -->
-        <div class="my-auto text-center py-6">
-          <div class="w-24 h-24 mx-auto rounded-full bg-mango-gold/30 flex items-center justify-center mb-3">
-            <!-- <span class="font-serif text-4xl font-bold text-forest-green">M</span> -->
+            <!-- Kirim Se-Indonesia -->
+            <div class="flex items-center gap-2">
+              <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F2ECE1] text-[#8c4a27]">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path>
+                  <path d="M15 18H9"></path>
+                  <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path>
+                  <circle cx="17" cy="18" r="2"></circle>
+                  <circle cx="7" cy="18" r="2"></circle>
+                </svg>
+              </span>
+              <span>Kirim Se-Indonesia</span>
+            </div>
           </div>
         </div>
-        <div class="gap-2 text-center text-xs border-white/60 bg-gradient-to-b from-[#FAF5EC]/30 top-[60px] relative to-white shadow-sm backdrop-blur-md rounded-2xl p-6 w-[90%] mx-auto">
-          <div class="grid grid-cols-3 ">
-            <div><strong class="block text-forest-green">6+</strong>Olahan</div>
-            <div><strong class="block text-forest-green">Halal</strong>Higienis</div>
-            <div><strong class="block text-forest-green">Kirim</strong>Se-Indonesia</div>
+        <div class="lg:col-span-5">
+          <div 
+            style={
+            `background-image: url(${hero.src});
+             background-size:cover;
+            `
+            }
+            class="aspect-[4/3] lg:aspect-square rounded-3xl from-mango-gold/30 via-warm-cream to-forest-green/15 p-6 flex flex-col justify-between">
+            <!-- <div class="flex justify-between items-start">
+              <span class="px-3 py-1 rounded-full bg-white/80 text-forest-green text-xs font-semibold">100% Petani Lokal</span>
+            </div> -->
+            <div class="my-auto text-center py-6">
+              <div class="w-24 h-24 mx-auto rounded-full bg-mango-gold/30 flex items-center justify-center mb-3">
+                <!-- <span class="font-serif text-4xl font-bold text-forest-green">M</span> -->
+              </div>
+            </div>
+            <div class="gap-2 text-center text-xs border-white/60 bg-gradient-to-b from-[#FAF5EC]/30 top-[60px] relative to-white shadow-sm backdrop-blur-md rounded-2xl p-6 w-[90%] mx-auto">
+              <div class="grid grid-cols-3 ">
+                <div><strong class="block text-forest-green">3</strong>Olahan</div>
+                <div><strong class="block text-forest-green">Halal</strong>Higienis</div>
+                <div><strong class="block text-forest-green">Kirim</strong>Se-Indonesia</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+
+      {heroPromos.map((promo) => (
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 lg:py-20 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mango-gold/20 text-terracotta text-xs font-semibold tracking-wider uppercase">
+              {promo.eyebrow}
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-forest-green leading-tight">
+              {promo.title}
+            </h2>
+            <p class="text-base sm:text-lg text-ink-dark/80 max-w-xl leading-relaxed">
+              {promo.body}
+            </p>
+            <a href="#a-carousel" class="inline-flex px-6 py-3 rounded-full bg-terracotta text-warm-cream font-semibold text-sm hover:opacity-90 transition">
+              {promo.cta}
+            </a>
+          </div>
+          <div class="lg:col-span-5">
+            <Image
+              src={promo.image}
+              alt={promo.alt}
+              class="aspect-[4/3] lg:aspect-square w-full rounded-3xl object-cover"
+            />
+          </div>
+        </div>
+      ))}
+    </HeroCarousel>
   </section>
 
   <!-- 3. Full-Width Split-Stage Product Carousel -->
