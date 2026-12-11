@@ -2,6 +2,7 @@
 
 Prototype page: `/hero-carousel-prototype` (`src/pages/hero-carousel-prototype.astro`).
 Component: `src/components/ui/hero-carousel/HeroCarousel.astro`.
+Props and defaults: `src/components/ui/hero-carousel/type.ts`.
 Pure helpers: `src/lib/hero-carousel.ts` (covered by `src/lib/hero-carousel.test.ts`).
 
 ## Setup
@@ -20,7 +21,7 @@ npm run build      # renders the prototype page (0, 1, many slides)
 
 ## Desktop (≥ `sm`)
 
-- [ ] Banyak slide: panah kiri/kanan tampil di tengah atas slide; dots tampil di bawah.
+- [ ] Banyak slide: panah kiri/kanan tampil di tengah slide; dots tampil di bawah.
 - [ ] Panah kiri/kanan memindahkan satu slide; dots ikut aktif dan melebar.
 - [ ] Klik dot berpindah ke slide yang sesuai.
 - [ ] Autoplay (4 detik di prototype) berjalan dan berhenti saat pointer di atas carousel.
@@ -32,7 +33,7 @@ npm run build      # renders the prototype page (0, 1, many slides)
 
 - [ ] Panah disembunyikan; dots tetap tampil dan bisa di-tap.
 - [ ] Swipe kiri/kanan berjalan natural (satu slide penuh per view).
-- [ ] Tidak ada overflow horizontal: halaman tidak bisa digeser ke samping dan tidak muncul scrollbar horizontal.
+- [ ] Tidak ada overflow horizontal: halaman tidak bisa digeser ke samping dan tidak muncul scrollbar horizontal (viewport carousel memakai `overflow-hidden`).
 - [ ] Dots tidak terpotong; bila banyak slide, dots membungkus (`flex-wrap`).
 - [ ] Dots tetap terbaca di slide berlatar terang (`bg-warm-cream`).
 
