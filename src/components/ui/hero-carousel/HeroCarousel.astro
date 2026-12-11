@@ -1,13 +1,13 @@
 ---
 import type { HeroCarouselProps } from './type';
 
-interface Props extends HeroCarouselProps {}
+type Props = HeroCarouselProps;
 
 const {
-  autoplay = 6000,
-  loop = true,
-  align = 'start',
-  dragFree = false,
+  autoplay,
+  loop,
+  align,
+  dragFree,
   showControls = true,
   showDots = true,
   pauseOnHover = true,
@@ -15,8 +15,9 @@ const {
   label = 'Hero carousel',
 } = Astro.props;
 
-const options = JSON.stringify({ loop, align, dragFree });
-const hasSlides = Astro.slots.has('default');
+const options = JSON.stringify({ autoplay, loop, align, dragFree });
+const slotContent = (await Astro.slots.render('default')) ?? '';
+const hasSlides = slotContent.trim().length > 0;
 ---
 
 {
@@ -25,24 +26,19 @@ const hasSlides = Astro.slots.has('default');
   class={`hero-carousel relative isolate ${className}`}
   data-hero-carousel
   data-hero-options={options}
-  data-hero-autoplay={autoplay === false ? 'false' : String(autoplay)}
   data-hero-pause-on-hover={pauseOnHover ? 'true' : 'false'}
   aria-roledescription="carousel"
   aria-label={label}
 >
-  <div
-    class="overflow-hidden"
-    data-hero-viewport
-    aria-live={autoplay === false ? 'polite' : 'off'}
-  >
+  <div class="overflow-hidden" data-hero-viewport>
     <div class="flex touch-pan-y" data-hero-container>
-      <slot />
+      <Fragment set:html={slotContent} />
     </div>
   </div>
 
   {
     showControls && (
-      <div data-hero-controls class="pointer-events-none absolute inset-x-0 top-1/2 z-10 flex -translate-y-1/2 justify-between px-3 sm:px-4">
+      <div data-hero-controls hidden class="pointer-events-none absolute inset-x-0 top-1/2 z-10 flex -translate-y-1/2 justify-between px-3 sm:px-4">
         <button
           type="button"
           data-hero-prev
@@ -71,6 +67,7 @@ const hasSlides = Astro.slots.has('default');
     showDots && (
       <div
         data-hero-dots
+        hidden
         class="absolute inset-x-0 bottom-4 z-10 flex flex-wrap justify-center gap-2"
         aria-label="Choose slide"
       ></div>
@@ -85,12 +82,17 @@ const hasSlides = Astro.slots.has('default');
     flex: 0 0 100%;
     min-width: 0;
   }
+
+  .hero-carousel [data-hero-controls][hidden],
+  .hero-carousel [data-hero-dots][hidden] {
+    display: none;
+  }
 </style>
 
 <script>
   import EmblaCarousel from 'embla-carousel';
   import Autoplay from 'embla-carousel-autoplay';
-  import { getCarouselChromeState, resolveHeroCarouselConfig } from '../../../lib/hero-carousel';
+  import { getCarouselChromeState, resolveHeroCarouselConfig } from '@/lib/hero-carousel';
 
   const prefersReducedMotion = window.matchMedia(
     '(prefers-reduced-motion: reduce)',
@@ -107,31 +109,25 @@ const hasSlides = Astro.slots.has('default');
       return;
     }
 
-    viewport.setAttribute('aria-live', chrome.autoplayEnabled ? 'off' : 'polite');
-
     const rawOptions = JSON.parse(root.dataset.heroOptions || '{}');
-    const autoplayAttr = root.dataset.heroAutoplay;
     const config = resolveHeroCarouselConfig(
       {
         ...rawOptions,
-        autoplay: chrome.autoplayEnabled
-          ? autoplayAttr === 'false'
-            ? false
-            : Number(autoplayAttr ?? 6000)
-          : false,
+        autoplay: chrome.autoplayEnabled ? rawOptions.autoplay : false,
       },
       prefersReducedMotion,
     );
 
-    const plugins = config.autoplayDelay
-      ? [
-          Autoplay({
-            delay: config.autoplayDelay,
-            stopOnInteraction: false,
-            stopOnMouseEnter: root.dataset.heroPauseOnHover === 'true',
-          }),
-        ]
-      : [];
+    const plugins =
+      typeof config.autoplayDelay === 'number'
+        ? [
+            Autoplay({
+              delay: config.autoplayDelay,
+              stopOnInteraction: false,
+              stopOnMouseEnter: root.dataset.heroPauseOnHover === 'true',
+            }),
+          ]
+        : [];
 
     const embla = EmblaCarousel(viewport, config.embla, plugins);
     const slides = embla.slideNodes();
@@ -140,8 +136,8 @@ const hasSlides = Astro.slots.has('default');
     const prev = root.querySelector<HTMLButtonElement>('[data-hero-prev]');
     const next = root.querySelector<HTMLButtonElement>('[data-hero-next]');
 
-    if (dotsRoot && !chrome.showDots) dotsRoot.hidden = true;
-    if (controls && !chrome.showControls) controls.hidden = true;
+    if (dotsRoot) dotsRoot.hidden = !chrome.showDots;
+    if (controls) controls.hidden = !chrome.showControls;
 
     slides.forEach((slide, index) => {
       slide.setAttribute('role', 'group');
@@ -173,7 +169,8 @@ const hasSlides = Astro.slots.has('default');
         dot.classList.toggle('bg-white', active);
         dot.classList.toggle('w-2.5', !active);
         dot.classList.toggle('bg-white/50', !active);
-        dot.setAttribute('aria-current', active ? 'true' : 'false');
+        if (active) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
       });
 
       if (prev) prev.disabled = !embla.canScrollPrev();

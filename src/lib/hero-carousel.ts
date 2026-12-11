@@ -33,7 +33,12 @@ export function resolveHeroCarouselConfig(
   } = input;
 
   return {
-    embla: { loop, align, dragFree },
+    embla: {
+      loop,
+      align,
+      dragFree,
+      ...(prefersReducedMotion ? { duration: 0 } : {}),
+    },
     autoplayDelay: prefersReducedMotion ? false : autoplay,
   };
 }

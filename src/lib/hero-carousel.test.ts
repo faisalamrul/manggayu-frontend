@@ -26,6 +26,11 @@ describe('resolveHeroCarouselConfig', () => {
   it('always disables autoplay when reduced motion is preferred', () => {
     expect(resolveHeroCarouselConfig({ autoplay: 2500 }, true).autoplayDelay).toBe(false);
   });
+
+  it('removes the transition duration when reduced motion is preferred', () => {
+    expect(resolveHeroCarouselConfig({}, true).embla.duration).toBe(0);
+    expect(resolveHeroCarouselConfig({}, false).embla.duration).toBeUndefined();
+  });
 });
 
 describe('getCarouselChromeState', () => {
