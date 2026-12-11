@@ -56,32 +56,35 @@ const heroBackgrounds = [heroBackground, heroBackground2, heroBackground3];
               </div>
             )}
             {index === 1 && (
-              <div class="pointer-events-none absolute inset-0 z-10 flex flex-col px-6 py-10 font-open-sauce text-white sm:px-12 sm:py-14">
-                <div class="absolute left-6 top-6 flex items-start gap-1.5 sm:left-12 sm:top-10">
-                  <span class="text-2xl font-bold leading-none sm:text-5xl">#</span>
-                  <div class="flex flex-col leading-none">
-                    <span class="text-[11px] font-semibold leading-none sm:text-base">Bawa pulang</span>
-                    <span class="-mt-1 leading-none">
-                      <span class="text-[9px] font-normal italic sm:text-sm">manisnya</span>
-                      <span class="ml-1 text-sm font-semibold sm:text-xl">Indramayu</span>
-                    </span>
+              <>
+                <div class="absolute inset-0 bg-black/20" aria-hidden="true" />
+                <div class="pointer-events-none absolute inset-0 z-10 flex flex-col px-6 py-10 font-open-sauce text-white sm:px-12 sm:py-14">
+                  <div class="absolute left-6 top-6 flex items-start gap-1.5 sm:left-12 sm:top-10">
+                    <span class="text-xl font-bold leading-none sm:text-5xl">#</span>
+                    <div class="flex flex-col leading-none">
+                      <span class="text-[10px] font-semibold leading-none sm:text-base">Bawa pulang</span>
+                      <span class="-mt-1 leading-none">
+                        <span class="text-[8px] font-normal italic sm:text-sm">manisnya</span>
+                        <span class="ml-1 text-xs font-semibold sm:text-xl">Indramayu</span>
+                      </span>
+                    </div>
                   </div>
-                </div>
-                <div class="my-auto max-w-[15rem] space-y-4 sm:max-w-xl">
-                  <h2 class="text-base leading-tight sm:text-5xl">
-                    <span class="font-light">Manisnya Mangga</span>
-                    <span class="font-semibold italic">Indramayu</span>,
-                    <span class="font-light">Dalam Kemasan</span>
-                    <span class="font-semibold italic">Modern</span>
-                  </h2>
-                  <p class="text-[11px] font-semibold uppercase tracking-wide sm:text-base">
-                    100% Real Mango, No Preservatives
+                  <div class="my-auto max-w-[15rem] space-y-4 sm:max-w-xl">
+                    <h2 class="text-sm leading-tight sm:text-5xl">
+                      <span class="font-light">Manisnya Mangga</span>
+                      <span class="font-semibold italic">Indramayu</span>,
+                      <span class="font-light">Dalam Kemasan</span>
+                      <span class="font-semibold italic">Modern</span>
+                    </h2>
+                    <p class="text-[10px] font-semibold uppercase tracking-wide sm:text-base">
+                      100% Real Mango, No Preservatives
+                    </p>
+                  </div>
+                  <p class="max-w-[15rem] text-[10px] font-normal italic sm:max-w-xl sm:text-base">
+                    Pie Mangga | Manisan Mangga | Dodol Mangga
                   </p>
                 </div>
-                <p class="max-w-[15rem] text-[11px] font-normal italic sm:max-w-xl sm:text-base">
-                  Pie Mangga | Manisan Mangga | Dodol Mangga
-                </p>
-              </div>
+              </>
             )}
           </div>
         ))}
