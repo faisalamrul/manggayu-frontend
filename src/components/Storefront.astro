@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import heroBackground from '@/assets/1.webp';
+import heroBackground2 from '@/assets/2.webp';
+import heroBackground3 from '@/assets/3.webp';
 import { Header } from '@/components/ui/header';
 import { HeroCarousel } from '@/components/ui/hero-carousel';
 import { CATEGORY_FILTERS, getCatalog } from '@/lib/catalog';
@@ -8,6 +10,7 @@ import { buildOrderInquiry, formatPrice, getStartingPrice } from '@/lib/order-in
 import { resolveProductAsset } from '@/lib/catalog-assets';
 
 const products = getCatalog();
+const heroBackgrounds = [heroBackground, heroBackground2, heroBackground3];
 ---
 
 <div class="bg-warm-cream text-ink-dark font-sans min-h-screen pb-24">
@@ -17,15 +20,17 @@ const products = getCatalog();
 
     <!-- 2. Hero Carousel -->
     <div id="a-top">
+      <h1 class="sr-only">Manisnya Mangga Indramayu, Dalam Kemasan Modern</h1>
       <HeroCarousel label="Sorotan Manggayu">
-        <div class="relative min-h-[24rem] w-full overflow-hidden sm:min-h-[32rem] lg:min-h-[40rem]">
-          <h1 class="sr-only">Manisnya Mangga Indramayu, Dalam Kemasan Modern</h1>
-          <Image
-            src={heroBackground}
-            alt=""
-            class="absolute inset-0 h-full w-full object-cover"
-          />
-        </div>
+        {heroBackgrounds.map((background) => (
+          <div class="relative min-h-[24rem] w-full overflow-hidden sm:min-h-[32rem] lg:min-h-[40rem]">
+            <Image
+              src={background}
+              alt=""
+              class="absolute inset-0 h-full w-full object-cover"
+            />
+          </div>
+        ))}
       </HeroCarousel>
     </div>
   </div>
