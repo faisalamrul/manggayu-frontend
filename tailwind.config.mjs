@@ -13,6 +13,7 @@ export default {
       fontFamily: {
         serif: ['Lora', 'Georgia', 'serif'],
         sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        'open-sauce': ['"Open Sauce Sans"', 'system-ui', 'sans-serif'],
       },
     },
   },

@@ -1,4 +1,9 @@
 ---
+import '@fontsource/open-sauce-sans/latin-400.css';
+import '@fontsource/open-sauce-sans/latin-400-italic.css';
+import '@fontsource/open-sauce-sans/latin-600.css';
+import '@fontsource/open-sauce-sans/latin-600-italic.css';
+import '@fontsource/open-sauce-sans/latin-700.css';
 import { Image } from 'astro:assets';
 import heroBackground from '@/assets/1.webp';
 import heroBackground2 from '@/assets/2.webp';
@@ -30,25 +35,25 @@ const heroBackgrounds = [heroBackground, heroBackground2, heroBackground3];
               class="absolute inset-0 h-full w-full object-cover object-center"
             />
             {index === 1 && (
-              <>
-                <div class="absolute inset-0 bg-ink-dark/40" aria-hidden="true" />
-                <div class="pointer-events-none absolute inset-0 z-10 flex items-center px-6 sm:px-12">
-                  <div class="max-w-xl space-y-4 text-warm-cream">
-                    <span class="inline-flex items-center rounded-full bg-warm-cream/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider backdrop-blur-sm">
-                      Oleh-Oleh Khas Indramayu
-                    </span>
-                    <h2 class="font-serif text-3xl font-bold leading-tight sm:text-5xl">
-                      Manisnya Mangga Indramayu, Dalam Kemasan Modern
-                    </h2>
-                    <a
-                      href="#a-carousel"
-                      class="pointer-events-auto inline-flex rounded-full bg-terracotta px-6 py-3 text-sm font-semibold text-warm-cream transition hover:opacity-90"
-                    >
-                      Jelajahi Produk
-                    </a>
-                  </div>
+              <div class="pointer-events-none absolute inset-0 z-10 flex items-center px-6 font-open-sauce sm:px-12">
+                <div class="max-w-xl space-y-3 text-forest-green">
+                  <span class="inline-flex items-center rounded-full bg-forest-green/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
+                    Oleh-Oleh Khas Indramayu
+                  </span>
+                  <h2 class="text-3xl font-bold leading-tight sm:text-5xl">
+                    Manisnya Mangga Indramayu, Dalam Kemasan Modern
+                  </h2>
+                  <p class="text-sm font-semibold uppercase tracking-wide sm:text-base">
+                    100% Real Mango, No Preservatives
+                  </p>
+                  <p class="text-sm font-normal italic sm:text-base">
+                    Pie Mangga | Manisan Mangga | Dodol Mangga
+                  </p>
+                  <p class="text-sm font-semibold italic sm:text-base">
+                    #Bawa pulang manisnya Indramayu
+                  </p>
                 </div>
-              </>
+              </div>
             )}
           </div>
         ))}
