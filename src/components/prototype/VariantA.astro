@@ -1,0 +1,338 @@
+---
+// PROTOTYPE Variant A: Editorial Split-Hero & Full-Width Product Stage
+import { Image } from 'astro:assets';
+import logo from '@/assets/logo.png';
+import hero from '@/assets/hero.jpeg';
+import { CATEGORY_FILTERS, getCatalog } from '@/lib/catalog';
+import { buildOrderInquiry, formatPrice, getStartingPrice } from '@/lib/order-inquiry';
+import { resolveProductAsset } from '@/lib/catalog-assets';
+
+const products = getCatalog();
+---
+
+<div class="bg-warm-cream text-ink-dark font-sans min-h-screen pb-24">
+  <!-- 1. Sticky Navbar -->
+  <header class="sticky top-0 z-30 bg-warm-cream/90 backdrop-blur border-b border-forest-green/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#a-top" class="flex items-center gap-2 font-serif font-bold text-xl text-forest-green">
+        <Image src={logo} class="w-[100px]" alt="Logo Website" />
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <a href="#a-carousel" class="hover:text-terracotta transition">Produk</a>
+        <a href="#a-story" class="hover:text-terracotta transition">Cerita Kami</a>
+        <a href="#a-faq" class="hover:text-terracotta transition">FAQ</a>
+        <a href="#a-faq" class="hover:bg-forest-green hover:text-white px-6 py-2 rounded-full border border-[#8ba091] text-forest-green font-semibold text-sm hover:opacity-90 transition">Hubungi Kami</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 2. Editorial Split Hero -->
+  <section id="a-top" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 lg:py-20 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+    <div class="lg:col-span-7 space-y-6">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mango-gold/20 text-terracotta text-xs font-semibold tracking-wider uppercase">
+        Oleh-Oleh Khas Indramayu
+      </span>
+      <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-forest-green leading-tight">
+        Manisnya Mangga Indramayu, Dalam Kemasan Modern
+      </h1>
+      <p class="text-base sm:text-lg text-ink-dark/80 max-w-xl leading-relaxed">
+        Diolah langsung bersama petani lokal Kota Mangga menjadi minuman segar, keripik renyah, dodol, pie, hingga hampers eksklusif untuk keluarga di seluruh Indonesia.
+      </p>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a href="#a-carousel" class="px-6 py-3 rounded-full bg-terracotta text-warm-cream font-semibold text-sm hover:opacity-90 transition">
+          Jelajahi Produk
+        </a>
+        <a href="#a-carousel" class="px-6 py-3 rounded-full border border-[#8ba091] text-forest-green font-semibold text-sm hover:bg-forest-green hover:text-white transition">
+          Tentang Kami
+        </a>
+      </div>
+      <div class="flex flex-wrap items-center gap-5 text-xs font-medium text-[#4a554e]">
+      <!-- 6+ Varian Olahan -->
+        <div class="flex items-center gap-2">
+          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F2ECE1] text-[#8c4a27]">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            </svg>
+          </span>
+          <span>3 Varian Olahan</span>
+        </div>
+
+        <!-- 100% Halal & Higienis -->
+        <div class="flex items-center gap-2">
+          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F2ECE1] text-[#8c4a27]">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+          </span>
+          <span>100% Mangga asli &amp; Tanpa bahan Pengawet</span>
+        </div>
+
+        <!-- Kirim Se-Indonesia -->
+        <div class="flex items-center gap-2">
+          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F2ECE1] text-[#8c4a27]">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path>
+              <path d="M15 18H9"></path>
+              <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path>
+              <circle cx="17" cy="18" r="2"></circle>
+              <circle cx="7" cy="18" r="2"></circle>
+            </svg>
+          </span>
+          <span>Kirim Se-Indonesia</span>
+        </div>
+      </div>
+    </div>
+    <div class="lg:col-span-5">
+      <div 
+        style={
+        `background-image: url(${hero.src});
+         background-size:cover;
+        `
+        }
+        class="aspect-[4/3] lg:aspect-square rounded-3xl from-mango-gold/30 via-warm-cream to-forest-green/15 p-6 flex flex-col justify-between">
+        <!-- <div class="flex justify-between items-start">
+          <span class="px-3 py-1 rounded-full bg-white/80 text-forest-green text-xs font-semibold">100% Petani Lokal</span>
+        </div> -->
+        <div class="my-auto text-center py-6">
+          <div class="w-24 h-24 mx-auto rounded-full bg-mango-gold/30 flex items-center justify-center mb-3">
+            <!-- <span class="font-serif text-4xl font-bold text-forest-green">M</span> -->
+          </div>
+        </div>
+        <div class="gap-2 text-center text-xs border-white/60 bg-gradient-to-b from-[#FAF5EC]/30 top-[60px] relative to-white shadow-sm backdrop-blur-md rounded-2xl p-6 w-[90%] mx-auto">
+          <div class="grid grid-cols-3 ">
+            <div><strong class="block text-forest-green">3</strong>Olahan</div>
+            <div><strong class="block text-forest-green">Halal</strong>Higienis</div>
+            <div><strong class="block text-forest-green">Kirim</strong>Se-Indonesia</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Full-Width Split-Stage Product Carousel -->
+  <section id="a-carousel" class="bg-white/70 border-y border-forest-green/10 py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-terracotta">Katalog Unggulan</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-green mt-1">Slide Produk Manggayu</h2>
+        </div>
+        <div class="flex flex-wrap gap-2" data-a-filters>
+          {CATEGORY_FILTERS.map((cat, idx) => (
+            <button
+              type="button"
+              data-a-filter={cat}
+              class={`px-4 py-1.5 rounded-full text-xs font-semibold capitalize transition ${
+                idx === 0 ? 'bg-forest-green text-warm-cream' : 'bg-warm-cream text-forest-green border border-forest-green/20'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="relative">
+        <div
+          id="a-track"
+          class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth gap-6 no-scrollbar"
+          style="scrollbar-width: none;"
+        >
+          {products.map((p, idx) => {
+          const imgAsset = resolveProductAsset(p.imageKey);
+          const startingPrice = getStartingPrice(p);
+          const inquiry = buildOrderInquiry({ product: p });
+
+          return (
+            <article
+              data-a-slide
+              data-category={p.category}
+              class="w-full shrink-0 snap-center rounded-3xl bg-warm-cream border border-forest-green/15 overflow-hidden grid md:grid-cols-2 shadow-sm"
+            >
+        <div
+          class={`min-h-[240px] md:min-h-[340px] flex flex-col items-center justify-center p-6 sm:p-8 text-center relative ${p.surfaceClass}`}
+        >
+          <Image
+            src={imgAsset}
+            alt={`${p.name} - ${p.tagline}`}
+            widths={[400, 640, 800]}
+            sizes="(max-width: 768px) 100vw, 50vw"
+            class="h-[240px] sm:h-[280px] w-auto max-w-full object-contain rounded-2xl drop-shadow-sm"
+          />
+        </div>
+
+      <div class="p-6 sm:p-8 flex flex-col justify-between gap-5">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-medium text-terracotta">Daya tahan: {p.shelfLife}</span>
+            <span class="text-xs text-ink-dark/60">{idx + 1} / {products.length}</span>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-forest-green mt-2">{p.name}</h3>
+          <p class="text-sm text-ink-dark/80 mt-2 leading-relaxed">{p.description}</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            {p.variants.map((v) => (
+              <span class="px-3 py-1 rounded-lg bg-white border border-forest-green/15 text-xs">
+                {v.label} · <strong>{formatPrice(v.priceIDR)}</strong>
+              </span>
+            ))}
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-forest-green/10">
+          <div>
+            <span class="text-xs text-ink-dark/60 block">Mulai dari</span>
+            <strong class="text-xl font-bold text-terracotta">{startingPrice?.formatted ?? '-'}</strong>
+          </div>
+          {inquiry.available ? (
+            <a
+              href={inquiry.url}
+              target="_blank"
+              rel="noopener"
+              class="px-5 py-2.5 rounded-full bg-forest-green text-warm-cream text-sm font-semibold hover:bg-terracotta transition"
+            >
+              Pesan Produk Ini
+            </a>
+          ) : (
+            <span class="px-5 py-2.5 rounded-full bg-forest-green/30 text-warm-cream text-sm font-semibold cursor-not-allowed">
+              Stok Habis
+            </span>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+})}
+        </div>
+
+        <div class="flex items-center justify-between mt-5">
+          <div class="flex gap-2" id="a-dots">
+            {products.map((_, idx) => (
+              <button
+                type="button"
+                data-a-dot={idx}
+                aria-label={`Slide ${idx + 1}`}
+                class={`h-2.5 rounded-full transition-all ${idx === 0 ? 'w-8 bg-mango-gold' : 'w-2.5 bg-forest-green/25'}`}
+              />
+            ))}
+          </div>
+          <div class="flex gap-2">
+            <button type="button" id="a-prev" class="w-10 h-10 rounded-full border border-forest-green/25 hover:bg-forest-green hover:text-white transition">←</button>
+            <button type="button" id="a-next" class="w-10 h-10 rounded-full border border-forest-green/25 hover:bg-forest-green hover:text-white transition">→</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Brand Story (Forest Green Band) -->
+  <section id="a-story" class="bg-forest-green text-warm-cream py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-8 items-center">
+      <div class="rounded-3xl bg-white/10 p-8 border border-white/15">
+        <p class="font-serif text-xl italic text-mango-gold">"Di balik setiap manisnya mangga, ada tangan petani Indramayu yang merawatnya."</p>
+      </div>
+      <div class="space-y-3">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold">Indramayu Kota Mangga</h2>
+        <p class="text-sm sm:text-base text-warm-cream/85 leading-relaxed">
+          Manggayu menggandeng petani mangga pesisir Indramayu untuk menghadirkan oleh-oleh bernilai tambah dengan standar kemasan modern yang aman dikirim ke luar kota.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 & 6. Features + FAQ -->
+  <section id="a-faq" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 grid lg:grid-cols-2 gap-10">
+    <div class="grid sm:grid-cols-2 gap-4">
+      {[
+        ['100% Mangga Asli', 'Dipetik dari kebun mitra petani Indramayu.'],
+        ['Kemasan Aman', 'Tahan kirim jarak jauh & cocok untuk hampers.'],
+        ['Tanpa Pengawet Berlebih', 'Proses higienis menjaga cita rasa alami.'],
+        ['Pesan Cepat via WA', 'Konsultasi varian & stok langsung dengan tim kami.'],
+      ].map(([title, desc]) => (
+        <div class="p-5 rounded-2xl bg-white border border-forest-green/10">
+          <h3 class="font-serif font-bold text-forest-green">{title}</h3>
+          <p class="text-xs sm:text-sm text-ink-dark/75 mt-1">{desc}</p>
+        </div>
+      ))}
+    </div>
+    <div class="space-y-3">
+      <h2 class="font-serif text-2xl font-bold text-forest-green mb-4">Pertanyaan Umum</h2>
+      {[
+        ['Apakah aman dikirim ke luar kota?', 'Ya, produk kering seperti Keripik, Dodol, dan Pie dikemas kedap udara untuk pengiriman luar kota.'],
+        ['Bisa pesan Paket Hampers custom?', 'Bisa, hubungi WhatsApp kami untuk menyesuaikan isi dan kartu ucapan.'],
+      ].map(([q, a]) => (
+        <details class="p-4 rounded-2xl bg-white border border-forest-green/10">
+          <summary class="font-semibold text-sm cursor-pointer text-forest-green">{q}</summary>
+          <p class="text-xs sm:text-sm text-ink-dark/80 mt-2">{a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</div>
+
+<script>
+  import type { Category, CategoryFilter } from '../../lib/catalog';
+  import { createCatalogCarousel } from '../../lib/catalog-carousel';
+
+  const slides = Array.from(document.querySelectorAll('[data-a-slide]')) as HTMLElement[];
+  const dots = Array.from(document.querySelectorAll('[data-a-dot]')) as HTMLElement[];
+  const filterBtns = Array.from(document.querySelectorAll('[data-a-filter]')) as HTMLElement[];
+
+  const carousel = createCatalogCarousel(
+    slides.map((s) => ({ category: (s.dataset.category || 'makanan') as Category })),
+  );
+
+  function render(scroll = true) {
+    const state = carousel.getState();
+    const visibleSet = new Set(state.visibleIndices);
+
+    slides.forEach((s, idx) => s.classList.toggle('hidden', !visibleSet.has(idx)));
+    filterBtns.forEach((b) => {
+      const active = (b.dataset.aFilter || 'semua') === state.activeCategory;
+      b.classList.toggle('bg-forest-green', active);
+      b.classList.toggle('text-warm-cream', active);
+      b.classList.toggle('bg-warm-cream', !active);
+      b.classList.toggle('text-forest-green', !active);
+    });
+    dots.forEach((d, idx) => {
+      const inRange = idx < state.visibleIndices.length;
+      const active = idx === state.activeVisibleIndex;
+      d.classList.toggle('hidden', !inRange);
+      d.classList.toggle('w-8', active);
+      d.classList.toggle('bg-mango-gold', active);
+      d.classList.toggle('w-2.5', !active);
+      d.classList.toggle('bg-forest-green/25', !active);
+    });
+
+    if (scroll && state.activeSlideIndex !== null) {
+      slides[state.activeSlideIndex]?.scrollIntoView({
+        behavior: 'smooth',
+        inline: 'center',
+        block: 'nearest',
+      });
+    }
+  }
+
+  document.getElementById('a-prev')?.addEventListener('click', () => {
+    carousel.prev();
+    render();
+  });
+  document.getElementById('a-next')?.addEventListener('click', () => {
+    carousel.next();
+    render();
+  });
+  dots.forEach((d, idx) =>
+    d.addEventListener('click', () => {
+      carousel.goTo(idx);
+      render();
+    }),
+  );
+  filterBtns.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      carousel.setCategory((btn.dataset.aFilter || 'semua') as CategoryFilter);
+      render();
+    }),
+  );
+</script>
