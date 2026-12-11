@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   getCarouselChromeState,
+  getCarouselControlState,
+  getKeyboardAction,
   resolveAutoplayOptions,
   resolveHeroCarouselConfig,
 } from './hero-carousel';
@@ -91,5 +93,68 @@ describe('getCarouselChromeState', () => {
       showDots: true,
       autoplayEnabled: true,
     });
+  });
+});
+
+describe('getCarouselControlState', () => {
+  it('disables both arrows when there are no slides', () => {
+    expect(getCarouselControlState({ selectedIndex: 0, slideCount: 0 })).toEqual({
+      prevDisabled: true,
+      nextDisabled: true,
+    });
+  });
+
+  it('disables both arrows for a single slide', () => {
+    expect(getCarouselControlState({ selectedIndex: 0, slideCount: 1 })).toEqual({
+      prevDisabled: true,
+      nextDisabled: true,
+    });
+  });
+
+  it('keeps both arrows enabled when looping', () => {
+    expect(getCarouselControlState({ selectedIndex: 0, slideCount: 3, loop: true })).toEqual({
+      prevDisabled: false,
+      nextDisabled: false,
+    });
+    expect(getCarouselControlState({ selectedIndex: 2, slideCount: 3, loop: true })).toEqual({
+      prevDisabled: false,
+      nextDisabled: false,
+    });
+  });
+
+  it('keeps both arrows enabled in the middle without looping', () => {
+    expect(getCarouselControlState({ selectedIndex: 1, slideCount: 3, loop: false })).toEqual({
+      prevDisabled: false,
+      nextDisabled: false,
+    });
+  });
+
+  it('disables the previous arrow on the first slide without looping', () => {
+    expect(getCarouselControlState({ selectedIndex: 0, slideCount: 3, loop: false })).toEqual({
+      prevDisabled: true,
+      nextDisabled: false,
+    });
+  });
+
+  it('disables the next arrow on the last slide without looping', () => {
+    expect(getCarouselControlState({ selectedIndex: 2, slideCount: 3, loop: false })).toEqual({
+      prevDisabled: false,
+      nextDisabled: true,
+    });
+  });
+});
+
+describe('getKeyboardAction', () => {
+  it('maps the left arrow to the previous slide', () => {
+    expect(getKeyboardAction('ArrowLeft')).toBe('prev');
+  });
+
+  it('maps the right arrow to the next slide', () => {
+    expect(getKeyboardAction('ArrowRight')).toBe('next');
+  });
+
+  it('ignores other keys', () => {
+    expect(getKeyboardAction('Enter')).toBeNull();
+    expect(getKeyboardAction('Tab')).toBeNull();
   });
 });

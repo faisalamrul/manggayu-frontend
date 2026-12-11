@@ -38,7 +38,7 @@ const hasSlides = slotContent.trim().length > 0;
 
   {
     showControls && (
-      <div data-hero-controls hidden class="pointer-events-none absolute inset-x-0 top-1/2 z-10 flex -translate-y-1/2 justify-between px-3 sm:px-4">
+      <div data-hero-controls hidden class="pointer-events-none absolute inset-x-0 top-1/2 z-10 hidden -translate-y-1/2 justify-between px-3 sm:flex sm:px-4">
         <button
           type="button"
           data-hero-prev
@@ -101,6 +101,8 @@ const hasSlides = slotContent.trim().length > 0;
   import Autoplay from 'embla-carousel-autoplay';
   import {
     getCarouselChromeState,
+    getCarouselControlState,
+    getKeyboardAction,
     resolveAutoplayOptions,
     resolveHeroCarouselConfig,
   } from '@/lib/hero-carousel';
@@ -180,8 +182,14 @@ const hasSlides = slotContent.trim().length > 0;
         else dot.removeAttribute('aria-current');
       });
 
-      if (prev) prev.disabled = !embla.canScrollPrev();
-      if (next) next.disabled = !embla.canScrollNext();
+      const controlState = getCarouselControlState({
+        selectedIndex: selected,
+        slideCount: slides.length,
+        loop: config.embla.loop,
+      });
+
+      if (prev) prev.disabled = controlState.prevDisabled;
+      if (next) next.disabled = controlState.nextDisabled;
     };
 
     embla.on('select', update).on('reInit', update);
@@ -191,8 +199,12 @@ const hasSlides = slotContent.trim().length > 0;
     next?.addEventListener('click', () => embla.scrollNext());
 
     root.addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowLeft') embla.scrollPrev();
-      if (event.key === 'ArrowRight') embla.scrollNext();
+      const action = getKeyboardAction(event.key);
+      if (!action) return;
+
+      event.preventDefault();
+      if (action === 'prev') embla.scrollPrev();
+      else embla.scrollNext();
     });
   });
 </script>

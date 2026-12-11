@@ -96,3 +96,43 @@ export function getCarouselChromeState(slideCount: number): CarouselChromeState 
 
   return { shouldRender: true, showControls: true, showDots: true, autoplayEnabled: true };
 }
+
+export interface CarouselControlStateInput {
+  selectedIndex: number;
+  slideCount: number;
+  loop?: boolean;
+}
+
+export interface CarouselControlState {
+  prevDisabled: boolean;
+  nextDisabled: boolean;
+}
+
+/**
+ * Decide whether the prev/next arrows should be disabled. With nothing to
+ * scroll (zero or one slide) both are useless. When looping, Embla can
+ * always move in either direction; without looping the arrows are disabled
+ * at the respective ends.
+ */
+export function getCarouselControlState({
+  selectedIndex,
+  slideCount,
+  loop = true,
+}: CarouselControlStateInput): CarouselControlState {
+  if (slideCount <= 1) return { prevDisabled: true, nextDisabled: true };
+  if (loop) return { prevDisabled: false, nextDisabled: false };
+
+  return {
+    prevDisabled: selectedIndex <= 0,
+    nextDisabled: selectedIndex >= slideCount - 1,
+  };
+}
+
+export type CarouselKeyboardAction = 'prev' | 'next' | null;
+
+/** Map a keydown key to the carousel action it should trigger. */
+export function getKeyboardAction(key: string): CarouselKeyboardAction {
+  if (key === 'ArrowLeft') return 'prev';
+  if (key === 'ArrowRight') return 'next';
+  return null;
+}
