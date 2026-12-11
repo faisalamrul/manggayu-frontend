@@ -1,0 +1,118 @@
+---
+import { HeroCarousel } from '@/components/ui/hero-carousel';
+import '@/styles/global.css';
+
+const manySlides = [
+  {
+    title: 'Manisnya Mangga Indramayu',
+    body: 'Slide pertama dengan latar terang untuk menguji kontras dots.',
+    className: 'bg-warm-cream text-ink-dark',
+  },
+  {
+    title: 'Dalam Kemasan Modern',
+    body: 'Slide kedua dengan latar gelap.',
+    className: 'bg-forest-green text-warm-cream',
+  },
+  {
+    title: 'Oleh-Oleh Khas Daerah',
+    body: 'Slide ketiga dengan latar mango gold.',
+    className: 'bg-mango-gold text-ink-dark',
+  },
+  {
+    title: 'Info Kemitraan',
+    body: 'Slide keempat dengan latar terracotta.',
+    className: 'bg-terracotta text-warm-cream',
+  },
+];
+---
+
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HeroCarousel prototype</title>
+  </head>
+  <body class="bg-warm-cream font-sans text-ink-dark antialiased">
+    <main class="mx-auto max-w-4xl space-y-12 px-4 py-10">
+      <header class="space-y-2">
+        <h1 class="font-serif text-3xl font-bold">HeroCarousel prototype</h1>
+        <p class="text-sm text-ink-dark/70">
+          Halaman ini memakai <code>HeroCarousel</code> dengan 0, 1, dan banyak slide.
+          Checklist QA manual ada di <code>docs/hero-carousel-qa.md</code>.
+        </p>
+      </header>
+
+      <section data-prototype-section="empty" class="space-y-3">
+        <h2 class="font-serif text-xl font-bold">0 slide</h2>
+        <p class="text-sm text-ink-dark/70">
+          Tidak ada markup yang dirender. Kotak bergaris di bawah hanya penanda QA.
+        </p>
+        <div class="rounded border border-dashed border-ink-dark/30 p-4 text-sm text-ink-dark/50">
+          HeroCarousel dengan 0 slide seharusnya tidak terlihat di sini.
+        </div>
+        <HeroCarousel label="Empty hero carousel" />
+      </section>
+
+      <section data-prototype-section="single" class="space-y-3">
+        <h2 class="font-serif text-xl font-bold">1 slide</h2>
+        <p class="text-sm text-ink-dark/70">
+          Dots dan panah disembunyikan, autoplay dimatikan.
+        </p>
+        <HeroCarousel label="Single-slide hero carousel" className="rounded-lg overflow-hidden">
+          <div class="flex h-48 flex-col justify-center bg-forest-green px-6 text-warm-cream sm:h-64">
+            <h3 class="font-serif text-2xl font-bold">Satu slide saja</h3>
+            <p class="mt-2 text-sm">Tidak ada kontrol karena tidak ada yang bisa digeser.</p>
+          </div>
+        </HeroCarousel>
+      </section>
+
+      <section data-prototype-section="many" class="space-y-3">
+        <h2 class="font-serif text-xl font-bold">Banyak slide</h2>
+        <p class="text-sm text-ink-dark/70">
+          Autoplay 4 detik, loop aktif, panah dan dots tampil. Latar slide sengaja
+          berganti terang/gelap untuk menguji keterbacaan dots.
+        </p>
+        <HeroCarousel
+          label="Multi-slide hero carousel"
+          autoplay={4000}
+          className="overflow-hidden rounded-lg"
+        >
+          {
+            manySlides.map((slide) => (
+              <div
+                class={`flex h-48 flex-col justify-center px-6 sm:h-64 ${slide.className}`}
+              >
+                <h3 class="font-serif text-2xl font-bold">{slide.title}</h3>
+                <p class="mt-2 text-sm">{slide.body}</p>
+              </div>
+            ))
+          }
+        </HeroCarousel>
+      </section>
+
+      <section data-prototype-section="many-no-loop" class="space-y-3">
+        <h2 class="font-serif text-xl font-bold">Banyak slide, tanpa loop</h2>
+        <p class="text-sm text-ink-dark/70">
+          Untuk QA state disabled pada panah di ujung.
+        </p>
+        <HeroCarousel
+          label="Non-looping hero carousel"
+          loop={false}
+          autoplay={false}
+          className="overflow-hidden rounded-lg"
+        >
+          {
+            manySlides.slice(0, 3).map((slide) => (
+              <div
+                class={`flex h-40 flex-col justify-center px-6 sm:h-56 ${slide.className}`}
+              >
+                <h3 class="font-serif text-xl font-bold">{slide.title}</h3>
+              </div>
+            ))
+          }
+        </HeroCarousel>
+      </section>
+    </main>
+  </body>
+</html>
