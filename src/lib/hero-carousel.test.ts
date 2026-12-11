@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { getCarouselChromeState, resolveHeroCarouselConfig } from './hero-carousel';
+import {
+  getCarouselChromeState,
+  resolveAutoplayOptions,
+  resolveHeroCarouselConfig,
+} from './hero-carousel';
 
 describe('resolveHeroCarouselConfig', () => {
   it('applies sensible defaults', () => {
@@ -30,6 +34,34 @@ describe('resolveHeroCarouselConfig', () => {
   it('removes the transition duration when reduced motion is preferred', () => {
     expect(resolveHeroCarouselConfig({}, true).embla.duration).toBe(0);
     expect(resolveHeroCarouselConfig({}, false).embla.duration).toBeUndefined();
+  });
+});
+
+describe('resolveAutoplayOptions', () => {
+  it('returns null when autoplay is disabled', () => {
+    expect(resolveAutoplayOptions(resolveHeroCarouselConfig({ autoplay: false }))).toBeNull();
+  });
+
+  it('returns null when reduced motion turns autoplay off', () => {
+    expect(resolveAutoplayOptions(resolveHeroCarouselConfig({}, true))).toBeNull();
+  });
+
+  it('uses the resolved delay and pauses on hover and focus by default', () => {
+    expect(resolveAutoplayOptions(resolveHeroCarouselConfig({ autoplay: 3000 }))).toEqual({
+      delay: 3000,
+      stopOnInteraction: false,
+      stopOnMouseEnter: true,
+      stopOnFocusIn: true,
+    });
+  });
+
+  it('drops the pause handlers when they are turned off', () => {
+    expect(
+      resolveAutoplayOptions(resolveHeroCarouselConfig(), {
+        pauseOnHover: false,
+        pauseOnFocus: false,
+      }),
+    ).toMatchObject({ stopOnMouseEnter: false, stopOnFocusIn: false });
   });
 });
 

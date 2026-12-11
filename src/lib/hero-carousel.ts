@@ -43,6 +43,37 @@ export function resolveHeroCarouselConfig(
   };
 }
 
+export interface AutoplayOptions {
+  delay: number;
+  stopOnInteraction: boolean;
+  stopOnMouseEnter: boolean;
+  stopOnFocusIn: boolean;
+}
+
+export interface AutoplayPauseInput {
+  pauseOnHover?: boolean;
+  pauseOnFocus?: boolean;
+}
+
+/**
+ * Translate the resolved carousel config into options for the autoplay
+ * plugin, or `null` when autoplay should not run at all (disabled by the
+ * caller or by reduced motion). Hover and focus pauses are opt-out.
+ */
+export function resolveAutoplayOptions(
+  config: ResolvedHeroCarouselConfig,
+  { pauseOnHover = true, pauseOnFocus = true }: AutoplayPauseInput = {},
+): AutoplayOptions | null {
+  if (typeof config.autoplayDelay !== 'number') return null;
+
+  return {
+    delay: config.autoplayDelay,
+    stopOnInteraction: false,
+    stopOnMouseEnter: pauseOnHover,
+    stopOnFocusIn: pauseOnFocus,
+  };
+}
+
 export interface CarouselChromeState {
   shouldRender: boolean;
   showControls: boolean;

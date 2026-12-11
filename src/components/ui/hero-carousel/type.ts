@@ -15,6 +15,8 @@ export interface HeroCarouselProps {
   showDots?: boolean;
   /** Pause autoplay while the pointer is over the carousel. Default: true. */
   pauseOnHover?: boolean;
+  /** Pause autoplay while focus is inside the carousel. Default: true. */
+  pauseOnFocus?: boolean;
   /** Extra classes for the root element. */
   className?: string;
   /** Accessible name for the carousel region. */
