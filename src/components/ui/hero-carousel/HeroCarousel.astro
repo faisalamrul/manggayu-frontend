@@ -1,0 +1,194 @@
+---
+import type { HeroCarouselProps } from './type';
+
+interface Props extends HeroCarouselProps {}
+
+const {
+  autoplay = 6000,
+  loop = true,
+  align = 'start',
+  dragFree = false,
+  showControls = true,
+  showDots = true,
+  pauseOnHover = true,
+  className = '',
+  label = 'Hero carousel',
+} = Astro.props;
+
+const options = JSON.stringify({ loop, align, dragFree });
+const hasSlides = Astro.slots.has('default');
+---
+
+{
+  hasSlides && (
+    <section
+  class={`hero-carousel relative isolate ${className}`}
+  data-hero-carousel
+  data-hero-options={options}
+  data-hero-autoplay={autoplay === false ? 'false' : String(autoplay)}
+  data-hero-pause-on-hover={pauseOnHover ? 'true' : 'false'}
+  aria-roledescription="carousel"
+  aria-label={label}
+>
+  <div
+    class="overflow-hidden"
+    data-hero-viewport
+    aria-live={autoplay === false ? 'polite' : 'off'}
+  >
+    <div class="flex touch-pan-y" data-hero-container>
+      <slot />
+    </div>
+  </div>
+
+  {
+    showControls && (
+      <div data-hero-controls class="pointer-events-none absolute inset-x-0 top-1/2 z-10 flex -translate-y-1/2 justify-between px-3 sm:px-4">
+        <button
+          type="button"
+          data-hero-prev
+          aria-label="Previous slide"
+          class="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full bg-white/80 text-forest-green shadow-sm backdrop-blur transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-30"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"></path>
+          </svg>
+        </button>
+        <button
+          type="button"
+          data-hero-next
+          aria-label="Next slide"
+          class="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full bg-white/80 text-forest-green shadow-sm backdrop-blur transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-30"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 18 6-6-6-6"></path>
+          </svg>
+        </button>
+      </div>
+    )
+  }
+
+  {
+    showDots && (
+      <div
+        data-hero-dots
+        class="absolute inset-x-0 bottom-4 z-10 flex flex-wrap justify-center gap-2"
+        aria-label="Choose slide"
+      ></div>
+    )
+  }
+</section>
+)
+}
+
+<style is:global>
+  .hero-carousel [data-hero-container] > * {
+    flex: 0 0 100%;
+    min-width: 0;
+  }
+</style>
+
+<script>
+  import EmblaCarousel from 'embla-carousel';
+  import Autoplay from 'embla-carousel-autoplay';
+  import { getCarouselChromeState, resolveHeroCarouselConfig } from '../../../lib/hero-carousel';
+
+  const prefersReducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)',
+  ).matches;
+
+  document.querySelectorAll<HTMLElement>('[data-hero-carousel]').forEach((root) => {
+    const viewport = root.querySelector<HTMLElement>('[data-hero-viewport]');
+    const container = root.querySelector<HTMLElement>('[data-hero-container]');
+    if (!viewport || !container) return;
+
+    const chrome = getCarouselChromeState(container.children.length);
+    if (!chrome.shouldRender) {
+      root.remove();
+      return;
+    }
+
+    viewport.setAttribute('aria-live', chrome.autoplayEnabled ? 'off' : 'polite');
+
+    const rawOptions = JSON.parse(root.dataset.heroOptions || '{}');
+    const autoplayAttr = root.dataset.heroAutoplay;
+    const config = resolveHeroCarouselConfig(
+      {
+        ...rawOptions,
+        autoplay: chrome.autoplayEnabled
+          ? autoplayAttr === 'false'
+            ? false
+            : Number(autoplayAttr ?? 6000)
+          : false,
+      },
+      prefersReducedMotion,
+    );
+
+    const plugins = config.autoplayDelay
+      ? [
+          Autoplay({
+            delay: config.autoplayDelay,
+            stopOnInteraction: false,
+            stopOnMouseEnter: root.dataset.heroPauseOnHover === 'true',
+          }),
+        ]
+      : [];
+
+    const embla = EmblaCarousel(viewport, config.embla, plugins);
+    const slides = embla.slideNodes();
+    const dotsRoot = root.querySelector<HTMLElement>('[data-hero-dots]');
+    const controls = root.querySelector<HTMLElement>('[data-hero-controls]');
+    const prev = root.querySelector<HTMLButtonElement>('[data-hero-prev]');
+    const next = root.querySelector<HTMLButtonElement>('[data-hero-next]');
+
+    if (dotsRoot && !chrome.showDots) dotsRoot.hidden = true;
+    if (controls && !chrome.showControls) controls.hidden = true;
+
+    slides.forEach((slide, index) => {
+      slide.setAttribute('role', 'group');
+      slide.setAttribute('aria-roledescription', 'slide');
+      slide.setAttribute('aria-label', `${index + 1} of ${slides.length}`);
+    });
+
+    const dots =
+      dotsRoot && chrome.showDots
+        ? slides.map((_, index) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.dataset.heroDot = String(index);
+            dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
+            dot.className =
+              'h-2.5 w-2.5 rounded-full bg-white/50 transition-all duration-300 hover:bg-white/80';
+            dot.addEventListener('click', () => embla.scrollTo(index));
+            dotsRoot.append(dot);
+            return dot;
+          })
+        : [];
+
+    const update = () => {
+      const selected = embla.selectedScrollSnap();
+
+      dots.forEach((dot, index) => {
+        const active = index === selected;
+        dot.classList.toggle('w-8', active);
+        dot.classList.toggle('bg-white', active);
+        dot.classList.toggle('w-2.5', !active);
+        dot.classList.toggle('bg-white/50', !active);
+        dot.setAttribute('aria-current', active ? 'true' : 'false');
+      });
+
+      if (prev) prev.disabled = !embla.canScrollPrev();
+      if (next) next.disabled = !embla.canScrollNext();
+    };
+
+    embla.on('select', update).on('reInit', update);
+    update();
+
+    prev?.addEventListener('click', () => embla.scrollPrev());
+    next?.addEventListener('click', () => embla.scrollNext());
+
+    root.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') embla.scrollPrev();
+      if (event.key === 'ArrowRight') embla.scrollNext();
+    });
+  });
+</script>
