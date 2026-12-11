@@ -55,13 +55,13 @@ describe('resolveAutoplayOptions', () => {
     });
   });
 
-  it('drops the pause handlers when they are turned off', () => {
-    expect(
-      resolveAutoplayOptions(resolveHeroCarouselConfig(), {
-        pauseOnHover: false,
-        pauseOnFocus: false,
-      }),
-    ).toMatchObject({ stopOnMouseEnter: false, stopOnFocusIn: false });
+  it('drops the hover pause when it is turned off', () => {
+    expect(resolveAutoplayOptions(resolveHeroCarouselConfig(), { pauseOnHover: false })).toEqual({
+      delay: 6000,
+      stopOnInteraction: false,
+      stopOnMouseEnter: false,
+      stopOnFocusIn: true,
+    });
   });
 });
 

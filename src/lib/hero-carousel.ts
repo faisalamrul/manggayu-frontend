@@ -1,4 +1,5 @@
 import type { EmblaOptionsType } from 'embla-carousel';
+import type { AutoplayOptionsType } from 'embla-carousel-autoplay';
 
 export type HeroCarouselAlign = 'start' | 'center' | 'end';
 
@@ -43,26 +44,24 @@ export function resolveHeroCarouselConfig(
   };
 }
 
-export interface AutoplayOptions {
-  delay: number;
-  stopOnInteraction: boolean;
-  stopOnMouseEnter: boolean;
-  stopOnFocusIn: boolean;
-}
+export type AutoplayOptions = Pick<
+  AutoplayOptionsType,
+  'delay' | 'stopOnInteraction' | 'stopOnMouseEnter' | 'stopOnFocusIn'
+>;
 
 export interface AutoplayPauseInput {
   pauseOnHover?: boolean;
-  pauseOnFocus?: boolean;
 }
 
 /**
  * Translate the resolved carousel config into options for the autoplay
  * plugin, or `null` when autoplay should not run at all (disabled by the
- * caller or by reduced motion). Hover and focus pauses are opt-out.
+ * caller or by reduced motion). Autoplay always pauses while focus is
+ * inside the carousel; the hover pause is opt-out.
  */
 export function resolveAutoplayOptions(
   config: ResolvedHeroCarouselConfig,
-  { pauseOnHover = true, pauseOnFocus = true }: AutoplayPauseInput = {},
+  { pauseOnHover = true }: AutoplayPauseInput = {},
 ): AutoplayOptions | null {
   if (typeof config.autoplayDelay !== 'number') return null;
 
@@ -70,7 +69,7 @@ export function resolveAutoplayOptions(
     delay: config.autoplayDelay,
     stopOnInteraction: false,
     stopOnMouseEnter: pauseOnHover,
-    stopOnFocusIn: pauseOnFocus,
+    stopOnFocusIn: true,
   };
 }
 

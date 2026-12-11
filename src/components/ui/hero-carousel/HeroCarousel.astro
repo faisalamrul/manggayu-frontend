@@ -10,8 +10,7 @@ const {
   dragFree,
   showControls = true,
   showDots = true,
-  pauseOnHover = true,
-  pauseOnFocus = true,
+  pauseOnHover,
   className = '',
   label = 'Hero carousel',
 } = Astro.props;
@@ -27,8 +26,7 @@ const hasSlides = slotContent.trim().length > 0;
   class={`hero-carousel relative isolate ${className}`}
   data-hero-carousel
   data-hero-options={options}
-  data-hero-pause-on-hover={pauseOnHover ? 'true' : 'false'}
-  data-hero-pause-on-focus={pauseOnFocus ? 'true' : 'false'}
+  data-hero-pause-on-hover={pauseOnHover === false ? 'false' : 'true'}
   aria-roledescription="carousel"
   aria-label={label}
 >
@@ -89,6 +87,13 @@ const hasSlides = slotContent.trim().length > 0;
   .hero-carousel [data-hero-dots][hidden] {
     display: none;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-carousel [data-hero-dots] > *,
+    .hero-carousel [data-hero-controls] button {
+      transition: none;
+    }
+  }
 </style>
 
 <script>
@@ -125,10 +130,11 @@ const hasSlides = slotContent.trim().length > 0;
     );
 
     const autoplayOptions = resolveAutoplayOptions(config, {
-      pauseOnHover: root.dataset.heroPauseOnHover === 'true',
-      pauseOnFocus: root.dataset.heroPauseOnFocus === 'true',
+      pauseOnHover: root.dataset.heroPauseOnHover !== 'false',
     });
-    const plugins = autoplayOptions ? [Autoplay(autoplayOptions)] : [];
+    const plugins = autoplayOptions
+      ? [Autoplay({ ...autoplayOptions, rootNode: () => root })]
+      : [];
 
     const embla = EmblaCarousel(viewport, config.embla, plugins);
     const slides = embla.slideNodes();
