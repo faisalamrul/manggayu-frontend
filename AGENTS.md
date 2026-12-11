@@ -4,7 +4,7 @@
 
 Issues and specs live as GitHub issues in `faisalamrul/manggayu-frontend` (via `gh` CLI). See `docs/agents/issue-tracker.md`.
 
-Close a ticket with a short completion summary once its work is committed; native blockers only clear when the blocker is closed.
+Close a ticket with a short completion summary once its work is committed.
 
 ### Triage labels
 

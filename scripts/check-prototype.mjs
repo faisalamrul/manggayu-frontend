@@ -1,9 +1,17 @@
 import { readFile } from 'node:fs/promises';
 
-const html = await readFile(
-  new URL('../dist/hero-carousel-prototype/index.html', import.meta.url),
-  'utf8',
-);
+let html;
+try {
+  html = await readFile(
+    new URL('../dist/hero-carousel-prototype/index.html', import.meta.url),
+    'utf8',
+  );
+} catch (error) {
+  console.error(
+    `Prototype check failed: cannot read the built prototype page (${error.code ?? error.message}). Run npm run build first.`,
+  );
+  process.exit(1);
+}
 
 const expected = {
   empty: { carousels: 0, slides: 0, dots: 0, controls: 0 },
@@ -16,7 +24,7 @@ const failures = [];
 
 for (const [name, counts] of Object.entries(expected)) {
   const start = html.indexOf(`data-prototype-section="${name}"`);
-  const end = start === -1 ? -1 : html.indexOf('</section>', start);
+  const end = start === -1 ? -1 : html.indexOf('<!-- /prototype-section -->', start);
   if (start === -1 || end === -1) {
     failures.push(`missing prototype section "${name}"`);
     continue;
@@ -42,5 +50,5 @@ if (failures.length > 0) {
   for (const failure of failures) console.error(`- ${failure}`);
   process.exitCode = 1;
 } else {
-  console.log('Prototype check passed (0, 1, many, and non-looping slides).');
+  console.log('Prototype markup check passed (0, 1, many, and non-looping slides).');
 }
