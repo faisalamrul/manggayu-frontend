@@ -16,4 +16,10 @@ export interface HeaderProps {
   logoAlt?: string;
   navItems?: readonly NavItem[];
   cta?: HeaderCta;
+  /**
+   * Let the header sit on top of hero content instead of taking part in the
+   * document flow. Use it when the hero background should extend behind the
+   * header. Default: false.
+   */
+  overlay?: boolean;
 }

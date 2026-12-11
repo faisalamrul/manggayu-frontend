@@ -32,34 +32,33 @@ const heroPromos = [
 ];
 
 const heroSlideClass =
-  'w-full px-4 sm:px-6 py-12 lg:py-20 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center min-h-[28rem] lg:min-h-[34rem]';
+  'w-full px-4 sm:px-6 pt-24 pb-12 lg:pt-28 lg:pb-20 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center min-h-[28rem] lg:min-h-[34rem]';
 const heroImageClass = 'relative aspect-[4/3] lg:aspect-square overflow-hidden rounded-3xl';
 ---
 
 <div class="bg-warm-cream text-ink-dark font-sans min-h-screen pb-24">
-  <!-- 1. Sticky Navbar -->
-  <Header />
+  <!-- 1. Header and hero over the shared background -->
+  <div class="relative isolate overflow-hidden">
+    <Image
+      src={heroDesign}
+      alt=""
+      class="absolute inset-0 h-full w-full object-cover"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-warm-cream/85 via-warm-cream/45 to-transparent"></div>
 
-  <!-- 2. Hero Carousel -->
-  <div id="a-top">
+    <Header overlay />
+
+    <!-- 2. Hero Carousel -->
+    <div id="a-top" class="relative">
     <HeroCarousel label="Sorotan Manggayu" className="max-w-6xl mx-auto">
-      <div class="relative w-full min-h-[20rem] overflow-hidden sm:min-h-[28rem] lg:min-h-[34rem]">
-        <h1 class="sr-only">Manisnya Mangga Indramayu, Dalam Kemasan Modern</h1>
-        <Image
-          src={heroDesign}
-          alt=""
-          class="absolute inset-0 h-full w-full object-cover"
-        />
-      </div>
-
       <div class={heroSlideClass}>
         <div class="lg:col-span-7 space-y-6">
           <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mango-gold/20 text-terracotta text-xs font-semibold tracking-wider uppercase">
             Oleh-Oleh Khas Indramayu
           </span>
-          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-forest-green leading-tight">
+          <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-forest-green leading-tight">
             Manisnya Mangga Indramayu, Dalam Kemasan Modern
-          </h2>
+          </h1>
           <p class="text-base sm:text-lg text-ink-dark/80 max-w-xl leading-relaxed">
             Diolah langsung bersama petani lokal Kota Mangga menjadi minuman segar, keripik renyah, dodol, pie, hingga hampers eksklusif untuk keluarga di seluruh Indonesia.
           </p>
@@ -162,6 +161,7 @@ const heroImageClass = 'relative aspect-[4/3] lg:aspect-square overflow-hidden r
         </div>
       ))}
     </HeroCarousel>
+    </div>
   </div>
 
   <!-- 3. Full-Width Split-Stage Product Carousel -->

@@ -22,7 +22,12 @@ const {
   logoAlt = 'Logo Manggayu',
   navItems = DEFAULT_NAV_ITEMS,
   cta = DEFAULT_CTA,
+  overlay = false,
 } = Astro.props;
+
+const headerClass = overlay
+  ? 'absolute inset-x-0 top-0 z-30 bg-gradient-to-b from-warm-cream/80 via-warm-cream/30 to-transparent'
+  : 'sticky top-0 z-30 bg-warm-cream/90 backdrop-blur border-b border-forest-green/10';
 
 function trackAttrs(
   item: { label: string; href: string },
@@ -40,7 +45,7 @@ function trackAttrs(
 }
 ---
 
-<header class="sticky top-0 z-30 bg-warm-cream/90 backdrop-blur border-b border-forest-green/10">
+<header class={headerClass}>
   <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
     <a href={homeHref} class="flex items-center gap-2 font-serif font-bold text-xl text-forest-green">
       <Image src={logoSrc} class="w-[100px]" alt={logoAlt} />
