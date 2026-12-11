@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import heroDesign from '@/assets/Manisnya Mangga Indramayu, Dalam Kemasan Modern.webp';
+import heroBackground from '@/assets/1.webp';
 import { Header } from '@/components/ui/header';
 import { HeroCarousel } from '@/components/ui/hero-carousel';
 import { CATEGORY_FILTERS, getCatalog } from '@/lib/catalog';
@@ -21,7 +21,7 @@ const products = getCatalog();
         <div class="relative min-h-[24rem] w-full overflow-hidden sm:min-h-[32rem] lg:min-h-[40rem]">
           <h1 class="sr-only">Manisnya Mangga Indramayu, Dalam Kemasan Modern</h1>
           <Image
-            src={heroDesign}
+            src={heroBackground}
             alt=""
             class="absolute inset-0 h-full w-full object-cover"
           />
