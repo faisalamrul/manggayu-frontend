@@ -98,49 +98,33 @@ describe('getCarouselChromeState', () => {
 
 describe('getCarouselControlState', () => {
   it('disables both arrows when there are no slides', () => {
-    expect(getCarouselControlState({ selectedIndex: 0, slideCount: 0 })).toEqual({
-      prevDisabled: true,
-      nextDisabled: true,
-    });
+    expect(
+      getCarouselControlState({ slideCount: 0, canScrollPrev: false, canScrollNext: false }),
+    ).toEqual({ prevDisabled: true, nextDisabled: true });
   });
 
-  it('disables both arrows for a single slide', () => {
-    expect(getCarouselControlState({ selectedIndex: 0, slideCount: 1 })).toEqual({
-      prevDisabled: true,
-      nextDisabled: true,
-    });
+  it('disables both arrows for a single slide even if Embla reports it can scroll', () => {
+    expect(
+      getCarouselControlState({ slideCount: 1, canScrollPrev: true, canScrollNext: true }),
+    ).toEqual({ prevDisabled: true, nextDisabled: true });
   });
 
-  it('keeps both arrows enabled when looping', () => {
-    expect(getCarouselControlState({ selectedIndex: 0, slideCount: 3, loop: true })).toEqual({
-      prevDisabled: false,
-      nextDisabled: false,
-    });
-    expect(getCarouselControlState({ selectedIndex: 2, slideCount: 3, loop: true })).toEqual({
-      prevDisabled: false,
-      nextDisabled: false,
-    });
+  it('enables both arrows when Embla can scroll in both directions', () => {
+    expect(
+      getCarouselControlState({ slideCount: 3, canScrollPrev: true, canScrollNext: true }),
+    ).toEqual({ prevDisabled: false, nextDisabled: false });
   });
 
-  it('keeps both arrows enabled in the middle without looping', () => {
-    expect(getCarouselControlState({ selectedIndex: 1, slideCount: 3, loop: false })).toEqual({
-      prevDisabled: false,
-      nextDisabled: false,
-    });
+  it('disables the previous arrow at the start', () => {
+    expect(
+      getCarouselControlState({ slideCount: 3, canScrollPrev: false, canScrollNext: true }),
+    ).toEqual({ prevDisabled: true, nextDisabled: false });
   });
 
-  it('disables the previous arrow on the first slide without looping', () => {
-    expect(getCarouselControlState({ selectedIndex: 0, slideCount: 3, loop: false })).toEqual({
-      prevDisabled: true,
-      nextDisabled: false,
-    });
-  });
-
-  it('disables the next arrow on the last slide without looping', () => {
-    expect(getCarouselControlState({ selectedIndex: 2, slideCount: 3, loop: false })).toEqual({
-      prevDisabled: false,
-      nextDisabled: true,
-    });
+  it('disables the next arrow at the end', () => {
+    expect(
+      getCarouselControlState({ slideCount: 3, canScrollPrev: true, canScrollNext: false }),
+    ).toEqual({ prevDisabled: false, nextDisabled: true });
   });
 });
 

@@ -98,9 +98,9 @@ export function getCarouselChromeState(slideCount: number): CarouselChromeState 
 }
 
 export interface CarouselControlStateInput {
-  selectedIndex: number;
   slideCount: number;
-  loop?: boolean;
+  canScrollPrev: boolean;
+  canScrollNext: boolean;
 }
 
 export interface CarouselControlState {
@@ -109,23 +109,19 @@ export interface CarouselControlState {
 }
 
 /**
- * Decide whether the prev/next arrows should be disabled. With nothing to
- * scroll (zero or one slide) both are useless. When looping, Embla can
- * always move in either direction; without looping the arrows are disabled
- * at the respective ends.
+ * Fold Embla's own scroll capability into arrow disabled state. Embla is
+ * the source of truth for boundaries (it accounts for align, dragFree and
+ * looping); this only adds the rule that a carousel with nothing to scroll
+ * disables both arrows.
  */
 export function getCarouselControlState({
-  selectedIndex,
   slideCount,
-  loop = true,
+  canScrollPrev,
+  canScrollNext,
 }: CarouselControlStateInput): CarouselControlState {
   if (slideCount <= 1) return { prevDisabled: true, nextDisabled: true };
-  if (loop) return { prevDisabled: false, nextDisabled: false };
 
-  return {
-    prevDisabled: selectedIndex <= 0,
-    nextDisabled: selectedIndex >= slideCount - 1,
-  };
+  return { prevDisabled: !canScrollPrev, nextDisabled: !canScrollNext };
 }
 
 export type CarouselKeyboardAction = 'prev' | 'next' | null;

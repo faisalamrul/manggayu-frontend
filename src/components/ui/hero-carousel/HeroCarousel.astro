@@ -38,7 +38,7 @@ const hasSlides = slotContent.trim().length > 0;
 
   {
     showControls && (
-      <div data-hero-controls hidden class="pointer-events-none absolute inset-x-0 top-1/2 z-10 hidden -translate-y-1/2 justify-between px-3 sm:flex sm:px-4">
+      <div data-hero-controls hidden class="pointer-events-none absolute inset-x-0 top-1/2 z-10 flex -translate-y-1/2 justify-between px-3 max-sm:hidden sm:px-4">
         <button
           type="button"
           data-hero-prev
@@ -183,9 +183,9 @@ const hasSlides = slotContent.trim().length > 0;
       });
 
       const controlState = getCarouselControlState({
-        selectedIndex: selected,
-        slideCount: slides.length,
-        loop: config.embla.loop,
+        slideCount: embla.scrollSnapList().length,
+        canScrollPrev: embla.canScrollPrev(),
+        canScrollNext: embla.canScrollNext(),
       });
 
       if (prev) prev.disabled = controlState.prevDisabled;
@@ -201,6 +201,9 @@ const hasSlides = slotContent.trim().length > 0;
     root.addEventListener('keydown', (event) => {
       const action = getKeyboardAction(event.key);
       if (!action) return;
+
+      const canMove = action === 'prev' ? embla.canScrollPrev() : embla.canScrollNext();
+      if (!canMove) return;
 
       event.preventDefault();
       if (action === 'prev') embla.scrollPrev();
