@@ -49,4 +49,23 @@ describe('Storefront layout', () => {
     // wrapper, the header disappears as soon as the hero scrolls away.
     expect(headerParent).not.toBe(heroParent);
   });
+
+  it('keeps hero overlay text in the same horizontal container as the header and sections', () => {
+    const html = markup();
+    // The overlay wrapper is absolute; the first child is the text container
+    // that must line up with the logo and the page sections.
+    const textContainers = [
+      ...html.matchAll(
+        /<div class="pointer-events-none absolute inset-0 z-10[^"]*">\s*<div class="([^"]+)"/g,
+      ),
+    ].map((match) => match[1] ?? '');
+
+    expect(textContainers).toHaveLength(2);
+    for (const classes of textContainers) {
+      expect(classes).toContain('mx-auto');
+      expect(classes).toContain('max-w-6xl');
+      expect(classes).toContain('px-4');
+      expect(classes).toContain('sm:px-6');
+    }
+  });
 });
