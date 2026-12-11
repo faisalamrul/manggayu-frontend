@@ -27,7 +27,7 @@ const heroBackgrounds = [heroBackground, heroBackground2, heroBackground3];
     <!-- 2. Hero Carousel -->
     <div id="a-top">
       <h1 class="sr-only">Manggayu — Oleh-Oleh Khas Indramayu</h1>
-      <HeroCarousel label="Sorotan Manggayu" dotsPosition="below">
+      <HeroCarousel label="Sorotan Manggayu" dotsPosition="below" autoplay={false}>
         {heroBackgrounds.map((background, index) => (
           <div class="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/9]">
             <Image
