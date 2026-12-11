@@ -1,0 +1,8 @@
+# Coding Standards
+
+Judgement calls for the review agent. Mechanical rules belong in the linter or CI, not here.
+
+## UI
+
+- Don't set a Tailwind utility statically when the same utility is toggled at runtime (for example `bg-white` in the base class string and again in `update()`). Tailwind's output order decides the winner, not the order in the class attribute, so the static class can silently override the toggle. Keep runtime-toggled utilities out of the base string, and check the compiled CSS when both are needed.
+- Prefer a library's own capability queries over reimplemented index arithmetic for boundary state (for example Embla's `canScrollPrev()`/`canScrollNext()` over `selectedIndex >= slideCount - 1`). The library accounts for `align`, `dragFree`, looping, and slides-per-view; arithmetic does not.

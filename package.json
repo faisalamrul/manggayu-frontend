@@ -6,6 +6,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "check": "astro check",
+    "check:prototype": "node scripts/check-prototype.mjs",
     "preview": "astro preview",
     "test": "vitest run"
   },

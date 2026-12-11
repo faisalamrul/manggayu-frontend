@@ -60,7 +60,7 @@ const manySlides = [
           Dots dan panah disembunyikan, autoplay dimatikan.
         </p>
         <HeroCarousel label="Single-slide hero carousel" className="overflow-hidden rounded-lg">
-          <div class="flex h-48 flex-col justify-center bg-forest-green px-6 text-warm-cream sm:h-64">
+          <div class="flex h-48 flex-col justify-center bg-forest-green px-6 text-warm-cream sm:h-64" data-prototype-slide>
             <h3 class="font-serif text-2xl font-bold">Satu slide saja</h3>
             <p class="mt-2 text-sm">Tidak ada kontrol karena tidak ada yang bisa digeser.</p>
           </div>
@@ -82,6 +82,7 @@ const manySlides = [
             manySlides.map((slide) => (
               <div
                 class={`flex h-48 flex-col justify-center px-6 sm:h-64 ${slide.className}`}
+                data-prototype-slide
               >
                 <h3 class="font-serif text-2xl font-bold">{slide.title}</h3>
                 <p class="mt-2 text-sm">{slide.body}</p>
@@ -106,6 +107,7 @@ const manySlides = [
             manySlides.slice(0, 3).map((slide) => (
               <div
                 class={`flex h-40 flex-col justify-center px-6 sm:h-56 ${slide.className}`}
+                data-prototype-slide
               >
                 <h3 class="font-serif text-xl font-bold">{slide.title}</h3>
               </div>
