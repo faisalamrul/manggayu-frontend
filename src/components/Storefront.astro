@@ -22,13 +22,34 @@ const heroBackgrounds = [heroBackground, heroBackground2, heroBackground3];
     <div id="a-top">
       <h1 class="sr-only">Manggayu — Oleh-Oleh Khas Indramayu</h1>
       <HeroCarousel label="Sorotan Manggayu" dotsPosition="below">
-        {heroBackgrounds.map((background) => (
+        {heroBackgrounds.map((background, index) => (
           <div class="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/9]">
             <Image
               src={background}
               alt=""
               class="absolute inset-0 h-full w-full object-cover object-center"
             />
+            {index === 1 && (
+              <>
+                <div class="absolute inset-0 bg-ink-dark/40" aria-hidden="true" />
+                <div class="pointer-events-none absolute inset-0 z-10 flex items-center px-6 sm:px-12">
+                  <div class="max-w-xl space-y-4 text-warm-cream">
+                    <span class="inline-flex items-center rounded-full bg-warm-cream/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider backdrop-blur-sm">
+                      Oleh-Oleh Khas Indramayu
+                    </span>
+                    <h2 class="font-serif text-3xl font-bold leading-tight sm:text-5xl">
+                      Manisnya Mangga Indramayu, Dalam Kemasan Modern
+                    </h2>
+                    <a
+                      href="#a-carousel"
+                      class="pointer-events-auto inline-flex rounded-full bg-terracotta px-6 py-3 text-sm font-semibold text-warm-cream transition hover:opacity-90"
+                    >
+                      Jelajahi Produk
+                    </a>
+                  </div>
+                </div>
+              </>
+            )}
           </div>
         ))}
       </HeroCarousel>
