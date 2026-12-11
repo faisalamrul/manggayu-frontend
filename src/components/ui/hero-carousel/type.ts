@@ -27,6 +27,11 @@ export interface HeroCarouselProps {
   /** Render the dot indicators. Default: true. */
   showDots?: boolean;
   /**
+   * Where the dots sit: over the slides or in a strip below them.
+   * Default: 'overlay'.
+   */
+  dotsPosition?: 'overlay' | 'below';
+  /**
    * Pause autoplay while the pointer is over the carousel. Autoplay always
    * pauses while focus is inside the carousel. Default: true.
    */

@@ -16,18 +16,18 @@ const heroBackgrounds = [heroBackground, heroBackground2, heroBackground3];
 <div class="bg-warm-cream text-ink-dark font-sans min-h-screen pb-24">
   <!-- 1. Header over the hero design -->
   <div class="relative">
-    <Header overlay />
+    <Header />
 
     <!-- 2. Hero Carousel -->
     <div id="a-top">
-      <h1 class="sr-only">Manisnya Mangga Indramayu, Dalam Kemasan Modern</h1>
-      <HeroCarousel label="Sorotan Manggayu">
+      <h1 class="sr-only">Manggayu — Oleh-Oleh Khas Indramayu</h1>
+      <HeroCarousel label="Sorotan Manggayu" dotsPosition="below">
         {heroBackgrounds.map((background) => (
-          <div class="relative min-h-[24rem] w-full overflow-hidden sm:min-h-[32rem] lg:min-h-[40rem]">
+          <div class="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/9]">
             <Image
               src={background}
               alt=""
-              class="absolute inset-0 h-full w-full object-cover"
+              class="absolute inset-0 h-full w-full object-cover object-center"
             />
           </div>
         ))}

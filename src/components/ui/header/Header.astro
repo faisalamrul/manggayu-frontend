@@ -27,7 +27,7 @@ const {
 
 const headerClass = overlay
   ? 'absolute inset-x-0 top-0 z-30'
-  : 'sticky top-0 z-30 bg-warm-cream/90 backdrop-blur border-b border-forest-green/10';
+  : 'sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-forest-green/10';
 
 function trackAttrs(
   item: { label: string; href: string },
@@ -102,7 +102,7 @@ function trackAttrs(
   <nav
     id="mobile-nav-menu"
     aria-label="Navigasi mobile"
-    class="hidden md:hidden bg-warm-cream border-t border-forest-green/10 px-4 py-4 space-y-3 text-sm font-medium"
+    class="hidden md:hidden bg-white border-t border-forest-green/10 px-4 py-4 space-y-3 text-sm font-medium"
   >
     {
       navItems.map((item) => (
