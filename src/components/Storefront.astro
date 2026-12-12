@@ -15,7 +15,20 @@ import { getCatalog } from '@/lib/catalog';
 import { buildOrderInquiry, getStartingPrice } from '@/lib/order-inquiry';
 import { resolveProductAsset } from '@/lib/catalog-assets';
 
-const products = getCatalog();
+const catalog = getCatalog();
+
+// Only these Products are available right now; the slider shows just them.
+const SLIDER_PRODUCT_SLUGS = [
+  'manisan-mangga-jar',
+  'dodol-mangga-tradisional',
+  'pie-mangga-khas-indramayu',
+] as const;
+
+const products = SLIDER_PRODUCT_SLUGS.map((slug) => {
+  const product = catalog.find((p) => p.slug === slug);
+  if (!product) throw new Error(`Unknown slider Product slug "${slug}"`);
+  return product;
+});
 const heroBackgrounds = [heroBackground, heroBackground2, heroBackground3];
 
 function generalInquiryUrl(message: string) {
