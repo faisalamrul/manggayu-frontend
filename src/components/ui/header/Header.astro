@@ -16,8 +16,8 @@ function trackAttrs(label: string, href: string, kind: 'nav' | 'cta') {
 }
 ---
 
-<header class="sticky top-0 z-30 bg-white/95 backdrop-blur">
-  <div class="border-b border-forest-green/10">
+<header data-header class="sticky top-0 z-30 bg-white/95 backdrop-blur">
+  <div data-header-top class="border-b border-forest-green/10">
     <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
       <a href="/" class="flex items-center gap-2 font-serif text-xl font-bold text-forest-green">
         <Image src={defaultLogo} class="h-16 w-auto" alt="Logo Manggayu" />
@@ -89,10 +89,19 @@ function trackAttrs(label: string, href: string, kind: 'nav' | 'cta') {
     </div>
   </div>
 
-  <nav aria-label="Navigasi utama" class="hidden shadow-md md:block">
-    <ul
-      class="no-scrollbar mx-auto flex max-w-6xl justify-start gap-5 overflow-x-auto px-4 py-1.5 text-sm font-medium md:justify-end sm:px-6"
-    >
+  <nav data-header-nav aria-label="Navigasi utama" class="hidden shadow-md md:block">
+    <div class="mx-auto flex max-w-6xl items-center gap-4 px-4 sm:px-6">
+      <a
+        href="/"
+        data-nav-logo
+        aria-label="Beranda Manggayu"
+        class="flex shrink-0 items-center font-serif text-xl font-bold text-forest-green"
+      >
+        <Image src={defaultLogo} class="h-8 w-auto" alt="Logo Manggayu" />
+      </a>
+      <ul
+        class="no-scrollbar flex flex-1 justify-end gap-5 overflow-x-auto py-1.5 text-sm font-medium"
+      >
       {
         NAV_ITEMS.map((item) => {
           const active = isNavItemActive(pathname, item.href);
@@ -113,7 +122,8 @@ function trackAttrs(label: string, href: string, kind: 'nav' | 'cta') {
           );
         })
       }
-    </ul>
+      </ul>
+    </div>
   </nav>
 </header>
 
@@ -155,6 +165,33 @@ function trackAttrs(label: string, href: string, kind: 'nav' | 'cta') {
       }
     });
   }
+
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const headerNav = document.querySelector<HTMLElement>('[data-header-nav]');
+  const headerTop = document.querySelector<HTMLElement>('[data-header-top]');
+
+  if (header && headerNav && headerTop) {
+    const desktop = window.matchMedia('(min-width: 768px)');
+    let topHeight = headerTop.offsetHeight;
+
+    const updateHeader = () => {
+      if (!header.hasAttribute('data-scrolled')) {
+        topHeight = headerTop.offsetHeight;
+      }
+      header.style.setProperty('--header-top-height', `${topHeight}px`);
+
+      if (!desktop.matches) {
+        header.removeAttribute('data-scrolled');
+        return;
+      }
+      header.toggleAttribute('data-scrolled', window.scrollY >= headerNav.offsetHeight);
+    };
+
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    window.addEventListener('resize', updateHeader);
+    desktop.addEventListener('change', updateHeader);
+    updateHeader();
+  }
 </script>
 
 <style>
@@ -188,7 +225,42 @@ function trackAttrs(label: string, href: string, kind: 'nav' | 'cta') {
     display: block;
   }
 
+  [data-header-top] {
+    overflow: hidden;
+    max-height: var(--header-top-height, 4rem);
+    transition:
+      max-height 300ms ease,
+      opacity 300ms ease;
+  }
+
+  [data-nav-logo] {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-0.5rem);
+    transition:
+      opacity 300ms ease,
+      transform 300ms ease,
+      visibility 0s linear 300ms;
+  }
+
+  @media (min-width: 768px) {
+    [data-header][data-scrolled] [data-header-top] {
+      max-height: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    [data-header][data-scrolled] [data-nav-logo] {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+      transition-delay: 100ms, 100ms, 0s;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
+    [data-header-top],
+    [data-nav-logo],
     [data-nav-panel] {
       transition: none;
     }
