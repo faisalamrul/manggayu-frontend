@@ -456,3 +456,12 @@ const contactUrl = generalInquiryUrl('Halo Manggayu, saya mau bertanya.');
     }),
   );
 </script>
+
+<style>
+  /* The last section can only reach the top of the viewport when navigated
+     to if there is room to scroll past it. Add that room only while it is
+     the active target, so the page does not end with a large empty gap. */
+  #a-kontak:target {
+    margin-bottom: calc(100dvh - 10rem);
+  }
+</style>
