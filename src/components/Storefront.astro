@@ -9,6 +9,7 @@ import { Image } from 'astro:assets';
 import heroBackground from '@/assets/1.webp';
 import heroBackground2 from '@/assets/2.webp';
 import heroBackground3 from '@/assets/3.webp';
+import logoWhite from '@/assets/logo_white.png';
 import { Header } from '@/components/ui/header';
 import { HeroCarousel } from '@/components/ui/hero-carousel';
 import { CATEGORY_FILTERS, getCatalog } from '@/lib/catalog';
@@ -39,22 +40,42 @@ const heroBackgrounds = [heroBackground, heroBackground2, heroBackground3];
               <>
                 <div class="absolute inset-0 bg-black/20" aria-hidden="true" />
                 <div class="pointer-events-none absolute inset-0 z-10 font-open-sauce text-white">
-                  <div class="mx-auto flex h-full max-w-6xl flex-col justify-between px-4 py-10 sm:px-6 sm:py-14">
-                    <div class="max-w-[18rem] space-y-1 sm:max-w-xl">
-                      <h2 class="text-xl leading-tight sm:text-5xl">
-                        <span class="font-semibold">Praktis &amp; Higienis</span>
-                      </h2>
-                      <p class="pl-2 text-xs font-light sm:pl-3 sm:text-lg">
-                        Pengiriman Seluruh Indonesia
-                      </p>
+                  <div class="mx-auto flex h-full max-w-6xl flex-col justify-between px-4 pt-10 pb-6 sm:px-6 sm:pt-14 sm:pb-9">
+                    <div class="flex items-start justify-between gap-4">
+                      <div class="max-w-[18rem] space-y-1 sm:max-w-xl">
+                        <h2 class="mt-2 text-xl leading-tight sm:mt-5 sm:text-5xl">
+                          <span class="font-semibold">Praktis &amp; Higienis</span>
+                        </h2>
+                        <p class="pl-2 text-xs font-light sm:pl-3 sm:text-lg">
+                          Pengiriman Seluruh Indonesia
+                        </p>
+                      </div>
+                      <Image
+                        src={logoWhite}
+                        alt=""
+                        aria-hidden="true"
+                        class="-mt-8 h-20 w-auto shrink-0 sm:-mt-12 sm:h-36"
+                      />
                     </div>
-                    <div class="max-w-[15rem] space-y-2 sm:max-w-xl">
-                      <p class="text-[8px] font-semibold uppercase tracking-wide sm:text-base">
-                        100% Real Mango, No Preservatives
-                      </p>
-                      <p class="text-[8px] font-normal italic sm:text-base">
-                        Pie Mangga | Manisan Mangga | Dodol Mangga
-                      </p>
+                    <div class="flex items-start justify-between gap-3">
+                      <div>
+                        <p class="text-[8px] font-semibold uppercase leading-none tracking-wide sm:text-base">
+                          100% Real Mango, No Preservatives
+                        </p>
+                        <p class="mt-1 max-w-[15rem] text-[8px] font-normal leading-none sm:mt-2 sm:max-w-xl sm:text-base">
+                          Pie Mangga | Manisan Mangga | Dodol Mangga
+                        </p>
+                      </div>
+                      <div class="flex items-start gap-1.5">
+                        <span class="text-xl font-bold leading-none sm:text-5xl">#</span>
+                        <div class="flex flex-col leading-none">
+                          <span class="text-[10px] font-semibold leading-none sm:text-base">Bawa pulang</span>
+                          <span class="-mt-1 leading-none">
+                            <span class="text-[8px] font-normal italic sm:text-sm">manisnya</span>
+                            <span class="ml-1 text-xs font-semibold sm:text-xl">Indramayu</span>
+                          </span>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>

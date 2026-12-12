@@ -23,3 +23,11 @@ _Avoid_: Option, SKU, size
 **Order Inquiry**:
 A pre-filled purchase or store inquiry initiated by a visitor toward an external sales channel (WhatsApp or marketplace), optionally targeting a specific **Product** and **Variant**.
 _Avoid_: Checkout, cart, transaction
+
+**Hero Slide**:
+A promotional panel in the storefront hero carousel, combining a background image with overlaid campaign copy.
+_Avoid_: Banner, slide (alone)
+
+**Product Slide**:
+A panel in the product showcase carousel that presents one **Product** or a group of **Products**.
+_Avoid_: Slide (alone), card

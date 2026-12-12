@@ -35,7 +35,7 @@ Dokumen ini adalah rancangan desain visual, arsitektur folder, kontrak data, dan
 - **Skala Responsif (`clamp` / Tailwind breakpoints)**:
   - `h1` Hero: `text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight`
   - `h2` Section: `text-2xl sm:text-3xl font-semibold`
-  - Body: `text-base leading-relaxed` (minimum `16px` di mobile untuk keterbacaan & SEO mobile-friendly)
+  - Body: `text-base leading-relaxed` (minimum `12px` untuk seluruh teks di mobile; body tetap 16px untuk keterbacaan & SEO mobile-friendly)
 
 ---
 
