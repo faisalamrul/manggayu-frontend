@@ -80,15 +80,6 @@ function trackAttrs(label: string, href: string, kind: 'nav' | 'cta') {
               })
             }
           </div>
-
-          <a
-            href={PRIMARY_CTA.href}
-            {...trackAttrs(PRIMARY_CTA.label, PRIMARY_CTA.href, 'cta')}
-            class="flex w-full items-center justify-center gap-2 rounded-xl bg-mango-gold px-4 py-3 text-sm font-semibold text-white transition hover:bg-mango-gold-hover"
-          >
-            <NavIcon name="kontak" class="h-4 w-4" />
-            {PRIMARY_CTA.label}
-          </a>
         </div>
       </div>
     </div>
