@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { NAV_ITEMS, PRIMARY_CTA, isNavItemActive } from './navigation';
+import { MOBILE_NAV_ITEMS, NAV_ITEMS, PRIMARY_CTA, isNavItemActive } from './navigation';
 
 describe('NAV_ITEMS', () => {
   it('lists the six primary pages in order', () => {
@@ -19,6 +19,30 @@ describe('NAV_ITEMS', () => {
       '/blog',
       '/kontak',
     ]);
+  });
+});
+
+describe('MOBILE_NAV_ITEMS', () => {
+  it('keeps every primary destination and surfaces Reseller / Mitra', () => {
+    expect(MOBILE_NAV_ITEMS.map((item) => item.label)).toEqual([
+      'Beranda',
+      'Produk',
+      'Cerita Kami',
+      'FAQ',
+      'Reseller / Mitra',
+      'Artikel',
+      'Kontak',
+    ]);
+    expect(MOBILE_NAV_ITEMS.find((item) => item.label === 'Artikel')?.href).toBe('/blog');
+    expect(MOBILE_NAV_ITEMS.find((item) => item.label === 'Reseller / Mitra')?.href).toBe(
+      '/#a-reseller',
+    );
+  });
+
+  it('gives every item an icon', () => {
+    for (const item of MOBILE_NAV_ITEMS) {
+      expect(item.icon, item.label).toBeTruthy();
+    }
   });
 });
 

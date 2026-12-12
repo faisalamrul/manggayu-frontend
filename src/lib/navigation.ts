@@ -1,3 +1,5 @@
+import type { NavIconName } from '@/components/ui/nav-icon/type';
+
 export interface NavItem {
   label: string;
   href: string;
@@ -11,6 +13,25 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { label: 'FAQ', href: '/faq' },
   { label: 'Blog', href: '/blog' },
   { label: 'Kontak', href: '/kontak' },
+];
+
+export interface MobileNavItem extends NavItem {
+  icon: NavIconName;
+}
+
+/**
+ * Destinations shown in the mobile grid drawer. It keeps the primary pages,
+ * surfaces Reseller / Mitra from the Beranda storefront, and labels the Blog
+ * page as "Artikel" for the mobile audience.
+ */
+export const MOBILE_NAV_ITEMS: readonly MobileNavItem[] = [
+  { label: 'Beranda', href: '/', icon: 'home' },
+  { label: 'Produk', href: '/produk', icon: 'produk' },
+  { label: 'Cerita Kami', href: '/cerita-kami', icon: 'cerita' },
+  { label: 'FAQ', href: '/faq', icon: 'faq' },
+  { label: 'Reseller / Mitra', href: '/#a-reseller', icon: 'reseller' },
+  { label: 'Artikel', href: '/blog', icon: 'artikel' },
+  { label: 'Kontak', href: '/kontak', icon: 'kontak' },
 ];
 
 export interface CtaItem {
