@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { NAV_ITEMS } from './navigation';
 
 const source = readFileSync(
   fileURLToPath(new URL('../components/Storefront.astro', import.meta.url)),
@@ -34,22 +35,6 @@ function openElementsAt(html: string, index: number): number[] {
 }
 
 describe('Storefront layout', () => {
-  it('does not trap the sticky header inside the hero wrapper', () => {
-    const html = markup();
-    const headerIndex = html.indexOf('<Header />');
-    const heroIndex = html.indexOf('id="a-top"');
-
-    expect(headerIndex).toBeGreaterThan(-1);
-    expect(heroIndex).toBeGreaterThan(-1);
-
-    const headerParent = openElementsAt(html, headerIndex).at(-1);
-    const heroParent = openElementsAt(html, heroIndex).at(-1);
-
-    // A sticky header is bounded by its parent. If both sit in the same
-    // wrapper, the header disappears as soon as the hero scrolls away.
-    expect(headerParent).not.toBe(heroParent);
-  });
-
   it('keeps hero overlay text in the same horizontal container as the header and sections', () => {
     const html = markup();
     // The overlay wrapper is absolute; the first child is the text container
@@ -66,6 +51,44 @@ describe('Storefront layout', () => {
       expect(classes).toContain('max-w-6xl');
       expect(classes).toContain('px-4');
       expect(classes).toContain('sm:px-6');
+    }
+  });
+});
+
+describe('BaseLayout', () => {
+  it('keeps the sticky header outside the page content', () => {
+    const layout = readFileSync(
+      fileURLToPath(new URL('../layouts/BaseLayout.astro', import.meta.url)),
+      'utf8',
+    );
+    const headerIndex = layout.indexOf('<Header />');
+    const mainIndex = layout.indexOf('<main>');
+
+    expect(headerIndex).toBeGreaterThan(-1);
+    expect(mainIndex).toBeGreaterThan(headerIndex);
+    // A sticky header is bounded by its parent. It must sit at the top level
+    // of the page, not inside the content that scrolls away.
+    expect(openElementsAt(layout, headerIndex)).toEqual([]);
+  });
+});
+
+describe('page navigation', () => {
+  const pagesDir = fileURLToPath(new URL('../pages/', import.meta.url));
+
+  function pageSource(href: string): string {
+    const file = href === '/' ? 'index.astro' : `${href.replace(/^\//, '')}.astro`;
+    return readFileSync(`${pagesDir}${file}`, 'utf8');
+  }
+
+  it('resolves every navigation entry to a page', () => {
+    for (const item of NAV_ITEMS) {
+      expect(() => pageSource(item.href), item.href).not.toThrow();
+    }
+  });
+
+  it('renders every page through the shared layout', () => {
+    for (const item of NAV_ITEMS) {
+      expect(pageSource(item.href), item.href).toContain('<BaseLayout');
     }
   });
 });

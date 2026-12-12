@@ -1,247 +1,76 @@
 ---
 import { Image } from 'astro:assets';
 import defaultLogo from '@/assets/logo.png';
-import type { HeaderCta, HeaderProps, NavItem } from './type';
+import { NAV_ITEMS, PRIMARY_CTA, isNavItemActive } from '@/lib/navigation';
+import type { HeaderProps } from './type';
 
 type Props = HeaderProps;
 
-const DEFAULT_NAV_ITEMS: readonly NavItem[] = [
-  { label: 'Produk', href: '#a-carousel' },
-  { label: 'Cerita Kami', href: '#a-story' },
-  { label: 'FAQ', href: '#a-faq' },
-];
-
-const DEFAULT_CTA: HeaderCta = {
-  label: 'Hubungi Kami',
-  href: '#a-faq',
-};
-
 const {
-  homeHref = '#a-top',
+  homeHref = '/',
   logoSrc = defaultLogo,
   logoAlt = 'Logo Manggayu',
-  navItems = DEFAULT_NAV_ITEMS,
-  cta = DEFAULT_CTA,
-  overlay = false,
+  cta = PRIMARY_CTA,
 } = Astro.props;
 
-const MOBILE_EXTRA_ITEMS = [
-  { label: 'Reseller / Mitra', href: '#a-reseller', icon: 'partners' },
-  { label: 'Artikel', href: '#a-artikel', icon: 'article' },
-  { label: 'Kontak', href: '#a-kontak', icon: 'contact' },
-] as const;
+const pathname = Astro.url.pathname;
 
-const MOBILE_ICON_BY_LABEL: Record<string, string> = {
-  Produk: 'product',
-  'Cerita Kami': 'story',
-  FAQ: 'faq',
-};
-
-const mobileMenuItems = [
-  ...navItems.map((item) => ({ ...item, icon: MOBILE_ICON_BY_LABEL[item.label] ?? 'product' })),
-  ...MOBILE_EXTRA_ITEMS,
-];
-
-const MENU_ICONS: Record<string, string> = {
-  product: 'M6 7h12l1.2 12.2a1 1 0 0 1-1 1.1H5.8a1 1 0 0 1-1-1.1L6 7Z M9 7V6a3 3 0 0 1 6 0v1',
-  story:
-    'M12 6c-1.5-1.3-3.5-2-6-2v14c2.5 0 4.5.7 6 2 1.5-1.3 3.5-2 6-2V4c-2.5 0-4.5.7-6 2Z M12 6v14',
-  faq: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z M9.5 9a2.5 2.5 0 1 1 4.2 1.9c-.8.7-1.7 1.2-1.7 2.6 M12 17h.01',
-  partners:
-    'M4 9.5 5.5 4h13L20 9.5 M4 9.5a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 M5 12v8h14v-8 M9.5 20v-5h5v5',
-  article: 'M4 5h13v14H4z M17 9h3v8a2 2 0 0 1-2 2h-1 M7 9h7 M7 13h7 M7 17h4',
-  contact:
-    'M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z M8.5 12h.01 M12 12h.01 M15.5 12h.01',
-};
-
-const PHONE_ICON =
-  'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z';
-
-const headerClass = overlay
-  ? 'absolute inset-x-0 top-0 z-30'
-  : 'sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-forest-green/10';
-
-function trackAttrs(
-  item: { label: string; href: string },
-  location: 'desktop' | 'mobile',
-  kind: 'nav' | 'cta',
-) {
+function trackAttrs(label: string, href: string, kind: 'nav' | 'cta') {
   return {
     'data-header-track': true,
-    'data-track-label': item.label,
-    'data-track-href': item.href,
-    'data-track-location': location,
+    'data-track-label': label,
+    'data-track-href': href,
+    'data-track-location': 'desktop',
     'data-track-kind': kind,
-    ...(location === 'mobile' ? { 'data-mobile-nav-link': true } : {}),
   };
 }
 ---
 
-<header class={headerClass}>
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between">
-    <a href={homeHref} class="flex items-center gap-2 font-serif font-bold text-xl text-forest-green">
-      <Image src={logoSrc} class="h-10 w-auto sm:h-12 sm:w-auto" alt={logoAlt} />
-    </a>
+<header class="sticky top-0 z-30 bg-white/95 backdrop-blur">
+  <div class="border-b border-forest-green/10">
+    <div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:h-16 sm:px-6">
+      <a href={homeHref} class="flex items-center gap-2 font-serif text-xl font-bold text-forest-green">
+        <Image src={logoSrc} class="h-10 w-auto sm:h-12 sm:w-auto" alt={logoAlt} />
+      </a>
 
-    <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-6 text-sm font-medium">
-      {
-        navItems.map((item) => (
-          <a href={item.href} {...trackAttrs(item, 'desktop', 'nav')} class="py-3 hover:text-terracotta transition">
-            {item.label}
-          </a>
-        ))
-      }
       <a
         href={cta.href}
-        {...trackAttrs(cta, 'desktop', 'cta')}
-        class="hover:bg-forest-green hover:text-white min-h-11 inline-flex items-center px-6 py-2.5 rounded-full border border-sage text-forest-green font-semibold text-sm transition"
+        {...trackAttrs(cta.label, cta.href, 'cta')}
+        class="inline-flex min-h-11 items-center rounded-full border border-sage px-4 py-2.5 text-sm font-semibold text-forest-green transition hover:bg-forest-green hover:text-white sm:px-6"
       >
         {cta.label}
       </a>
-    </nav>
-
-    <button
-      id="mobile-menu-toggle"
-      type="button"
-      class="md:hidden inline-flex items-center justify-center p-3 rounded-lg text-forest-green hover:bg-forest-green/10 transition"
-      aria-expanded="false"
-      aria-controls="mobile-nav-menu"
-      aria-label="Buka menu navigasi"
-    >
-      <svg
-        id="mobile-menu-icon-open"
-        class="w-5 h-5"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-      >
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-      </svg>
-      <svg
-        id="mobile-menu-icon-close"
-        class="w-5 h-5 hidden"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-      >
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-      </svg>
-    </button>
+    </div>
   </div>
 
-  <div
-    id="mobile-menu-layer"
-    data-open="false"
-    aria-hidden="true"
-    class="absolute inset-x-0 top-full z-20 h-[calc(100dvh-3.5rem)] md:hidden"
-  >
-    <button
-      type="button"
-      id="mobile-menu-backdrop"
-      class="absolute inset-0 bg-black/80"
-      aria-label="Tutup menu navigasi"
-      tabindex="-1"
-    >
-    </button>
-    <nav
-      id="mobile-nav-menu"
-      aria-label="Navigasi mobile"
-      class="relative flex max-h-full flex-col bg-warm-cream px-4 pb-5 pt-5 text-sm font-medium"
-    >
-      <ul class="grid content-start grid-cols-2 gap-3 overflow-y-auto pr-0.5">
-        {
-          mobileMenuItems.map((item) => (
+  <nav aria-label="Navigasi utama" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <ul class="flex justify-start gap-5 overflow-x-auto py-2.5 text-sm font-medium md:justify-end">
+      {
+        NAV_ITEMS.map((item) => {
+          const active = isNavItemActive(pathname, item.href);
+          return (
             <li>
               <a
                 href={item.href}
-                {...trackAttrs(item, 'mobile', 'nav')}
-                class="flex min-h-[76px] items-center gap-3 rounded-2xl border border-forest-green/10 bg-white/70 px-4 py-3 text-ink-dark transition hover:border-mango-gold/60 hover:bg-white"
+                {...trackAttrs(item.label, item.href, 'nav')}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'block whitespace-nowrap py-2 transition',
+                  active ? 'text-mango-gold' : 'text-ink-dark hover:text-mango-gold',
+                ]}
               >
-                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-mango-gold/15 text-forest-green">
-                  <svg
-                    class="h-5 w-5"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
-                    <path d={MENU_ICONS[item.icon]} />
-                  </svg>
-                </span>
-                <span class="leading-tight">{item.label}</span>
+                {item.label}
               </a>
             </li>
-          ))
-        }
-      </ul>
-      <a
-        href={cta.href}
-        {...trackAttrs(cta, 'mobile', 'cta')}
-        class="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-full bg-forest-green px-6 py-3 font-semibold text-white transition hover:bg-forest-green/90"
-      >
-        <svg
-          class="h-5 w-5"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.7"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-        >
-          <path d={PHONE_ICON} />
-        </svg>
-        {cta.label}
-      </a>
-    </nav>
-  </div>
+          );
+        })
+      }
+    </ul>
+  </nav>
 </header>
 
 <script>
   import { buildHeaderNavClickEvent, pushDataLayerEvent } from '@/lib/analytics';
-
-  const toggleBtn = document.getElementById('mobile-menu-toggle');
-  const mobileMenuLayer = document.getElementById('mobile-menu-layer');
-  const mobileBackdrop = document.getElementById('mobile-menu-backdrop');
-  const openIcon = document.getElementById('mobile-menu-icon-open');
-  const closeIcon = document.getElementById('mobile-menu-icon-close');
-
-  function setMenuOpen(open: boolean) {
-    if (!toggleBtn || !mobileMenuLayer) return;
-    mobileMenuLayer.dataset.open = String(open);
-    mobileMenuLayer.setAttribute('aria-hidden', String(!open));
-    document.body.classList.toggle('overflow-hidden', open);
-    openIcon?.classList.toggle('hidden', open);
-    closeIcon?.classList.toggle('hidden', !open);
-    toggleBtn.setAttribute('aria-expanded', String(open));
-    toggleBtn.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
-  }
-
-  toggleBtn?.addEventListener('click', () => {
-    const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
-    setMenuOpen(!isOpen);
-  });
-
-  mobileBackdrop?.addEventListener('click', () => setMenuOpen(false));
-
-  window.matchMedia('(min-width: 768px)').addEventListener('change', (event) => {
-    if (event.matches) setMenuOpen(false);
-  });
-
-  document.querySelectorAll('[data-mobile-nav-link]').forEach((link) => {
-    link.addEventListener('click', () => setMenuOpen(false));
-  });
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      setMenuOpen(false);
-    }
-  });
 
   document.querySelectorAll<HTMLAnchorElement>('[data-header-track]').forEach((link) => {
     link.addEventListener('click', () => {
@@ -253,34 +82,3 @@ function trackAttrs(
     });
   });
 </script>
-
-<style>
-  #mobile-menu-layer {
-    opacity: 0;
-    visibility: hidden;
-    transition:
-      opacity 180ms ease,
-      visibility 180ms ease;
-  }
-
-  #mobile-menu-layer[data-open='true'] {
-    opacity: 1;
-    visibility: visible;
-  }
-
-  #mobile-nav-menu {
-    transform: translateY(-8px);
-    transition: transform 180ms ease;
-  }
-
-  #mobile-menu-layer[data-open='true'] #mobile-nav-menu {
-    transform: translateY(0);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    #mobile-menu-layer,
-    #mobile-nav-menu {
-      transition: none;
-    }
-  }
-</style>
