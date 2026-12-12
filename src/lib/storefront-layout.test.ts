@@ -27,7 +27,8 @@ describe('Storefront layout', () => {
       ),
     ].map((match) => match[1] ?? '');
 
-    expect(textContainers.length).toBeGreaterThanOrEqual(2);
+    // One overlay per hero slide: the three slides each carry their own copy.
+    expect(textContainers).toHaveLength(3);
     for (const classes of textContainers) {
       expect(classes).toContain('mx-auto');
       expect(classes).toContain('max-w-6xl');

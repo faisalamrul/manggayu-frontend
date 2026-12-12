@@ -9,7 +9,7 @@
     "check:prototype": "node scripts/check-prototype.mjs",
     "preview": "astro preview",
     "test": "vitest run",
-    "verify": "vitest run && astro check"
+    "verify": "npm test && npm run check"
   },
   "dependencies": {
     "@astrojs/tailwind": "^5.1.2",
