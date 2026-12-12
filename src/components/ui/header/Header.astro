@@ -52,7 +52,7 @@ function trackAttrs(label: string, href: string, kind: 'nav' | 'cta') {
     <div id="mobile-nav-panel" data-nav-panel inert>
       <div>
         <div class="space-y-3 border-b border-forest-green/10 bg-warm-cream px-4 py-4">
-          <div class="grid grid-cols-2 gap-3">
+          <div class="flex flex-col gap-2">
             {
               MOBILE_NAV_ITEMS.map((item) => {
                 const active = isNavItemActive(pathname, item.href);
