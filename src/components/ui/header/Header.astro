@@ -25,6 +25,38 @@ const {
   overlay = false,
 } = Astro.props;
 
+const MOBILE_EXTRA_ITEMS = [
+  { label: 'Reseller / Mitra', href: '#', icon: 'partners' },
+  { label: 'Artikel', href: '#', icon: 'article' },
+  { label: 'Kontak', href: '#', icon: 'contact' },
+] as const;
+
+const MOBILE_ICON_BY_LABEL: Record<string, string> = {
+  Produk: 'product',
+  'Cerita Kami': 'story',
+  FAQ: 'faq',
+};
+
+const mobileMenuItems = [
+  ...navItems.map((item) => ({ ...item, icon: MOBILE_ICON_BY_LABEL[item.label] ?? 'product' })),
+  ...MOBILE_EXTRA_ITEMS,
+];
+
+const MENU_ICONS: Record<string, string> = {
+  product: 'M6 7h12l1.2 12.2a1 1 0 0 1-1 1.1H5.8a1 1 0 0 1-1-1.1L6 7Z M9 7V6a3 3 0 0 1 6 0v1',
+  story:
+    'M12 6c-1.5-1.3-3.5-2-6-2v14c2.5 0 4.5.7 6 2 1.5-1.3 3.5-2 6-2V4c-2.5 0-4.5.7-6 2Z M12 6v14',
+  faq: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z M9.5 9a2.5 2.5 0 1 1 4.2 1.9c-.8.7-1.7 1.2-1.7 2.6 M12 17h.01',
+  partners:
+    'M4 9.5 5.5 4h13L20 9.5 M4 9.5a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 M5 12v8h14v-8 M9.5 20v-5h5v5',
+  article: 'M4 5h13v14H4z M17 9h3v8a2 2 0 0 1-2 2h-1 M7 9h7 M7 13h7 M7 17h4',
+  contact:
+    'M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z M8.5 12h.01 M12 12h.01 M15.5 12h.01',
+};
+
+const PHONE_ICON =
+  'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z';
+
 const headerClass = overlay
   ? 'absolute inset-x-0 top-0 z-30'
   : 'sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-forest-green/10';
@@ -99,7 +131,12 @@ function trackAttrs(
     </button>
   </div>
 
-  <div id="mobile-menu-layer" class="absolute inset-x-0 top-full z-20 hidden h-[calc(100dvh-3.5rem)] md:hidden">
+  <div
+    id="mobile-menu-layer"
+    data-open="false"
+    aria-hidden="true"
+    class="absolute inset-x-0 top-full z-20 h-[calc(100dvh-3.5rem)] md:hidden"
+  >
     <button
       type="button"
       id="mobile-menu-backdrop"
@@ -111,24 +148,54 @@ function trackAttrs(
     <nav
       id="mobile-nav-menu"
       aria-label="Navigasi mobile"
-      class="relative max-h-[calc(100dvh-3.5rem)] overflow-y-auto px-4 py-6 space-y-3 text-sm font-medium"
+      class="relative flex max-h-full flex-col bg-warm-cream px-4 pb-5 pt-5 text-sm font-medium"
     >
-      {
-        navItems.map((item) => (
-          <a
-            href={item.href}
-            {...trackAttrs(item, 'mobile', 'nav')}
-            class="block py-3 text-white hover:text-mango-gold transition"
-          >
-            {item.label}
-          </a>
-        ))
-      }
+      <ul class="grid content-start grid-cols-2 gap-3 overflow-y-auto pr-0.5">
+        {
+          mobileMenuItems.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                {...trackAttrs(item, 'mobile', 'nav')}
+                class="flex min-h-[76px] items-center gap-3 rounded-2xl border border-forest-green/10 bg-white/70 px-4 py-3 text-ink-dark transition hover:border-mango-gold/60 hover:bg-white"
+              >
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-mango-gold/15 text-forest-green">
+                  <svg
+                    class="h-5 w-5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d={MENU_ICONS[item.icon]} />
+                  </svg>
+                </span>
+                <span class="leading-tight">{item.label}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
       <a
         href={cta.href}
         {...trackAttrs(cta, 'mobile', 'cta')}
-        class="flex items-center justify-center min-h-11 px-6 py-2.5 rounded-full border border-white/70 text-white font-semibold text-sm hover:bg-white hover:text-forest-green transition"
+        class="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-full bg-forest-green px-6 py-3 font-semibold text-white transition hover:bg-forest-green/90"
       >
+        <svg
+          class="h-5 w-5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path d={PHONE_ICON} />
+        </svg>
         {cta.label}
       </a>
     </nav>
@@ -146,7 +213,8 @@ function trackAttrs(
 
   function setMenuOpen(open: boolean) {
     if (!toggleBtn || !mobileMenuLayer) return;
-    mobileMenuLayer.classList.toggle('hidden', !open);
+    mobileMenuLayer.dataset.open = String(open);
+    mobileMenuLayer.setAttribute('aria-hidden', String(!open));
     document.body.classList.toggle('overflow-hidden', open);
     openIcon?.classList.toggle('hidden', open);
     closeIcon?.classList.toggle('hidden', !open);
@@ -185,3 +253,34 @@ function trackAttrs(
     });
   });
 </script>
+
+<style>
+  #mobile-menu-layer {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 180ms ease,
+      visibility 180ms ease;
+  }
+
+  #mobile-menu-layer[data-open='true'] {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  #mobile-nav-menu {
+    transform: translateY(-8px);
+    transition: transform 180ms ease;
+  }
+
+  #mobile-menu-layer[data-open='true'] #mobile-nav-menu {
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #mobile-menu-layer,
+    #mobile-nav-menu {
+      transition: none;
+    }
+  }
+</style>
