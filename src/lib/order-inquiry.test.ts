@@ -52,7 +52,7 @@ describe('buildOrderInquiry', () => {
     const result = buildOrderInquiry();
     expect(result).toEqual({
       available: true,
-      url: 'https://wa.me/6281234567890',
+      url: 'https://wa.me/6281221036628',
       message: '',
       variant: null,
       formattedPrice: null,
@@ -82,7 +82,7 @@ describe('buildOrderInquiry', () => {
     expect(result.formattedPrice).toBe('Rp 22.000');
     expect(result.message).toBe('Halo Manggayu, saya mau pesan Keripik Mangga Gedong (100g)');
     expect(result.url).toBe(
-      `https://wa.me/6281234567890?text=${encodeURIComponent(result.message)}`,
+      `https://wa.me/6281221036628?text=${encodeURIComponent(result.message)}`,
     );
   });
 

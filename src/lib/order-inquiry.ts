@@ -30,7 +30,7 @@ export type OrderInquiryResult =
       variant: Variant | null;
     };
 
-const DEFAULT_WHATSAPP_PHONE = '6281234567890';
+const DEFAULT_WHATSAPP_PHONE = '6281221036628';
 
 function resolveWhatsAppPhone(override?: string): string {
   const raw =
