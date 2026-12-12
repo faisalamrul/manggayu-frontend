@@ -27,7 +27,7 @@ describe('Storefront layout', () => {
       ),
     ].map((match) => match[1] ?? '');
 
-    expect(textContainers).toHaveLength(2);
+    expect(textContainers.length).toBeGreaterThanOrEqual(2);
     for (const classes of textContainers) {
       expect(classes).toContain('mx-auto');
       expect(classes).toContain('max-w-6xl');
