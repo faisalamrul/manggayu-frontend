@@ -12,7 +12,7 @@ import heroBackground3 from '@/assets/3.webp';
 import logoWhite from '@/assets/logo_white.png';
 import { HeroCarousel } from '@/components/ui/hero-carousel';
 import { getCatalog } from '@/lib/catalog';
-import { buildOrderInquiry } from '@/lib/order-inquiry';
+import { buildOrderInquiry, getStartingPrice } from '@/lib/order-inquiry';
 import { resolveProductAsset } from '@/lib/catalog-assets';
 
 const products = getCatalog();
@@ -186,6 +186,7 @@ const contactUrl = generalInquiryUrl('Halo Manggayu, saya mau bertanya.');
         >
           {products.map((p) => {
           const imgAsset = resolveProductAsset(p.imageKey);
+          const startingPrice = getStartingPrice(p);
           const inquiry = buildOrderInquiry({
             product: p,
             customMessage: `Halo Manggayu, saya mau pesan ${p.name}`,
@@ -197,39 +198,45 @@ const contactUrl = generalInquiryUrl('Halo Manggayu, saya mau bertanya.');
               data-category={p.category}
               class="w-full md:w-[calc((100%-3rem)/3)] shrink-0 snap-start rounded-3xl bg-warm-cream border border-forest-green/15 overflow-hidden flex flex-col shadow-sm"
             >
-              <div class={`aspect-square flex items-center justify-center p-6 sm:p-8 ${p.surfaceClass}`}>
+              <div class={`aspect-[3/4] overflow-hidden ${p.surfaceClass}`}>
                 <Image
                   src={imgAsset}
                   alt={`${p.name} - ${p.tagline}`}
                   widths={[400, 640, 800]}
                   sizes="(max-width: 768px) 100vw, 33vw"
-                  class="h-full w-auto max-w-full object-contain rounded-2xl drop-shadow-sm"
+                  class="h-full w-full object-cover"
                 />
               </div>
 
               <div class="p-5 sm:p-6 flex flex-col flex-1 gap-3">
                 <h3 class="font-serif text-xl font-bold text-forest-green">{p.name}</h3>
                 <p class="text-sm text-ink-dark/80 leading-relaxed line-clamp-3">{p.description}</p>
-                {inquiry.available ? (
-                  <a
-                    href={inquiry.url}
-                    target="_blank"
-                    rel="noopener"
-                    data-order-inquiry
-                    data-product-id={p.id}
-                    data-product-name={p.name}
-                    data-category={p.category}
-                    data-variant-label={inquiry.variant?.label ?? ''}
-                    data-price-idr={inquiry.variant?.priceIDR ?? 0}
-                    class="mt-auto inline-flex min-h-11 items-center justify-center rounded-full bg-forest-green px-5 py-2.5 text-sm font-semibold text-warm-cream transition hover:bg-terracotta"
-                  >
-                    Pesan
-                  </a>
-                ) : (
-                  <span class="mt-auto inline-flex min-h-11 items-center justify-center rounded-full bg-forest-green/30 px-5 py-2.5 text-sm font-semibold text-warm-cream cursor-not-allowed">
-                    Stok Habis
-                  </span>
-                )}
+                <div class="mt-auto flex items-end justify-between gap-3">
+                  <div>
+                    <span class="block text-xs text-ink-dark/60">Mulai dari</span>
+                    <strong class="text-lg font-bold text-terracotta">{startingPrice?.formatted ?? '-'}</strong>
+                  </div>
+                  {inquiry.available ? (
+                    <a
+                      href={inquiry.url}
+                      target="_blank"
+                      rel="noopener"
+                      data-order-inquiry
+                      data-product-id={p.id}
+                      data-product-name={p.name}
+                      data-category={p.category}
+                      data-variant-label={inquiry.variant?.label ?? ''}
+                      data-price-idr={inquiry.variant?.priceIDR ?? 0}
+                      class="inline-flex min-h-11 items-center justify-center rounded-full bg-forest-green px-5 py-2.5 text-sm font-semibold text-warm-cream transition hover:bg-terracotta"
+                    >
+                      Pesan
+                    </a>
+                  ) : (
+                    <span class="inline-flex min-h-11 items-center justify-center rounded-full bg-forest-green/30 px-5 py-2.5 text-sm font-semibold text-warm-cream cursor-not-allowed">
+                      Stok Habis
+                    </span>
+                  )}
+                </div>
               </div>
             </article>
           );
