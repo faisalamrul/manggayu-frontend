@@ -172,13 +172,14 @@ function trackAttrs(label: string, href: string, kind: 'nav' | 'cta') {
 
   if (header && headerNav && headerTop) {
     const desktop = window.matchMedia('(min-width: 768px)');
-    let topHeight = headerTop.offsetHeight;
+    // scrollHeight is the content height, so it stays correct even mid-transition.
+    let topHeight = headerTop.scrollHeight;
     let lastY = window.scrollY;
     let lockedUntil = 0;
 
     const syncTopHeight = () => {
       if (header.hasAttribute('data-scrolled')) return;
-      topHeight = headerTop.offsetHeight;
+      topHeight = headerTop.scrollHeight;
       header.style.setProperty('--header-top-height', `${topHeight}px`);
     };
 
