@@ -7,4 +7,4 @@ export type NavIconName =
   | 'artikel'
   | 'kontak'
   | 'menu'
-  | 'chevron';
+  | 'close';

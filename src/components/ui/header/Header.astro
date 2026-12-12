@@ -23,34 +23,32 @@ function trackAttrs(label: string, href: string, kind: 'nav' | 'cta') {
         <Image src={defaultLogo} class="h-16 w-auto" alt="Logo Manggayu" />
       </a>
 
-      <a
-        href={PRIMARY_CTA.href}
-        {...trackAttrs(PRIMARY_CTA.label, PRIMARY_CTA.href, 'cta')}
-        class="inline-flex items-center gap-2 rounded-full bg-mango-gold px-4 py-2 text-sm font-semibold text-white transition hover:bg-mango-gold-hover sm:px-6"
-      >
-        <NavIcon name="kontak" class="h-4 w-4" />
-        {PRIMARY_CTA.label}
-      </a>
+      <div class="flex items-center gap-2">
+        <a
+          href={PRIMARY_CTA.href}
+          {...trackAttrs(PRIMARY_CTA.label, PRIMARY_CTA.href, 'cta')}
+          class="hidden items-center gap-2 rounded-full bg-mango-gold px-4 py-2 text-sm font-semibold text-white transition hover:bg-mango-gold-hover md:inline-flex sm:px-6"
+        >
+          <NavIcon name="kontak" class="h-4 w-4" />
+          {PRIMARY_CTA.label}
+        </a>
+
+        <button
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="mobile-nav-panel"
+          aria-label="Menu navigasi"
+          class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-forest-green/10 text-forest-green md:hidden"
+        >
+          <span data-nav-icon="open"><NavIcon name="menu" class="h-5 w-5" /></span>
+          <span data-nav-icon="close"><NavIcon name="close" class="h-5 w-5" /></span>
+        </button>
+      </div>
     </div>
   </div>
 
   <div class="md:hidden">
-    <button
-      type="button"
-      data-nav-toggle
-      aria-expanded="false"
-      aria-controls="mobile-nav-panel"
-      class="flex w-full items-center justify-between border-b border-forest-green/10 bg-white px-4 py-3 text-sm font-medium text-ink-dark"
-    >
-      <span class="flex items-center gap-2">
-        <NavIcon name="menu" class="h-5 w-5" />
-        Menu
-      </span>
-      <span data-nav-chevron class="transition-transform">
-        <NavIcon name="chevron" class="h-4 w-4" />
-      </span>
-    </button>
-
     <div id="mobile-nav-panel" data-nav-panel inert>
       <div>
         <div class="space-y-3 border-b border-forest-green/10 bg-warm-cream px-4 py-4">
@@ -77,6 +75,15 @@ function trackAttrs(label: string, href: string, kind: 'nav' | 'cta') {
               })
             }
           </div>
+
+          <a
+            href={PRIMARY_CTA.href}
+            {...trackAttrs(PRIMARY_CTA.label, PRIMARY_CTA.href, 'cta')}
+            class="flex w-full items-center justify-center gap-2 rounded-xl bg-mango-gold px-4 py-3 text-sm font-semibold text-white transition hover:bg-mango-gold-hover"
+          >
+            <NavIcon name="kontak" class="h-4 w-4" />
+            {PRIMARY_CTA.label}
+          </a>
         </div>
       </div>
     </div>
@@ -169,13 +176,20 @@ function trackAttrs(label: string, href: string, kind: 'nav' | 'cta') {
     overflow: hidden;
   }
 
-  [data-nav-toggle][aria-expanded='true'] [data-nav-chevron] {
-    transform: rotate(180deg);
+  [data-nav-icon='close'] {
+    display: none;
+  }
+
+  [data-nav-toggle][aria-expanded='true'] [data-nav-icon='open'] {
+    display: none;
+  }
+
+  [data-nav-toggle][aria-expanded='true'] [data-nav-icon='close'] {
+    display: block;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    [data-nav-panel],
-    [data-nav-chevron] {
+    [data-nav-panel] {
       transition: none;
     }
   }
