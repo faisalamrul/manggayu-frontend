@@ -103,7 +103,7 @@ function trackAttrs(
     <button
       type="button"
       id="mobile-menu-backdrop"
-      class="absolute inset-0 bg-black/50"
+      class="absolute inset-0 bg-black/80"
       aria-label="Tutup menu navigasi"
       tabindex="-1"
     >
@@ -111,14 +111,14 @@ function trackAttrs(
     <nav
       id="mobile-nav-menu"
       aria-label="Navigasi mobile"
-      class="relative max-h-[calc(100dvh-3.5rem)] overflow-y-auto bg-white px-4 py-4 space-y-3 text-sm font-medium shadow-lg"
+      class="relative max-h-[calc(100dvh-3.5rem)] overflow-y-auto px-4 py-6 space-y-3 text-sm font-medium"
     >
       {
         navItems.map((item) => (
           <a
             href={item.href}
             {...trackAttrs(item, 'mobile', 'nav')}
-            class="block py-3 text-ink-dark hover:text-terracotta transition"
+            class="block py-3 text-white hover:text-mango-gold transition"
           >
             {item.label}
           </a>
@@ -127,7 +127,7 @@ function trackAttrs(
       <a
         href={cta.href}
         {...trackAttrs(cta, 'mobile', 'cta')}
-        class="flex items-center justify-center min-h-11 px-6 py-2.5 rounded-full border border-sage text-forest-green font-semibold text-sm hover:bg-forest-green hover:text-white transition"
+        class="flex items-center justify-center min-h-11 px-6 py-2.5 rounded-full border border-white/70 text-white font-semibold text-sm hover:bg-white hover:text-forest-green transition"
       >
         {cta.label}
       </a>
