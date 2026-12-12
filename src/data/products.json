@@ -40,7 +40,7 @@
     "shelfLife": "10 hari suhu ruang",
     "accent": "terracotta",
     "variants": [
-      { "label": "Isi 4 pcs", "priceIDR": 38000, "inStock": true },
+      { "label": "Isi 4 pcs", "priceIDR": 32000, "inStock": true },
       { "label": "Isi 8 pcs", "priceIDR": 72000, "inStock": true }
     ],
     "imageKey": "pie"
@@ -55,7 +55,7 @@
     "shelfLife": "30 hari suhu ruang",
     "accent": "terracotta",
     "variants": [
-      { "label": "Box 250g", "priceIDR": 30000, "inStock": true }
+      { "label": "Box 250g", "priceIDR": 21000, "inStock": true }
     ],
     "imageKey": "dodol"
   },
@@ -69,7 +69,7 @@
     "shelfLife": "21 hari suhu ruang",
     "accent": "mango",
     "variants": [
-      { "label": "350g", "priceIDR": 35000, "inStock": true }
+      { "label": "350g", "priceIDR": 22000, "inStock": true }
     ],
     "imageKey": "manisan"
   },
