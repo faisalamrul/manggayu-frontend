@@ -33,7 +33,9 @@ function trackAttrs(label: string, href: string, kind: 'nav' | 'cta') {
   </div>
 
   <nav aria-label="Navigasi utama" class="mx-auto max-w-6xl px-4 sm:px-6">
-    <ul class="flex justify-start gap-5 overflow-x-auto py-2.5 text-sm font-medium md:justify-end">
+    <ul
+      class="scrollbar-hidden flex justify-start gap-5 overflow-x-auto py-1.5 text-sm font-medium md:justify-end"
+    >
       {
         NAV_ITEMS.map((item) => {
           const active = isNavItemActive(pathname, item.href);
@@ -44,7 +46,7 @@ function trackAttrs(label: string, href: string, kind: 'nav' | 'cta') {
                 {...trackAttrs(item.label, item.href, 'nav')}
                 aria-current={active ? 'page' : undefined}
                 class:list={[
-                  'block whitespace-nowrap py-2 transition',
+                  'flex min-h-11 items-center whitespace-nowrap transition',
                   active ? 'text-mango-gold' : 'text-ink-dark hover:text-mango-gold-hover',
                 ]}
               >
