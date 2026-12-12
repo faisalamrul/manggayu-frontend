@@ -1,0 +1,11 @@
+---
+import type { PageHeadingProps } from './type';
+
+type Props = PageHeadingProps;
+
+const { title } = Astro.props;
+---
+
+<section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+  <h1 class="font-serif text-3xl font-bold text-forest-green">{title}</h1>
+</section>

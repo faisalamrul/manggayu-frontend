@@ -2,16 +2,6 @@
 import { Image } from 'astro:assets';
 import defaultLogo from '@/assets/logo.png';
 import { NAV_ITEMS, PRIMARY_CTA, isNavItemActive } from '@/lib/navigation';
-import type { HeaderProps } from './type';
-
-type Props = HeaderProps;
-
-const {
-  homeHref = '/',
-  logoSrc = defaultLogo,
-  logoAlt = 'Logo Manggayu',
-  cta = PRIMARY_CTA,
-} = Astro.props;
 
 const pathname = Astro.url.pathname;
 
@@ -20,7 +10,6 @@ function trackAttrs(label: string, href: string, kind: 'nav' | 'cta') {
     'data-header-track': true,
     'data-track-label': label,
     'data-track-href': href,
-    'data-track-location': 'desktop',
     'data-track-kind': kind,
   };
 }
@@ -29,16 +18,16 @@ function trackAttrs(label: string, href: string, kind: 'nav' | 'cta') {
 <header class="sticky top-0 z-30 bg-white/95 backdrop-blur">
   <div class="border-b border-forest-green/10">
     <div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:h-16 sm:px-6">
-      <a href={homeHref} class="flex items-center gap-2 font-serif text-xl font-bold text-forest-green">
-        <Image src={logoSrc} class="h-10 w-auto sm:h-12 sm:w-auto" alt={logoAlt} />
+      <a href="/" class="flex items-center gap-2 font-serif text-xl font-bold text-forest-green">
+        <Image src={defaultLogo} class="h-10 w-auto sm:h-12 sm:w-auto" alt="Logo Manggayu" />
       </a>
 
       <a
-        href={cta.href}
-        {...trackAttrs(cta.label, cta.href, 'cta')}
+        href={PRIMARY_CTA.href}
+        {...trackAttrs(PRIMARY_CTA.label, PRIMARY_CTA.href, 'cta')}
         class="inline-flex min-h-11 items-center rounded-full border border-sage px-4 py-2.5 text-sm font-semibold text-forest-green transition hover:bg-forest-green hover:text-white sm:px-6"
       >
-        {cta.label}
+        {PRIMARY_CTA.label}
       </a>
     </div>
   </div>
@@ -76,7 +65,7 @@ function trackAttrs(label: string, href: string, kind: 'nav' | 'cta') {
     link.addEventListener('click', () => {
       const label = link.dataset.trackLabel || '';
       const href = link.dataset.trackHref || '';
-      const location = link.dataset.trackLocation === 'mobile' ? 'mobile' : 'desktop';
+      const location = window.matchMedia('(min-width: 768px)').matches ? 'desktop' : 'mobile';
       const kind = link.dataset.trackKind === 'cta' ? 'cta' : 'nav';
       pushDataLayerEvent(buildHeaderNavClickEvent({ label, href, location, kind }));
     });
