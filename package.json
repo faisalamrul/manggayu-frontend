@@ -8,7 +8,8 @@
     "check": "astro check",
     "check:prototype": "node scripts/check-prototype.mjs",
     "preview": "astro preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "verify": "vitest run && astro check"
   },
   "dependencies": {
     "@astrojs/tailwind": "^5.1.2",
