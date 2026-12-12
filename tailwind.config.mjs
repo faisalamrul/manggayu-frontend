@@ -9,6 +9,7 @@ export default {
         'terracotta': '#A0522D',
         'warm-cream': '#FDF8F0',
         'ink-dark': '#1F2924',
+        sage: '#8BA091',
       },
       fontFamily: {
         serif: ['Lora', 'Georgia', 'serif'],
