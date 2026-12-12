@@ -13,6 +13,14 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { label: 'Kontak', href: '/kontak' },
 ];
 
+export interface CtaItem {
+  label: string;
+  href: string;
+}
+
+/** Primary header call to action; shares the Kontak route with the navigation. */
+export const PRIMARY_CTA: CtaItem = { label: 'Hubungi Kami', href: '/kontak' };
+
 function normalizePathname(pathname: string): string {
   const trimmed = pathname.replace(/\/+$/, '');
   return trimmed === '' ? '/' : trimmed;

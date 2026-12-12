@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { NAV_ITEMS, isNavItemActive } from './navigation';
+import { NAV_ITEMS, PRIMARY_CTA, isNavItemActive } from './navigation';
 
 describe('NAV_ITEMS', () => {
   it('lists the six primary pages in order', () => {
@@ -22,8 +22,7 @@ describe('NAV_ITEMS', () => {
   });
 });
 
-describe('isNavItemActive', () => {
-  it('marks Beranda active only on the home path', () => {
+describe('isNavItemActive', () => {  it('marks Beranda active only on the home path', () => {
     expect(isNavItemActive('/', '/')).toBe(true);
     expect(isNavItemActive('/produk', '/')).toBe(false);
   });
@@ -43,5 +42,12 @@ describe('isNavItemActive', () => {
 
   it('ignores a trailing slash', () => {
     expect(isNavItemActive('/faq/', '/faq')).toBe(true);
+  });
+});
+
+describe('PRIMARY_CTA', () => {
+  it('points at the Kontak navigation entry', () => {
+    const kontak = NAV_ITEMS.find((item) => item.label === 'Kontak');
+    expect(PRIMARY_CTA).toEqual({ label: 'Hubungi Kami', href: kontak?.href });
   });
 });
