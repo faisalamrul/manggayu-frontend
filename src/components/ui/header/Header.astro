@@ -173,6 +173,8 @@ function trackAttrs(label: string, href: string, kind: 'nav' | 'cta') {
   if (header && headerNav && headerTop) {
     const desktop = window.matchMedia('(min-width: 768px)');
     let topHeight = headerTop.offsetHeight;
+    let lastY = window.scrollY;
+    let lockedUntil = 0;
 
     const updateHeader = () => {
       if (!header.hasAttribute('data-scrolled')) {
@@ -180,11 +182,30 @@ function trackAttrs(label: string, href: string, kind: 'nav' | 'cta') {
       }
       header.style.setProperty('--header-top-height', `${topHeight}px`);
 
+      const y = window.scrollY;
+
       if (!desktop.matches) {
         header.removeAttribute('data-scrolled');
+        lastY = y;
         return;
       }
-      header.toggleAttribute('data-scrolled', window.scrollY >= headerNav.offsetHeight);
+
+      const threshold = headerNav.offsetHeight;
+      const now = performance.now();
+
+      if (y <= threshold) {
+        header.removeAttribute('data-scrolled');
+      } else if (now > lockedUntil) {
+        if (y < lastY - 2 && header.hasAttribute('data-scrolled')) {
+          header.removeAttribute('data-scrolled');
+          lockedUntil = now + 400;
+        } else if (y > lastY + 2 && !header.hasAttribute('data-scrolled')) {
+          header.setAttribute('data-scrolled', '');
+          lockedUntil = now + 400;
+        }
+      }
+
+      lastY = y;
     };
 
     window.addEventListener('scroll', updateHeader, { passive: true });
