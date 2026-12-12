@@ -14,6 +14,10 @@ Uses the default five canonical triage labels (`needs-triage`, `needs-info`, `re
 
 Single-context repo (`GLOSSARY.md` and `docs/adr/` at repo root). See `docs/agents/domain.md`.
 
+### Design docs
+
+Design tokens, responsive rules, and layout conventions live in `docs/DESIGN-SPEC.md`.
+
 ### Code layout
 
 - UI components: `src/components/ui/<name>/` with `index.ts` and `type.ts`.
