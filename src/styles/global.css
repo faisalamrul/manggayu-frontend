@@ -3,6 +3,10 @@
 @tailwind utilities;
 
 @layer base {
+  :target {
+    scroll-margin-top: 4.5rem;
+  }
+
   a:focus-visible,
   button:focus-visible,
   [role='button']:focus-visible {

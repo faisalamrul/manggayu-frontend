@@ -18,6 +18,14 @@ import { resolveProductAsset } from '@/lib/catalog-assets';
 
 const products = getCatalog();
 const heroBackgrounds = [heroBackground, heroBackground2, heroBackground3];
+
+function generalInquiryUrl(message: string) {
+  const inquiry = buildOrderInquiry({ customMessage: message });
+  return inquiry.available ? inquiry.url : '#a-kontak';
+}
+
+const resellerUrl = generalInquiryUrl('Halo Manggayu, saya tertarik menjadi reseller/mitra.');
+const contactUrl = generalInquiryUrl('Halo Manggayu, saya mau bertanya.');
 ---
 
 <div class="bg-warm-cream text-ink-dark font-sans min-h-screen pb-24">
@@ -281,6 +289,79 @@ const heroBackgrounds = [heroBackground, heroBackground2, heroBackground3];
           <p class="text-xs sm:text-sm text-ink-dark/80 mt-2">{a}</p>
         </details>
       ))}
+    </div>
+  </section>
+
+  <!-- 7. Reseller / Mitra -->
+  <section id="a-reseller" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+    <div class="rounded-3xl bg-forest-green text-warm-cream p-8 sm:p-10 grid md:grid-cols-2 gap-8 items-center">
+      <div class="space-y-3">
+        <p class="text-xs uppercase tracking-[0.2em] text-mango-gold">Reseller / Mitra</p>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold">Bawa Manggayu ke kota Anda</h2>
+        <p class="text-sm text-warm-cream/85 leading-relaxed">
+          Kami membuka kemitraan untuk toko oleh-oleh, kafe, dan reseller yang ingin menghadirkan
+          mangga Indramayu dalam kemasan modern. Ceritakan kota dan jenis usaha Anda, tim kami akan
+          menjelaskan pilihan paket serta skema pengirimannya.
+        </p>
+      </div>
+      <div class="flex flex-col gap-3 md:items-end">
+        <a
+          href={resellerUrl}
+          class="inline-flex min-h-11 items-center justify-center rounded-full bg-mango-gold px-6 py-3 text-sm font-semibold text-ink-dark transition hover:bg-warm-cream"
+        >
+          Ajukan Kemitraan via WhatsApp
+        </a>
+        <p class="text-xs text-warm-cream/70 md:text-right">Balasan dari tim Manggayu, bukan bot.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Artikel -->
+  <section id="a-artikel" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+    <div class="mb-6 space-y-1">
+      <p class="text-xs uppercase tracking-[0.2em] text-terracotta">Artikel</p>
+      <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-green">Catatan dari Indramayu</h2>
+    </div>
+    <div class="grid sm:grid-cols-3 gap-4">
+      {[
+        [
+          'Memilih mangga harum manis',
+          'Kulit yang mulus, aroma manis di pangkal buah, dan daging yang padat adalah tanda mangga siap dinikmati. Hindari buah yang terasa lembek atau berbau asam.',
+        ],
+        [
+          'Kenapa dodol Indramayu legit',
+          'Dodol dimasak perlahan dari santan, gula, dan daging mangga sampai mengental. Proses panjang inilah yang membuat teksturnya kenyal dan tahan disimpan.',
+        ],
+        [
+          'Tips kirim hampers mangga',
+          'Pilih produk kering seperti keripik, dodol, dan pie untuk pengiriman jauh. Tambahkan kartu ucapan dan bungkus kedap udara agar sampai dalam kondisi baik.',
+        ],
+      ].map(([title, body]) => (
+        <details class="group rounded-2xl bg-white border border-forest-green/10 p-5">
+          <summary class="cursor-pointer font-serif font-bold text-forest-green">{title}</summary>
+          <p class="mt-2 text-xs sm:text-sm text-ink-dark/75 leading-relaxed">{body}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <!-- 9. Kontak -->
+  <section id="a-kontak" class="max-w-6xl mx-auto px-4 sm:px-6 pt-2 pb-16">
+    <div class="rounded-3xl bg-white border border-forest-green/10 p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center gap-6 justify-between">
+      <div class="space-y-2">
+        <p class="text-xs uppercase tracking-[0.2em] text-terracotta">Kontak</p>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-green">Ada pertanyaan?</h2>
+        <p class="text-sm text-ink-dark/75 leading-relaxed">
+          Kami berbasis di Indramayu, Jawa Barat. Tanyakan stok, harga, atau pengiriman langsung
+          lewat WhatsApp.
+        </p>
+      </div>
+      <a
+        href={contactUrl}
+        class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-forest-green px-6 py-3 text-sm font-semibold text-warm-cream transition hover:bg-forest-green/90"
+      >
+        Chat WhatsApp
+      </a>
     </div>
   </section>
 </div>
