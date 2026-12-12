@@ -1,4 +1,5 @@
 import type { NavIconName } from '@/components/ui/nav-icon/type';
+import { buildOrderInquiry } from './order-inquiry';
 
 export interface NavItem {
   label: string;
@@ -12,7 +13,6 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { label: 'Cerita Kami', href: '/cerita-kami' },
   { label: 'FAQ', href: '/faq' },
   { label: 'Blog', href: '/blog' },
-  { label: 'Kontak', href: '/kontak' },
 ];
 
 export interface MobileNavItem extends NavItem {
@@ -31,7 +31,6 @@ export const MOBILE_NAV_ITEMS: readonly MobileNavItem[] = [
   { label: 'FAQ', href: '/faq', icon: 'faq' },
   { label: 'Reseller / Mitra', href: '/#a-reseller', icon: 'reseller' },
   { label: 'Artikel', href: '/blog', icon: 'artikel' },
-  { label: 'Kontak', href: '/kontak', icon: 'kontak' },
 ];
 
 export interface CtaItem {
@@ -39,8 +38,13 @@ export interface CtaItem {
   href: string;
 }
 
-/** Primary header call to action; shares the Kontak route with the navigation. */
-export const PRIMARY_CTA: CtaItem = { label: 'Hubungi Kami', href: '/kontak' };
+const inquiry = buildOrderInquiry({ customMessage: 'Halo Manggayu, saya mau bertanya.' });
+
+/** Primary header call to action; opens a WhatsApp inquiry. */
+export const PRIMARY_CTA: CtaItem = {
+  label: 'Hubungi Kami',
+  href: inquiry.available ? inquiry.url : '/#a-kontak',
+};
 
 function normalizePathname(pathname: string): string {
   const trimmed = pathname.replace(/\/+$/, '');

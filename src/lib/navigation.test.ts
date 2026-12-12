@@ -2,14 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { MOBILE_NAV_ITEMS, NAV_ITEMS, PRIMARY_CTA, isNavItemActive } from './navigation';
 
 describe('NAV_ITEMS', () => {
-  it('lists the six primary pages in order', () => {
+  it('lists the five primary pages in order', () => {
     expect(NAV_ITEMS.map((item) => item.label)).toEqual([
       'Beranda',
       'Produk',
       'Cerita Kami',
       'FAQ',
       'Blog',
-      'Kontak',
     ]);
     expect(NAV_ITEMS.map((item) => item.href)).toEqual([
       '/',
@@ -17,8 +16,11 @@ describe('NAV_ITEMS', () => {
       '/cerita-kami',
       '/faq',
       '/blog',
-      '/kontak',
     ]);
+  });
+
+  it('does not link to the retired Kontak page', () => {
+    expect(NAV_ITEMS.some((item) => item.href === '/kontak')).toBe(false);
   });
 });
 
@@ -31,7 +33,6 @@ describe('MOBILE_NAV_ITEMS', () => {
       'FAQ',
       'Reseller / Mitra',
       'Artikel',
-      'Kontak',
     ]);
     expect(MOBILE_NAV_ITEMS.find((item) => item.label === 'Artikel')?.href).toBe('/blog');
     expect(MOBILE_NAV_ITEMS.find((item) => item.label === 'Reseller / Mitra')?.href).toBe(
@@ -70,8 +71,9 @@ describe('isNavItemActive', () => {  it('marks Beranda active only on the home p
 });
 
 describe('PRIMARY_CTA', () => {
-  it('points at the Kontak navigation entry', () => {
-    const kontak = NAV_ITEMS.find((item) => item.label === 'Kontak');
-    expect(PRIMARY_CTA).toEqual({ label: 'Hubungi Kami', href: kontak?.href });
+  it('opens a WhatsApp inquiry since the Kontak page was retired', () => {
+    expect(PRIMARY_CTA.label).toBe('Hubungi Kami');
+    expect(PRIMARY_CTA.href).toMatch(/^https:\/\/wa\.me\/\d+\?text=/);
+    expect(decodeURIComponent(PRIMARY_CTA.href)).toContain('saya mau bertanya');
   });
 });

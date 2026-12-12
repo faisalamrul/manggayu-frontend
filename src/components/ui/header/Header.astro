@@ -56,8 +56,10 @@ function trackAttrs(label: string, href: string, kind: 'nav' | 'cta') {
         <div class="space-y-3 border-b border-forest-green/10 bg-warm-cream px-4 py-4">
           <div class="grid grid-cols-2 gap-3">
             {
-              MOBILE_NAV_ITEMS.map((item) => {
+              MOBILE_NAV_ITEMS.map((item, index) => {
                 const active = isNavItemActive(pathname, item.href);
+                const isLastOdd =
+                  index === MOBILE_NAV_ITEMS.length - 1 && (MOBILE_NAV_ITEMS.length - 1) % 2 === 1;
                 return (
                   <a
                     href={item.href}
@@ -65,7 +67,7 @@ function trackAttrs(label: string, href: string, kind: 'nav' | 'cta') {
                     aria-current={active ? 'page' : undefined}
                     class:list={[
                       'flex items-center gap-3 rounded-xl border px-3 py-3 text-sm font-medium transition',
-                      item.href === '/' ? 'col-span-2' : '',
+                      item.href === '/' || isLastOdd ? 'col-span-2' : '',
                       active
                         ? 'border-mango-gold bg-mango-gold/5 text-mango-gold'
                         : 'border-forest-green/10 bg-white text-ink-dark hover:border-mango-gold/40 hover:bg-mango-gold/5',
