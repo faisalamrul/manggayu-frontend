@@ -62,14 +62,14 @@
   {
     "id": "prod-5",
     "slug": "manisan-mangga-jar",
-    "name": "Manisan Mangga Jar",
+    "name": "Manisan Mangga",
     "category": "makanan",
     "tagline": "Potongan mangga muda-matang dalam toples kaca kedap udara.",
     "description": "Sensasi segar manis-asam-pedas ringan yang pas untuk camilan sore atau buah tangan praktis.",
     "shelfLife": "21 hari suhu ruang",
     "accent": "mango",
     "variants": [
-      { "label": "Jar 350g", "priceIDR": 35000, "inStock": true }
+      { "label": "350g", "priceIDR": 35000, "inStock": true }
     ],
     "imageKey": "manisan"
   },
@@ -82,7 +82,7 @@
     "description": "Cocok untuk bingkisan Lebaran, tamu kantor, atau buah tangan istimewa. Sudah termasuk kartu ucapan Manggayu.",
     "shelfLife": "Sesuai produk (10–90 hari)",
     "accent": "forest",
-    "bundleItems": ["Keripik Mangga 100g", "Pie Mangga Isi 4 pcs", "Manisan Mangga Jar 350g"],
+    "bundleItems": ["Keripik Mangga 100g", "Pie Mangga Isi 4 pcs", "Manisan Mangga 350g"],
     "variants": [
       { "label": "Hampers Reguler", "priceIDR": 115000, "inStock": true },
       { "label": "Hampers Eksklusif + Minuman", "priceIDR": 145000, "inStock": true }

@@ -191,7 +191,7 @@ export interface Product {
 2. **Keripik Mangga Indramayu** (`makanan`, `isFeatured: true`)
 3. **Dodol Mangga Tradisional** (`makanan`, `isFeatured: true`)
 4. **Pie Mangga Khas Indramayu** (`makanan`, `isFeatured: true`)
-5. **Manisan Mangga Jar** (`makanan`, `isFeatured: true`)
+5. **Manisan Mangga** (`makanan`, `isFeatured: true`)
 6. **Paket Hampers Oleh-Oleh** (`hampers`, `isFeatured: true`)
 
 ---
