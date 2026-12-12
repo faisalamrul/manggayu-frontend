@@ -54,7 +54,7 @@ function trackAttrs(
     <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-6 text-sm font-medium">
       {
         navItems.map((item) => (
-          <a href={item.href} {...trackAttrs(item, 'desktop', 'nav')} class="hover:text-terracotta transition">
+          <a href={item.href} {...trackAttrs(item, 'desktop', 'nav')} class="py-3 hover:text-terracotta transition">
             {item.label}
           </a>
         ))
