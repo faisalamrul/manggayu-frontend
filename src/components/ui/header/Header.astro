@@ -25,7 +25,7 @@ function trackAttrs(label: string, href: string, kind: 'nav' | 'cta') {
       <a
         href={PRIMARY_CTA.href}
         {...trackAttrs(PRIMARY_CTA.label, PRIMARY_CTA.href, 'cta')}
-        class="inline-flex min-h-11 items-center rounded-full border border-sage px-4 py-2.5 text-sm font-semibold text-forest-green transition hover:bg-forest-green hover:text-white sm:px-6"
+        class="inline-flex min-h-11 items-center rounded-full bg-mango-gold px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-mango-gold-hover sm:px-6"
       >
         {PRIMARY_CTA.label}
       </a>
@@ -45,7 +45,7 @@ function trackAttrs(label: string, href: string, kind: 'nav' | 'cta') {
                 aria-current={active ? 'page' : undefined}
                 class:list={[
                   'block whitespace-nowrap py-2 transition',
-                  active ? 'text-mango-gold' : 'text-ink-dark hover:text-mango-gold',
+                  active ? 'text-mango-gold' : 'text-ink-dark hover:text-mango-gold-hover',
                 ]}
               >
                 {item.label}

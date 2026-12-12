@@ -4,7 +4,8 @@ export default {
   theme: {
     extend: {
       colors: {
-        'mango-gold': '#EAA023',
+        'mango-gold': '#F4A216',
+        'mango-gold-hover': '#E0920E',
         'forest-green': '#2E5A44',
         'terracotta': '#A0522D',
         'warm-cream': '#FDF8F0',
