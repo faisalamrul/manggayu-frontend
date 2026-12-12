@@ -99,43 +99,55 @@ function trackAttrs(
     </button>
   </div>
 
-  <nav
-    id="mobile-nav-menu"
-    aria-label="Navigasi mobile"
-    class="hidden md:hidden bg-white border-t border-forest-green/10 px-4 py-4 space-y-3 text-sm font-medium"
-  >
-    {
-      navItems.map((item) => (
-        <a
-          href={item.href}
-          {...trackAttrs(item, 'mobile', 'nav')}
-          class="block py-3 text-ink-dark hover:text-terracotta transition"
-        >
-          {item.label}
-        </a>
-      ))
-    }
-    <a
-      href={cta.href}
-      {...trackAttrs(cta, 'mobile', 'cta')}
-      class="flex items-center justify-center min-h-11 px-6 py-2.5 rounded-full border border-sage text-forest-green font-semibold text-sm hover:bg-forest-green hover:text-white transition"
+  <div id="mobile-menu-layer" class="absolute inset-x-0 top-full z-20 hidden h-[calc(100dvh-3.5rem)] md:hidden">
+    <button
+      type="button"
+      id="mobile-menu-backdrop"
+      class="absolute inset-0 bg-black/50"
+      aria-label="Tutup menu navigasi"
+      tabindex="-1"
     >
-      {cta.label}
-    </a>
-  </nav>
+    </button>
+    <nav
+      id="mobile-nav-menu"
+      aria-label="Navigasi mobile"
+      class="relative max-h-[calc(100dvh-3.5rem)] overflow-y-auto bg-white px-4 py-4 space-y-3 text-sm font-medium shadow-lg"
+    >
+      {
+        navItems.map((item) => (
+          <a
+            href={item.href}
+            {...trackAttrs(item, 'mobile', 'nav')}
+            class="block py-3 text-ink-dark hover:text-terracotta transition"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <a
+        href={cta.href}
+        {...trackAttrs(cta, 'mobile', 'cta')}
+        class="flex items-center justify-center min-h-11 px-6 py-2.5 rounded-full border border-sage text-forest-green font-semibold text-sm hover:bg-forest-green hover:text-white transition"
+      >
+        {cta.label}
+      </a>
+    </nav>
+  </div>
 </header>
 
 <script>
   import { buildHeaderNavClickEvent, pushDataLayerEvent } from '@/lib/analytics';
 
   const toggleBtn = document.getElementById('mobile-menu-toggle');
-  const mobileMenu = document.getElementById('mobile-nav-menu');
+  const mobileMenuLayer = document.getElementById('mobile-menu-layer');
+  const mobileBackdrop = document.getElementById('mobile-menu-backdrop');
   const openIcon = document.getElementById('mobile-menu-icon-open');
   const closeIcon = document.getElementById('mobile-menu-icon-close');
 
   function setMenuOpen(open: boolean) {
-    if (!toggleBtn || !mobileMenu) return;
-    mobileMenu.classList.toggle('hidden', !open);
+    if (!toggleBtn || !mobileMenuLayer) return;
+    mobileMenuLayer.classList.toggle('hidden', !open);
+    document.body.classList.toggle('overflow-hidden', open);
     openIcon?.classList.toggle('hidden', open);
     closeIcon?.classList.toggle('hidden', !open);
     toggleBtn.setAttribute('aria-expanded', String(open));
@@ -145,6 +157,12 @@ function trackAttrs(
   toggleBtn?.addEventListener('click', () => {
     const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
     setMenuOpen(!isOpen);
+  });
+
+  mobileBackdrop?.addEventListener('click', () => setMenuOpen(false));
+
+  window.matchMedia('(min-width: 768px)').addEventListener('change', (event) => {
+    if (event.matches) setMenuOpen(false);
   });
 
   document.querySelectorAll('[data-mobile-nav-link]').forEach((link) => {
