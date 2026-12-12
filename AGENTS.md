@@ -16,7 +16,7 @@ Single-context repo (`GLOSSARY.md` and `docs/adr/` at repo root). See `docs/agen
 
 ### Design docs
 
-Design tokens, responsive rules, and layout conventions live in `docs/DESIGN-SPEC.md`.
+Visual design tokens & responsive rules: `docs/DESIGN-SPEC.md`.
 
 ### Code layout
 
