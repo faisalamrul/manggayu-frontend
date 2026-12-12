@@ -97,10 +97,10 @@ function trackAttrs(label: string, href: string, kind: 'nav' | 'cta') {
         aria-label="Beranda Manggayu"
         class="flex shrink-0 items-center font-serif text-xl font-bold text-forest-green"
       >
-        <Image src={defaultLogo} class="h-8 w-auto" alt="Logo Manggayu" />
+        <Image src={defaultLogo} class="h-16 w-auto" alt="Logo Manggayu" />
       </a>
       <ul
-        class="no-scrollbar flex flex-1 justify-end gap-5 overflow-x-auto py-1.5 text-sm font-medium"
+        class="no-scrollbar flex flex-1 justify-end gap-5 overflow-x-auto text-sm font-medium"
       >
       {
         NAV_ITEMS.map((item) => {
@@ -176,10 +176,13 @@ function trackAttrs(label: string, href: string, kind: 'nav' | 'cta') {
     let lastY = window.scrollY;
     let lockedUntil = 0;
 
+    const syncTopHeight = () => {
+      if (header.hasAttribute('data-scrolled')) return;
+      topHeight = headerTop.offsetHeight;
+      header.style.setProperty('--header-top-height', `${topHeight}px`);
+    };
+
     const updateHeader = () => {
-      if (!header.hasAttribute('data-scrolled')) {
-        topHeight = headerTop.offsetHeight;
-      }
       header.style.setProperty('--header-top-height', `${topHeight}px`);
 
       const y = window.scrollY;
@@ -209,7 +212,11 @@ function trackAttrs(label: string, href: string, kind: 'nav' | 'cta') {
     };
 
     window.addEventListener('scroll', updateHeader, { passive: true });
-    window.addEventListener('resize', updateHeader);
+    window.addEventListener('resize', () => {
+      syncTopHeight();
+      updateHeader();
+    });
+    headerTop.addEventListener('transitionend', syncTopHeight);
     desktop.addEventListener('change', updateHeader);
     updateHeader();
   }
