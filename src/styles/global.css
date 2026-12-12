@@ -16,12 +16,11 @@
 }
 
 @layer utilities {
-  .scrollbar-hidden {
+  .no-scrollbar {
     scrollbar-width: none;
-    -ms-overflow-style: none;
   }
 
-  .scrollbar-hidden::-webkit-scrollbar {
+  .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
 }
