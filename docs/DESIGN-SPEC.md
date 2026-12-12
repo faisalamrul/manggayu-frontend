@@ -23,7 +23,8 @@ Dokumen ini adalah rancangan desain visual, arsitektur folder, kontrak data, dan
 
 | Token Tailwind | Hex | Penggunaan |
 | :--- | :--- | :--- |
-| `mango-gold` | `#EAA023` | Aksen utama, badge promo/unggulan, highlight ikon, indikator aktif carousel |
+| `mango-gold` | `#F4A216` | Aksen utama, badge promo/unggulan, highlight ikon, indikator aktif carousel, background CTA utama header |
+| `mango-gold-hover` | `#E0920E` | Hover untuk elemen beraksen `mango-gold` (CTA header, tautan navigasi) |
 | `forest-green` | `#2E5A44` | Warna primer brand, heading utama, tombol CTA sekunder, background section cerita |
 | `terracotta` | `#A0522D` | Aksen hangat pendukung, border/tag kategori, tombol CTA utama / hover state |
 | `warm-cream` | `#FDF8F0` | Background utama halaman (menjaga kesan hangat, natural, dan kontras nyaman) |
