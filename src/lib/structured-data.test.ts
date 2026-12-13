@@ -10,7 +10,7 @@ import {
 const product: Product = {
   id: 'prod-1',
   slug: 'pie-mangga-khas-indramayu',
-  name: 'Pie Mangga Khas Indramayu',
+  name: 'Pie Mangga',
   category: 'makanan',
   tagline: 'Kulit pie renyah berpadu isian selai mangga lembut legit.',
   description: 'Oleh-oleh favorit keluarga dengan selai mangga gedong gincu di dalam.',
@@ -39,7 +39,7 @@ describe('buildProductSchema', () => {
 
     expect(schema).toMatchObject({
       '@type': 'Product',
-      name: 'Pie Mangga Khas Indramayu',
+      name: 'Pie Mangga',
       description: product.description,
       image: 'https://manggayu.example/pie.jpg',
       brand: { '@type': 'Brand', name: 'Manggayu' },
@@ -73,7 +73,7 @@ describe('buildProductItemList', () => {
       {
         '@type': 'ListItem',
         position: 1,
-        name: 'Pie Mangga Khas Indramayu',
+        name: 'Pie Mangga',
         url: 'https://manggayu.example/produk#pie-mangga-khas-indramayu',
       },
       {
