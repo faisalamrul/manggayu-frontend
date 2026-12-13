@@ -1,10 +1,22 @@
+export type HomeHeadingLevel = 1 | 2;
+
 export interface HomeHeading {
-  level: 1;
+  level: HomeHeadingLevel;
   text: string;
 }
 
-export const HOME_H1 = 'Manggayu — Oleh-Oleh Mangga Asli Indramayu';
+export interface HomeSection {
+  id: string;
+  heading?: HomeHeading;
+}
+
+export const HOME_SECTIONS: readonly HomeSection[] = [
+  {
+    id: 'hero',
+    heading: { level: 1, text: 'Manggayu — Oleh-Oleh Mangga Asli Indramayu' },
+  },
+];
 
 export function getHomeHeadings(): readonly HomeHeading[] {
-  return [{ level: 1, text: HOME_H1 }];
+  return HOME_SECTIONS.flatMap((section) => (section.heading ? [section.heading] : []));
 }

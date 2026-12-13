@@ -12,12 +12,13 @@ import heroBackground3 from '@/assets/3.webp';
 import logoWhite from '@/assets/logo_white.png';
 import { HeroCarousel } from '@/components/ui/hero-carousel';
 import { getAvailableProducts } from '@/lib/catalog';
-import { HOME_H1 } from '@/lib/home-content';
+import { getHomeHeadings } from '@/lib/home-content';
 import { buildOrderInquiry, getStartingPrice } from '@/lib/order-inquiry';
 import { resolveProductAsset } from '@/lib/catalog-assets';
 import { buildProductItemList } from '@/lib/structured-data';
 
 const products = getAvailableProducts();
+const homeH1 = getHomeHeadings().find((heading) => heading.level === 1);
 const heroBackgrounds = [heroBackground, heroBackground2, heroBackground3];
 
 const siteUrl = Astro.site ?? Astro.url;
@@ -38,11 +39,13 @@ const contactUrl = generalInquiryUrl('Halo Manggayu, saya mau bertanya.');
   <div class="relative">
     <!-- 2. Hero Carousel -->
     <div id="a-top">
-      <div class="mx-auto max-w-6xl px-4 pt-4 sm:px-6 sm:pt-5">
-        <h1 class="font-serif text-lg font-bold leading-tight text-forest-green sm:text-2xl">
-          {HOME_H1}
-        </h1>
-      </div>
+      {homeH1 && (
+        <div class="mx-auto max-w-6xl px-4 pt-4 sm:px-6 sm:pt-5">
+          <h1 class="max-w-3xl font-serif text-3xl font-bold leading-tight text-forest-green sm:text-4xl lg:text-5xl">
+            {homeH1.text}
+          </h1>
+        </div>
+      )}
       <HeroCarousel label="Sorotan Manggayu" dotsPosition="below">
         {heroBackgrounds.map((background, index) => (
           <div class="relative aspect-[3/2] w-full overflow-hidden sm:aspect-[21/9]">
