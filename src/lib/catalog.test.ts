@@ -34,7 +34,7 @@ describe('catalog module', () => {
 
   it('returns the available Products in display order', () => {
     expect(getAvailableProducts().map((product) => product.slug)).toEqual([
-      'manisan-mangga-jar',
+      'manisan-mangga',
       'dodol-mangga',
       'pie-mangga',
     ]);
