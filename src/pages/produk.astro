@@ -132,17 +132,19 @@ const pageDescription =
                 <h3 class="font-serif text-xl font-bold text-forest-green">{product.name}</h3>
                 <p class="text-sm leading-relaxed text-ink-dark/80">{product.description}</p>
 
-                <ul class="mt-1 space-y-1 text-sm text-ink-dark">
-                  {product.variants.map((variant) => (
-                    <li class="flex items-center justify-between gap-3 border-b border-forest-green/10 pb-1">
-                      <span>
-                        {variant.label}
-                        {!variant.inStock && <span class="ml-2 text-xs text-terracotta">(habis)</span>}
-                      </span>
-                      <strong class="font-semibold text-terracotta">{formatPrice(variant.priceIDR)}</strong>
-                    </li>
-                  ))}
-                </ul>
+                {product.variants.length > 1 && (
+                  <ul class="mt-1 space-y-1 text-sm text-ink-dark">
+                    {product.variants.map((variant) => (
+                      <li class="flex items-center justify-between gap-3 border-b border-forest-green/10 pb-1">
+                        <span>
+                          {variant.label}
+                          {!variant.inStock && <span class="ml-2 text-xs text-terracotta">(habis)</span>}
+                        </span>
+                        <strong class="font-semibold text-terracotta">{formatPrice(variant.priceIDR)}</strong>
+                      </li>
+                    ))}
+                  </ul>
+                )}
 
                 <p class="text-xs text-ink-dark/60">Masa simpan: {product.shelfLife}</p>
 
