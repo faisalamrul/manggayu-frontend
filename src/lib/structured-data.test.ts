@@ -9,7 +9,7 @@ import {
 
 const product: Product = {
   id: 'prod-1',
-  slug: 'pie-mangga-khas-indramayu',
+  slug: 'pie-mangga',
   name: 'Pie Mangga',
   category: 'makanan',
   tagline: 'Kulit pie renyah berpadu isian selai mangga lembut legit.',
@@ -74,7 +74,7 @@ describe('buildProductItemList', () => {
         '@type': 'ListItem',
         position: 1,
         name: 'Pie Mangga',
-        url: 'https://manggayu.example/produk#pie-mangga-khas-indramayu',
+        url: 'https://manggayu.example/produk#pie-mangga',
       },
       {
         '@type': 'ListItem',

@@ -36,7 +36,7 @@ describe('catalog module', () => {
     expect(getAvailableProducts().map((product) => product.slug)).toEqual([
       'manisan-mangga-jar',
       'dodol-mangga-tradisional',
-      'pie-mangga-khas-indramayu',
+      'pie-mangga',
     ]);
   });
 

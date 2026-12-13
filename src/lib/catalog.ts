@@ -134,7 +134,7 @@ export function getCatalog(): readonly Product[] {
 export const AVAILABLE_PRODUCT_SLUGS = [
   'manisan-mangga-jar',
   'dodol-mangga-tradisional',
-  'pie-mangga-khas-indramayu',
+  'pie-mangga',
 ] as const;
 
 /**
