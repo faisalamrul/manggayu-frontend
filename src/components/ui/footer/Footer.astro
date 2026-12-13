@@ -1,0 +1,59 @@
+---
+import { siFacebook, siInstagram, siTiktok, siYoutube } from 'simple-icons';
+
+const SOCIALS = [
+  { label: 'Instagram', icon: siInstagram, href: 'https://www.instagram.com/manggayu' },
+  { label: 'TikTok', icon: siTiktok, href: 'https://www.tiktok.com/@manggayu' },
+  { label: 'YouTube', icon: siYoutube, href: 'https://www.youtube.com/@manggayu' },
+  { label: 'Facebook', icon: siFacebook, href: 'https://www.facebook.com/manggayu' },
+] as const;
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-forest-green text-warm-cream">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
+      <div>
+        <a href="/" class="font-serif text-2xl font-bold">Manggayu</a>
+        <p class="mt-2 max-w-xs text-sm leading-relaxed text-warm-cream/70">
+          Oleh-oleh mangga asli Indramayu, dikemas modern dan siap dikirim ke luar kota.
+        </p>
+      </div>
+
+      <nav aria-label="Media sosial">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-mango-gold">Ikuti kami</p>
+        <p class="mt-1 font-serif text-xl italic">@manggayu</p>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {SOCIALS.map((social) => (
+            <li>
+              <a
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${social.label} Manggayu`}
+                class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-warm-cream/25 text-warm-cream transition-colors hover:border-mango-gold hover:bg-mango-gold hover:text-ink-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mango-gold focus-visible:ring-offset-2 focus-visible:ring-offset-forest-green"
+              >
+                <svg
+                  class="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d={social.icon.path} />
+                </svg>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+
+    <div
+      class="mt-10 flex flex-col gap-2 border-t border-warm-cream/15 pt-6 text-xs text-warm-cream/50 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p>© {year} Manggayu. Semua hak dilindungi.</p>
+      <p>Indramayu, Jawa Barat</p>
+    </div>
+  </div>
+</footer>
