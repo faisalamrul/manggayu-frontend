@@ -23,4 +23,11 @@ describe('BaseLayout', () => {
     expect(layout).toContain('property="og:title"');
     expect(layout).toContain('name="twitter:card"');
   });
+
+  it('ships a favicon and a social preview image', () => {
+    expect(layout).toContain('rel="icon"');
+    expect(layout).toContain('rel="apple-touch-icon"');
+    expect(layout).toContain('property="og:image"');
+    expect(layout).toContain('name="twitter:image"');
+  });
 });
