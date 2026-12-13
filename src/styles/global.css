@@ -29,4 +29,22 @@
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
+
+  /* Fade-up on scroll. The hidden state only exists when JS has confirmed
+     IntersectionObserver support, so content stays visible without JS and for
+     users who prefer reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    html.reveal-enabled [data-reveal] {
+      opacity: 0;
+      transform: translateY(2rem);
+      transition:
+        opacity 600ms ease-out,
+        transform 600ms ease-out;
+    }
+
+    html.reveal-enabled [data-reveal].is-revealed {
+      opacity: 1;
+      transform: none;
+    }
+  }
 }
