@@ -181,7 +181,7 @@ const contactUrl = generalInquiryUrl('Halo Manggayu, saya mau bertanya.');
   </div>
 
   <!-- 3. Full-Width Split-Stage Product Carousel -->
-  <section data-reveal id="a-carousel" class="bg-white/70 border-y border-forest-green/10 py-14">
+  <section id="a-carousel" class="bg-white/70 border-y border-forest-green/10 py-14">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="mb-8">
         <p class="text-xs font-semibold uppercase tracking-widest text-terracotta">Olahan Mangga</p>
@@ -189,7 +189,7 @@ const contactUrl = generalInquiryUrl('Halo Manggayu, saya mau bertanya.');
       </div>
     </div>
 
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 md:w-4/5">
+    <div data-reveal class="max-w-6xl mx-auto px-4 sm:px-6 md:w-4/5">
       <div class="relative">
         <div
           id="a-track"
@@ -279,8 +279,8 @@ const contactUrl = generalInquiryUrl('Halo Manggayu, saya mau bertanya.');
   </section>
 
   <!-- 4. Brand Story (Forest Green Band) -->
-  <section data-reveal id="a-story" class="bg-forest-green text-warm-cream py-14">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-8 items-center">
+  <section id="a-story" class="bg-forest-green text-warm-cream py-14">
+    <div data-reveal class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-8 items-center">
       <div class="rounded-3xl bg-white/10 p-8 border border-white/15">
         <p class="font-serif text-xl italic text-mango-gold">"Di balik setiap manisnya mangga, ada tangan petani Indramayu yang merawatnya."</p>
       </div>
@@ -294,7 +294,8 @@ const contactUrl = generalInquiryUrl('Halo Manggayu, saya mau bertanya.');
   </section>
 
   <!-- 5 & 6. Features + FAQ -->
-  <section data-reveal id="a-faq" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 grid lg:grid-cols-2 gap-10">
+  <section id="a-faq" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+    <div data-reveal class="grid lg:grid-cols-2 gap-10">
     <div class="grid sm:grid-cols-2 gap-4">
       {[
         ['100% Mangga Asli', 'Dipetik dari kebun mitra petani Indramayu.'],
@@ -320,11 +321,12 @@ const contactUrl = generalInquiryUrl('Halo Manggayu, saya mau bertanya.');
         </details>
       ))}
     </div>
+    </div>
   </section>
 
   <!-- 7. Reseller / Mitra -->
-  <section data-reveal id="a-reseller" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
-    <div class="rounded-3xl bg-forest-green text-warm-cream p-8 sm:p-10 grid md:grid-cols-2 gap-8 items-center">
+  <section id="a-reseller" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+    <div data-reveal class="rounded-3xl bg-forest-green text-warm-cream p-8 sm:p-10 grid md:grid-cols-2 gap-8 items-center">
       <div class="space-y-3">
         <p class="text-xs uppercase tracking-[0.2em] text-mango-gold">Reseller / Mitra</p>
         <h2 class="font-serif text-2xl sm:text-3xl font-bold">Bawa Manggayu ke kota Anda</h2>
@@ -347,7 +349,8 @@ const contactUrl = generalInquiryUrl('Halo Manggayu, saya mau bertanya.');
   </section>
 
   <!-- 8. Artikel -->
-  <section data-reveal id="a-artikel" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+  <section id="a-artikel" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+    <div data-reveal>
     <div class="mb-6 space-y-1">
       <p class="text-xs uppercase tracking-[0.2em] text-terracotta">Artikel</p>
       <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-green">Catatan dari Indramayu</h2>
@@ -373,11 +376,12 @@ const contactUrl = generalInquiryUrl('Halo Manggayu, saya mau bertanya.');
         </details>
       ))}
     </div>
+    </div>
   </section>
 
   <!-- 9. Kontak -->
-  <section data-reveal id="a-kontak" class="max-w-6xl mx-auto px-4 sm:px-6 pt-2 pb-16">
-    <div class="rounded-3xl bg-white border border-forest-green/10 p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center gap-6 justify-between">
+  <section id="a-kontak" class="max-w-6xl mx-auto px-4 sm:px-6 pt-2 pb-16">
+    <div data-reveal class="rounded-3xl bg-white border border-forest-green/10 p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center gap-6 justify-between">
       <div class="space-y-2">
         <p class="text-xs uppercase tracking-[0.2em] text-terracotta">Kontak</p>
         <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-green">Ada pertanyaan?</h2>
