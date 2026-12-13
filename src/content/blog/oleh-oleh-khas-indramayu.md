@@ -5,8 +5,8 @@ seoTitle: 'Oleh-Oleh Khas Indramayu: Panduan Mangga & Tempat Belanja'
 seoDescription: 'Panduan oleh-oleh khas Indramayu: jenis olahan mangga, waktu terbaik membeli, tips membawa pulang, dan produk Manggayu yang tahan kirim.'
 category: Cerita
 date: 2026-12-14
-cover: ../../assets/1.webp
-coverAlt: Mangga segar khas Indramayu
+cover: ../../assets/indramayu-seleranusantara.webp
+coverAlt: Ilustrasi oleh-oleh khas Indramayu
 ---
 
 Indramayu punya julukan yang melekat: Kota Mangga. Sepanjang jalan masuk kabupaten ini, kebun mangga berjajar di kiri kanan, dan hampir setiap perjalanan orang menyempatkan diri mampir membeli oleh-oleh. Kalau kamu baru pertama kali datang, panduan singkat ini membantu memilih tanpa bingung.
