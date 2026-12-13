@@ -1,6 +1,8 @@
 ---
 title: 'Manisan Mangga: Apa Itu, Variannya, dan Cara Memilih yang Bagus'
 excerpt: 'Manisan mangga basah atau kering, apa bedanya? Ini cara mengenali manisan yang bagus, menyimpannya, dan memilih sesuai kebutuhan.'
+seoTitle: 'Manisan Mangga Indramayu: Varian & Cara Memilih'
+seoDescription: 'Manisan mangga basah atau kering? Kenali ciri manisan berkualitas, cara menyimpan, dan pilihan manisan Manggayu dari Indramayu.'
 category: Produk
 date: 2026-12-13
 cover: ../../assets/manisan.jpeg

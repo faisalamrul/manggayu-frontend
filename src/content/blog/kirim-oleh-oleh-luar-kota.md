@@ -1,6 +1,8 @@
 ---
 title: 'Cara Kirim Oleh-Oleh Mangga ke Luar Kota Agar Aman Sampai Tujuan'
 excerpt: 'Oleh-oleh mangga bisa rusak di jalan kalau salah packing. Ini panduan memilih produk, mengemas, dan memilih ekspedisi agar aman sampai.'
+seoTitle: 'Kirim Oleh-Oleh Mangga ke Luar Kota: Packing Aman'
+seoDescription: 'Cara kirim oleh-oleh mangga ke luar kota: pilih produk tahan lama, packing berlapis, pilih ekspedisi, plus checklist agar aman sampai tujuan.'
 category: Tips
 date: 2026-12-12
 cover: ../../assets/2.webp

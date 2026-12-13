@@ -1,6 +1,8 @@
 ---
 title: 'Ide Hampers Mangga untuk Hadiah: Isi, Budget, dan Tips Menyusunnya'
 excerpt: 'Hampers mangga yang pas butuh kombinasi isi, budget, dan momen yang tepat. Ini beberapa ide dan tips menyusunnya.'
+seoTitle: 'Ide Hampers Mangga: Isi, Budget & Tips Menyusun'
+seoDescription: 'Ide hampers mangga untuk keluarga, kantor, dan hari raya. Kombinasi isi, kisaran budget, dan tips menyusun paket hadiah dari Manggayu.'
 category: Tips
 date: 2026-12-11
 cover: ../../assets/pie.jpeg

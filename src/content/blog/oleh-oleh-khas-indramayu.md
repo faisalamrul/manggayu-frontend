@@ -1,6 +1,8 @@
 ---
 title: 'Oleh-Oleh Khas Indramayu: Panduan Lengkap Sebelum Berkunjung'
 excerpt: 'Indramayu dijuluki Kota Mangga. Ini panduan memilih oleh-oleh mangga, waktu terbaik membeli, dan tips membawanya pulang.'
+seoTitle: 'Oleh-Oleh Khas Indramayu: Panduan Mangga & Tempat Belanja'
+seoDescription: 'Panduan oleh-oleh khas Indramayu: jenis olahan mangga, waktu terbaik membeli, tips membawa pulang, dan produk Manggayu yang tahan kirim.'
 category: Cerita
 date: 2026-12-14
 cover: ../../assets/1.webp
