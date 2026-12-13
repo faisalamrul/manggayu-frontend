@@ -48,4 +48,32 @@ describe('home content', () => {
       expect(hrefs).not.toContain(emptyPage);
     }
   });
+
+  it('locks the final homepage section order', () => {
+    expect(HOME_SECTIONS.map((section) => section.id)).toEqual([
+      'hero',
+      'trust-strip',
+      'produk',
+      'cerita',
+      'faq',
+      'artikel',
+      'reseller',
+      'kontak',
+    ]);
+  });
+
+  it('puts reseller after articles and before contact', () => {
+    const ids = HOME_SECTIONS.map((section) => section.id);
+
+    expect(ids.indexOf('reseller')).toBeGreaterThan(ids.indexOf('artikel'));
+    expect(ids.indexOf('reseller')).toBeLessThan(ids.indexOf('kontak'));
+  });
+
+  it('keeps contact to WhatsApp only', () => {
+    expect(getHomeSection('kontak')?.channels).toEqual(['whatsapp']);
+  });
+
+  it('has no testimonial section', () => {
+    expect(HOME_SECTIONS.map((section) => section.id)).not.toContain('testimoni');
+  });
 });

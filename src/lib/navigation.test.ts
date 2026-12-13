@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { MOBILE_NAV_ITEMS, NAV_ITEMS, PRIMARY_CTA, isNavItemActive } from './navigation';
+import {
+  MOBILE_NAV_ITEMS,
+  NAV_ITEMS,
+  PRIMARY_CTA,
+  isNavItemActive,
+  isPublishedHref,
+} from './navigation';
 
 describe('NAV_ITEMS', () => {
   it('lists the five primary pages in order', () => {
@@ -67,6 +73,20 @@ describe('isNavItemActive', () => {  it('marks Beranda active only on the home p
 
   it('ignores a trailing slash', () => {
     expect(isNavItemActive('/faq/', '/faq')).toBe(true);
+  });
+});
+
+describe('isPublishedHref', () => {
+  it('excludes routes that only render a heading', () => {
+    for (const href of ['/blog', '/faq', '/cerita-kami']) {
+      expect(isPublishedHref(href), href).toBe(false);
+    }
+  });
+
+  it('keeps routes with real content', () => {
+    for (const href of ['/', '/produk', '/#a-reseller']) {
+      expect(isPublishedHref(href), href).toBe(true);
+    }
   });
 });
 

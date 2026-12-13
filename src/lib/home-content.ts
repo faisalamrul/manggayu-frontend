@@ -5,7 +5,17 @@ export interface HomeHeading {
   text: string;
 }
 
-export type HomeSectionId = 'hero' | 'trust-strip' | 'faq';
+export type HomeSectionId =
+  | 'hero'
+  | 'trust-strip'
+  | 'produk'
+  | 'cerita'
+  | 'faq'
+  | 'artikel'
+  | 'reseller'
+  | 'kontak';
+
+export type ContactChannel = 'whatsapp';
 
 export interface TrustItem {
   title: string;
@@ -16,6 +26,7 @@ export interface HomeSection {
   id: HomeSectionId;
   heading?: HomeHeading;
   trustItems?: readonly TrustItem[];
+  channels?: readonly ContactChannel[];
 }
 
 const HOME_TRUST_ITEMS: readonly TrustItem[] = [
@@ -43,7 +54,12 @@ export const HOME_SECTIONS: readonly HomeSection[] = [
     heading: { level: 1, text: 'Manggayu — Oleh-Oleh Mangga Asli Indramayu' },
   },
   { id: 'trust-strip', trustItems: HOME_TRUST_ITEMS },
+  { id: 'produk' },
+  { id: 'cerita' },
   { id: 'faq' },
+  { id: 'artikel' },
+  { id: 'reseller' },
+  { id: 'kontak', channels: ['whatsapp'] },
 ];
 
 export function getHomeHeadings(): readonly HomeHeading[] {

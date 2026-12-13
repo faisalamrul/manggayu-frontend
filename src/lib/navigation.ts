@@ -33,6 +33,16 @@ export const MOBILE_NAV_ITEMS: readonly MobileNavItem[] = [
   { label: 'Artikel', href: '/blog', icon: 'artikel' },
 ];
 
+/**
+ * Routes that exist but still render only a heading. Navigation must not link
+ * to them until they have real content.
+ */
+export const UNPUBLISHED_PAGE_HREFS: readonly string[] = ['/blog', '/faq', '/cerita-kami'];
+
+export function isPublishedHref(href: string): boolean {
+  return !UNPUBLISHED_PAGE_HREFS.includes(href);
+}
+
 export interface CtaItem {
   label: string;
   href: string;
