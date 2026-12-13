@@ -133,7 +133,7 @@ export function getCatalog(): readonly Product[] {
 /** Products currently available for sale, in display order. */
 export const AVAILABLE_PRODUCT_SLUGS = [
   'manisan-mangga-jar',
-  'dodol-mangga-tradisional',
+  'dodol-mangga',
   'pie-mangga',
 ] as const;
 
