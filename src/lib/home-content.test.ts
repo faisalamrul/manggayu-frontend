@@ -24,7 +24,7 @@ describe('home content', () => {
     expect(getHomeSection('trust-strip')?.trustItems?.map((item) => item.title)).toEqual([
       '100% Mangga Asli',
       'Kemasan Aman',
-      'Tanpa Pengawet Berlebih',
+      'Tanpa Pengawet',
       'Pesan Cepat via WA',
     ]);
   });

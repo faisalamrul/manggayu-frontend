@@ -40,7 +40,7 @@ const HOME_TRUST_ITEMS: readonly TrustItem[] = [
     description: 'Tahan kirim jarak jauh & cocok untuk hampers.',
   },
   {
-    title: 'Tanpa Pengawet Berlebih',
+    title: 'Tanpa Pengawet',
     description: 'Proses higienis menjaga cita rasa alami.',
   },
   {
