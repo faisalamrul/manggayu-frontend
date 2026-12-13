@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { Product } from './catalog';
 import {
+  buildBlogItemList,
+  buildBlogPostingSchema,
   buildBreadcrumbList,
   buildOrganizationSchema,
   buildProductItemList,
@@ -102,6 +104,49 @@ describe('buildBreadcrumbList', () => {
         name: 'Produk',
         item: 'https://manggayu.example/produk',
       },
+    ]);
+  });
+});
+
+describe('buildBlogPostingSchema', () => {
+  it('describes an article without inventing ratings or authors', () => {
+    const schema = buildBlogPostingSchema({
+      title: 'Mengenal Mangga Harum Manis',
+      description: 'Lorem ipsum dolor sit amet.',
+      imageUrl: 'https://manggayu.example/cover.webp',
+      datePublished: '2026-12-12',
+      url: 'https://manggayu.example/blog/mangga-harum-manis',
+    });
+
+    expect(schema).toEqual({
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: 'Mengenal Mangga Harum Manis',
+      description: 'Lorem ipsum dolor sit amet.',
+      image: 'https://manggayu.example/cover.webp',
+      datePublished: '2026-12-12',
+      author: { '@type': 'Organization', name: 'Manggayu' },
+      publisher: { '@type': 'Organization', name: 'Manggayu' },
+      mainEntityOfPage: 'https://manggayu.example/blog/mangga-harum-manis',
+    });
+    expect(JSON.stringify(schema)).not.toContain('aggregateRating');
+  });
+});
+
+describe('buildBlogItemList', () => {
+  it('numbers the posts in display order', () => {
+    const list = buildBlogItemList({
+      posts: [
+        { title: 'Satu', url: 'https://manggayu.example/blog/satu' },
+        { title: 'Dua', url: 'https://manggayu.example/blog/dua' },
+      ],
+    });
+
+    expect(list['@type']).toBe('ItemList');
+    expect(list.name).toBe('Blog Manggayu');
+    expect(list.itemListElement).toEqual([
+      { '@type': 'ListItem', position: 1, name: 'Satu', url: 'https://manggayu.example/blog/satu' },
+      { '@type': 'ListItem', position: 2, name: 'Dua', url: 'https://manggayu.example/blog/dua' },
     ]);
   });
 });

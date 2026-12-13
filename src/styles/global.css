@@ -21,6 +21,60 @@
   }
 }
 
+@layer components {
+  .blog-prose {
+    @apply text-[15px] leading-[1.8] text-ink-dark/80 sm:text-base;
+  }
+
+  .blog-prose > :first-child {
+    @apply mt-0;
+  }
+
+  .blog-prose p {
+    @apply mb-5;
+  }
+
+  .blog-prose h2 {
+    @apply mb-3 mt-10 font-serif text-2xl font-bold text-forest-green;
+  }
+
+  .blog-prose h3 {
+    @apply mb-2 mt-8 font-serif text-xl font-bold text-forest-green;
+  }
+
+  .blog-prose ul {
+    @apply my-6 list-disc space-y-2 pl-5;
+  }
+
+  .blog-prose ol {
+    @apply my-6 list-decimal space-y-2 pl-5;
+  }
+
+  .blog-prose li {
+    @apply pl-1;
+  }
+
+  .blog-prose li::marker {
+    @apply text-terracotta;
+  }
+
+  .blog-prose blockquote {
+    @apply my-8 border-l-2 border-terracotta/60 pl-5 font-serif text-xl italic leading-relaxed text-forest-green;
+  }
+
+  .blog-prose a {
+    @apply font-semibold text-forest-green underline underline-offset-4;
+  }
+
+  .blog-prose a:hover {
+    @apply text-terracotta;
+  }
+
+  .blog-prose strong {
+    @apply font-semibold text-ink-dark;
+  }
+}
+
 @layer utilities {
   .no-scrollbar {
     scrollbar-width: none;

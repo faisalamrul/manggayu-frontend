@@ -62,6 +62,23 @@ export interface OrganizationSchema {
   telephone: string;
 }
 
+export interface BlogPostingSchema {
+  '@context': 'https://schema.org';
+  '@type': 'BlogPosting';
+  headline: string;
+  description: string;
+  image: string;
+  datePublished: string;
+  author: { '@type': 'Organization'; name: string };
+  publisher: { '@type': 'Organization'; name: string };
+  mainEntityOfPage: string;
+}
+
+export interface BlogItem {
+  title: string;
+  url: string;
+}
+
 const IN_STOCK = 'https://schema.org/InStock';
 const OUT_OF_STOCK = 'https://schema.org/OutOfStock';
 
@@ -146,5 +163,56 @@ export function buildOrganizationSchema({
     url,
     logo: logoUrl,
     telephone,
+  };
+}
+
+/** Build the schema.org BlogPosting node for one article page. */
+export function buildBlogPostingSchema({
+  title,
+  description,
+  imageUrl,
+  datePublished,
+  url,
+  authorName = 'Manggayu',
+}: {
+  title: string;
+  description: string;
+  imageUrl: string;
+  /** ISO date, e.g. 2026-12-12. */
+  datePublished: string;
+  url: string;
+  authorName?: string;
+}): BlogPostingSchema {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: title,
+    description,
+    image: imageUrl,
+    datePublished,
+    author: { '@type': 'Organization', name: authorName },
+    publisher: { '@type': 'Organization', name: authorName },
+    mainEntityOfPage: url,
+  };
+}
+
+/** Build a schema.org ItemList for the posts shown on a blog index. */
+export function buildBlogItemList({
+  posts,
+  name = 'Blog Manggayu',
+}: {
+  posts: readonly BlogItem[];
+  name?: string;
+}): ItemListSchema {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name,
+    itemListElement: posts.map((post, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: post.title,
+      url: post.url,
+    })),
   };
 }

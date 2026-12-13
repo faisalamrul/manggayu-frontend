@@ -1,0 +1,115 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { BLOG_PATH, getBlogPostHref, getReadingTime } from '@/lib/blog';
+import { getPublishedPosts } from '@/lib/blog-content';
+import { buildOrderInquiry } from '@/lib/order-inquiry';
+import { buildBlogPostingSchema } from '@/lib/structured-data';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+const readingTime = getReadingTime(post.body);
+const posts = await getPublishedPosts();
+const related = posts.filter((entry) => entry.slug !== post.slug).slice(0, 3);
+
+const siteUrl = Astro.site ?? Astro.url;
+const postUrl = new URL(Astro.url.pathname, siteUrl).href;
+const coverUrl = new URL(post.data.cover.src, siteUrl).href;
+const dateISO = post.data.date.toISOString().slice(0, 10);
+const dateLabel = new Intl.DateTimeFormat('id-ID', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+}).format(post.data.date);
+const inquiry = buildOrderInquiry({ customMessage: 'Halo Manggayu, saya mau pesan oleh-oleh mangga.' });
+
+const schema = buildBlogPostingSchema({
+  title: post.data.title,
+  description: post.data.excerpt,
+  imageUrl: coverUrl,
+  datePublished: dateISO,
+  url: postUrl,
+});
+---
+
+<BaseLayout title={`${post.data.title} - Manggayu`} description={post.data.excerpt}>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+  <article class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <a
+      href={BLOG_PATH}
+      class="inline-flex items-center gap-2 text-sm font-semibold text-forest-green transition-colors hover:text-terracotta"
+    >
+      <span aria-hidden="true">←</span> Kembali ke blog
+    </a>
+
+    <header class="mt-8">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta">
+        {post.data.category}
+      </p>
+      <h1
+        class="mt-3 font-serif text-4xl font-bold leading-tight tracking-tight text-forest-green text-balance sm:text-5xl"
+      >
+        {post.data.title}
+      </h1>
+      <p class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-dark/50">
+        <time datetime={dateISO}>{dateLabel}</time>
+        <span class="h-1 w-1 rounded-full bg-ink-dark/30" aria-hidden="true"></span>
+        <span>{readingTime} menit baca</span>
+      </p>
+    </header>
+
+    <Image
+      src={post.data.cover}
+      alt={post.data.coverAlt}
+      class="mt-8 aspect-[16/9] w-full rounded-2xl object-cover"
+    />
+
+    <div class="blog-prose mt-10">
+      <Content />
+    </div>
+
+    <footer class="mt-12 border-t border-forest-green/15 pt-10">
+      <div class="rounded-2xl bg-forest-green p-6 text-warm-cream sm:p-8">
+        <p class="font-serif text-xl font-bold">Bawa pulang manisnya Indramayu</p>
+        <p class="mt-1 text-sm text-warm-cream/70">
+          Konsultasi varian dan pengiriman langsung lewat WhatsApp.
+        </p>
+        <a
+          href={inquiry.available ? inquiry.url : '/#a-kontak'}
+          class="mt-4 inline-flex rounded-full bg-mango-gold px-5 py-2.5 text-sm font-semibold text-ink-dark transition hover:bg-mango-gold-hover"
+        >
+          Hubungi via WhatsApp
+        </a>
+      </div>
+
+      {related.length > 0 && (
+        <div class="mt-10">
+          <h2 class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta">
+            Artikel lain
+          </h2>
+          <div class="mt-3 border-t border-forest-green/15">
+            {related.map((entry) => (
+              <a
+                href={getBlogPostHref(entry.slug)}
+                class="group flex items-baseline justify-between gap-4 border-b border-forest-green/15 py-4"
+              >
+                <span class="font-serif text-lg font-bold text-forest-green transition-colors group-hover:text-terracotta">
+                  {entry.data.title}
+                </span>
+                <span class="shrink-0 text-xs text-ink-dark/45">
+                  {getReadingTime(entry.body)} menit
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+    </footer>
+  </article>
+</BaseLayout>

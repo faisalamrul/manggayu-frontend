@@ -79,13 +79,17 @@ describe('isNavItemActive', () => {  it('marks Beranda active only on the home p
 
 describe('isPublishedHref', () => {
   it('excludes routes that only render a heading', () => {
-    for (const href of ['/blog', '/faq', '/cerita-kami']) {
+    for (const href of ['/faq', '/cerita-kami']) {
       expect(isPublishedHref(href), href).toBe(false);
     }
   });
 
+  it('publishes the blog now that it lists real posts', () => {
+    expect(isPublishedHref('/blog')).toBe(true);
+  });
+
   it('keeps routes with real content', () => {
-    for (const href of ['/', '/produk', '/#a-reseller']) {
+    for (const href of ['/', '/produk', '/blog', '/#a-reseller']) {
       expect(isPublishedHref(href), href).toBe(true);
     }
   });
@@ -93,11 +97,16 @@ describe('isPublishedHref', () => {
 
 describe('getPublishedNavItems', () => {
   it('drops unpublished destinations from both nav sets', () => {
-    expect(getPublishedNavItems(NAV_ITEMS).map((item) => item.href)).toEqual(['/', '/produk']);
+    expect(getPublishedNavItems(NAV_ITEMS).map((item) => item.href)).toEqual([
+      '/',
+      '/produk',
+      '/blog',
+    ]);
     expect(getPublishedNavItems(MOBILE_NAV_ITEMS).map((item) => item.href)).toEqual([
       '/',
       '/produk',
       '/#a-reseller',
+      '/blog',
     ]);
   });
 });

@@ -13,6 +13,8 @@ import heroBackground3 from '@/assets/3.webp';
 import logoWhite from '@/assets/logo_white.png';
 import { HeroCarousel } from '@/components/ui/hero-carousel';
 import { TrustIcon } from '@/components/ui/trust-icon';
+import { BLOG_PATH, getBlogPostHref, getReadingTime } from '@/lib/blog';
+import { getPublishedPosts } from '@/lib/blog-content';
 import { getAvailableProducts } from '@/lib/catalog';
 import {
   HOME_CATALOG_HREF,
@@ -31,6 +33,8 @@ const h1Tail = h1Rest.join(' ');
 const trustItems = getHomeSection('trust-strip')?.trustItems;
 if (!trustItems) throw new Error('Home trust strip section is missing its items');
 const heroBackgrounds = [heroBackground, heroBackground2, heroBackground3];
+const blogPosts = (await getPublishedPosts()).slice(0, 4);
+const [featuredPost, ...morePosts] = blogPosts;
 
 const siteUrl = Astro.site ?? Astro.url;
 const catalogUrl = new URL('/produk', siteUrl).href;
@@ -400,31 +404,70 @@ const contactUrl = generalInquiryUrl('Halo Manggayu, saya mau bertanya.');
   <!-- 8. Artikel -->
   <section id="a-artikel" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
     <div data-reveal>
-    <div class="mb-6 space-y-1">
-      <p class="text-xs uppercase tracking-[0.2em] text-terracotta">Artikel</p>
-      <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-green">Catatan dari Indramayu</h2>
-    </div>
-    <div class="grid sm:grid-cols-3 gap-4">
-      {[
-        [
-          'Memilih mangga harum manis',
-          'Kulit yang mulus, aroma manis di pangkal buah, dan daging yang padat adalah tanda mangga siap dinikmati. Hindari buah yang terasa lembek atau berbau asam.',
-        ],
-        [
-          'Kenapa dodol Indramayu legit',
-          'Dodol dimasak perlahan dari santan, gula, dan daging mangga sampai mengental. Proses panjang inilah yang membuat teksturnya kenyal dan tahan disimpan.',
-        ],
-        [
-          'Tips kirim hampers mangga',
-          'Pilih produk kering seperti keripik, dodol, dan pie untuk pengiriman jauh. Tambahkan kartu ucapan dan bungkus kedap udara agar sampai dalam kondisi baik.',
-        ],
-      ].map(([title, body]) => (
-        <details class="group rounded-2xl bg-white border border-forest-green/10 p-5">
-          <summary class="cursor-pointer font-serif font-bold text-forest-green">{title}</summary>
-          <p class="mt-2 text-xs sm:text-sm text-ink-dark/75 leading-relaxed">{body}</p>
-        </details>
-      ))}
-    </div>
+      <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="flex items-center gap-2 font-serif text-sm italic text-terracotta">
+            <span class="h-px w-6 bg-terracotta/50" aria-hidden="true"></span>
+            Artikel
+          </p>
+          <h2 class="mt-1.5 font-serif text-2xl font-bold tracking-tight text-forest-green sm:text-3xl">
+            Catatan dari Indramayu
+          </h2>
+        </div>
+        <a
+          href={BLOG_PATH}
+          class="group inline-flex items-center gap-2 self-start text-sm font-semibold text-forest-green transition-colors hover:text-terracotta sm:self-auto"
+        >
+          Lihat semua artikel
+          <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">→</span>
+        </a>
+      </div>
+
+      {featuredPost && (
+        <div class="grid gap-8 lg:grid-cols-12">
+          <a href={getBlogPostHref(featuredPost.slug)} class="group lg:col-span-6">
+            <Image
+              src={featuredPost.data.cover}
+              alt={featuredPost.data.coverAlt}
+              class="aspect-[16/10] w-full rounded-2xl object-cover transition duration-500 group-hover:scale-[1.01]"
+            />
+            <p class="mt-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta">
+              {featuredPost.data.category} · {getReadingTime(featuredPost.body)} menit
+            </p>
+            <h3 class="mt-2 font-serif text-xl font-bold leading-snug text-forest-green transition-colors group-hover:text-terracotta sm:text-2xl">
+              {featuredPost.data.title}
+            </h3>
+            <p class="mt-1 line-clamp-2 text-sm leading-relaxed text-ink-dark/65">
+              {featuredPost.data.excerpt}
+            </p>
+          </a>
+          <div class="lg:col-span-6 lg:pl-4">
+            <div class="border-t border-forest-green/15">
+              {morePosts.map((post) => (
+                <a
+                  href={getBlogPostHref(post.slug)}
+                  class="group flex items-start justify-between gap-4 border-b border-forest-green/15 py-5"
+                >
+                  <div>
+                    <p class="text-[11px] uppercase tracking-widest text-terracotta">
+                      {post.data.category}
+                    </p>
+                    <h3 class="mt-1 font-serif text-lg font-bold leading-snug text-forest-green transition-colors group-hover:text-terracotta">
+                      {post.data.title}
+                    </h3>
+                  </div>
+                  <span
+                    aria-hidden="true"
+                    class="mt-1 text-forest-green transition-transform group-hover:translate-x-0.5"
+                  >
+                    →
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   </section>
 
