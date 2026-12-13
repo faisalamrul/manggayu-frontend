@@ -233,23 +233,38 @@ const contactUrl = generalInquiryUrl('Halo Manggayu, saya mau bertanya.');
 
   <!-- 3. Full-Width Split-Stage Product Carousel -->
   <section id="a-carousel" class="bg-white/70 border-y border-forest-green/10 py-14">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="mb-8">
-        <div class="flex items-center justify-between gap-4">
-          <p class="text-xs font-semibold uppercase tracking-widest text-terracotta">Olahan Mangga</p>
-          <a
-            href={HOME_CATALOG_HREF}
-            class="group inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-forest-green underline-offset-4 transition hover:text-terracotta hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta/60 focus-visible:ring-offset-2"
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 md:w-4/5">
+      <div class="mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
+        <div>
+          <p class="flex items-center gap-2 font-serif text-sm italic text-terracotta">
+            <span class="h-px w-6 bg-terracotta/50" aria-hidden="true"></span>
+            Olahan mangga pilihan
+          </p>
+          <h2
+            class="mt-1.5 font-serif text-3xl font-bold leading-[1.05] tracking-tight text-forest-green text-balance sm:text-4xl"
+          >
+            Produk Manggayu
+          </h2>
+        </div>
+        <a
+          href={HOME_CATALOG_HREF}
+          class="group inline-flex items-center gap-2.5 self-start text-sm font-semibold text-forest-green focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta/60 focus-visible:ring-offset-2 sm:self-auto sm:pb-1.5"
+        >
+          <span
+            class="border-b border-forest-green/30 pb-0.5 transition-colors group-hover:border-terracotta group-hover:text-terracotta"
           >
             Lihat semua produk
+          </span>
+          <span
+            class="grid h-8 w-8 place-items-center rounded-full border border-forest-green/25 transition-colors group-hover:border-terracotta group-hover:bg-terracotta group-hover:text-warm-cream"
+          >
             <ArrowRight
               class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
               stroke-width={1.75}
               aria-hidden="true"
             />
-          </a>
-        </div>
-        <h2 class="mt-2 font-serif text-2xl font-bold text-forest-green sm:text-3xl">Produk Manggayu</h2>
+          </span>
+        </a>
       </div>
     </div>
 
