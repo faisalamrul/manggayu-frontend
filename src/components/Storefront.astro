@@ -12,13 +12,14 @@ import heroBackground3 from '@/assets/3.webp';
 import logoWhite from '@/assets/logo_white.png';
 import { HeroCarousel } from '@/components/ui/hero-carousel';
 import { getAvailableProducts } from '@/lib/catalog';
-import { getHomeHeadings } from '@/lib/home-content';
+import { getHomeHeadings, getHomeSection } from '@/lib/home-content';
 import { buildOrderInquiry, getStartingPrice } from '@/lib/order-inquiry';
 import { resolveProductAsset } from '@/lib/catalog-assets';
 import { buildProductItemList } from '@/lib/structured-data';
 
 const products = getAvailableProducts();
 const homeH1 = getHomeHeadings().find((heading) => heading.level === 1);
+const trustItems = getHomeSection('trust-strip')?.trustItems ?? [];
 const heroBackgrounds = [heroBackground, heroBackground2, heroBackground3];
 
 const siteUrl = Astro.site ?? Astro.url;
@@ -188,6 +189,18 @@ const contactUrl = generalInquiryUrl('Halo Manggayu, saya mau bertanya.');
     </div>
   </div>
 
+  <!-- Trust strip -->
+  <section id="a-keunggulan" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+    <div data-reveal class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {trustItems.map(({ title, description }) => (
+        <div class="p-5 rounded-2xl bg-white border border-forest-green/10">
+          <p class="font-serif font-bold text-forest-green">{title}</p>
+          <p class="text-xs sm:text-sm text-ink-dark/75 mt-1">{description}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
   <!-- 3. Full-Width Split-Stage Product Carousel -->
   <section id="a-carousel" class="bg-white/70 border-y border-forest-green/10 py-14">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
@@ -301,34 +314,21 @@ const contactUrl = generalInquiryUrl('Halo Manggayu, saya mau bertanya.');
     </div>
   </section>
 
-  <!-- 5 & 6. Features + FAQ -->
+  <!-- FAQ -->
   <section id="a-faq" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
-    <div data-reveal class="grid lg:grid-cols-2 gap-10">
-    <div class="grid sm:grid-cols-2 gap-4">
-      {[
-        ['100% Mangga Asli', 'Dipetik dari kebun mitra petani Indramayu.'],
-        ['Kemasan Aman', 'Tahan kirim jarak jauh & cocok untuk hampers.'],
-        ['Tanpa Pengawet Berlebih', 'Proses higienis menjaga cita rasa alami.'],
-        ['Pesan Cepat via WA', 'Konsultasi varian & stok langsung dengan tim kami.'],
-      ].map(([title, desc]) => (
-        <div class="p-5 rounded-2xl bg-white border border-forest-green/10">
-          <h3 class="font-serif font-bold text-forest-green">{title}</h3>
-          <p class="text-xs sm:text-sm text-ink-dark/75 mt-1">{desc}</p>
-        </div>
-      ))}
-    </div>
-    <div class="space-y-3">
+    <div data-reveal class="max-w-3xl">
       <h2 class="font-serif text-2xl font-bold text-forest-green mb-4">Pertanyaan Umum</h2>
-      {[
-        ['Apakah aman dikirim ke luar kota?', 'Ya, produk kering seperti Keripik, Dodol, dan Pie dikemas kedap udara untuk pengiriman luar kota.'],
-        ['Bisa pesan Paket Hampers custom?', 'Bisa, hubungi WhatsApp kami untuk menyesuaikan isi dan kartu ucapan.'],
-      ].map(([q, a]) => (
-        <details class="p-4 rounded-2xl bg-white border border-forest-green/10">
-          <summary class="font-semibold text-sm cursor-pointer text-forest-green">{q}</summary>
-          <p class="text-xs sm:text-sm text-ink-dark/80 mt-2">{a}</p>
-        </details>
-      ))}
-    </div>
+      <div class="space-y-3">
+        {[
+          ['Apakah aman dikirim ke luar kota?', 'Ya, produk kering seperti Keripik, Dodol, dan Pie dikemas kedap udara untuk pengiriman luar kota.'],
+          ['Bisa pesan Paket Hampers custom?', 'Bisa, hubungi WhatsApp kami untuk menyesuaikan isi dan kartu ucapan.'],
+        ].map(([q, a]) => (
+          <details class="p-4 rounded-2xl bg-white border border-forest-green/10">
+            <summary class="font-semibold text-sm cursor-pointer text-forest-green">{q}</summary>
+            <p class="text-xs sm:text-sm text-ink-dark/80 mt-2">{a}</p>
+          </details>
+        ))}
+      </div>
     </div>
   </section>
 
