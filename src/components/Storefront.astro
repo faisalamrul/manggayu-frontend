@@ -383,25 +383,7 @@ const contactUrl = generalInquiryUrl('Halo Manggayu, saya mau bertanya.');
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section id="a-faq" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
-    <div data-reveal class="max-w-3xl">
-      <h2 class="font-serif text-2xl font-bold text-forest-green mb-4">Pertanyaan Umum</h2>
-      <div class="space-y-3">
-        {[
-          ['Apakah aman dikirim ke luar kota?', 'Ya, produk kering seperti Keripik, Dodol, dan Pie dikemas kedap udara untuk pengiriman luar kota.'],
-          ['Bisa pesan Paket Hampers custom?', 'Bisa, hubungi WhatsApp kami untuk menyesuaikan isi dan kartu ucapan.'],
-        ].map(([q, a]) => (
-          <details class="p-4 rounded-2xl bg-white border border-forest-green/10">
-            <summary class="font-semibold text-sm cursor-pointer text-forest-green">{q}</summary>
-            <p class="text-xs sm:text-sm text-ink-dark/80 mt-2">{a}</p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. Artikel -->
+  <!-- 5. Artikel -->
   <section id="a-artikel" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
     <div data-reveal>
       <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -471,7 +453,25 @@ const contactUrl = generalInquiryUrl('Halo Manggayu, saya mau bertanya.');
     </div>
   </section>
 
-  <!-- 9. Reseller / Mitra -->
+  <!-- 6. FAQ -->
+  <section id="a-faq" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+    <div data-reveal class="max-w-3xl">
+      <h2 class="font-serif text-2xl font-bold text-forest-green mb-4">Pertanyaan Umum</h2>
+      <div class="space-y-3">
+        {[
+          ['Apakah aman dikirim ke luar kota?', 'Ya, produk kering seperti Keripik, Dodol, dan Pie dikemas kedap udara untuk pengiriman luar kota.'],
+          ['Bisa pesan Paket Hampers custom?', 'Bisa, hubungi WhatsApp kami untuk menyesuaikan isi dan kartu ucapan.'],
+        ].map(([q, a]) => (
+          <details class="p-4 rounded-2xl bg-white border border-forest-green/10">
+            <summary class="font-semibold text-sm cursor-pointer text-forest-green">{q}</summary>
+            <p class="text-xs sm:text-sm text-ink-dark/80 mt-2">{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Reseller / Mitra -->
   <section id="a-reseller" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
     <div data-reveal class="rounded-3xl bg-forest-green text-warm-cream p-8 sm:p-10 grid md:grid-cols-2 gap-8 items-center">
       <div class="space-y-3">
@@ -495,7 +495,7 @@ const contactUrl = generalInquiryUrl('Halo Manggayu, saya mau bertanya.');
     </div>
   </section>
 
-  <!-- 10. Kontak -->
+  <!-- 8. Kontak -->
   <section id="a-kontak" class="max-w-6xl mx-auto px-4 sm:px-6 pt-2 pb-16">
     <div data-reveal class="rounded-3xl bg-white border border-forest-green/10 p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center gap-6 justify-between">
       <div class="space-y-2">
