@@ -441,6 +441,14 @@ const contactUrl = generalInquiryUrl('Halo Manggayu, saya mau bertanya.');
 </script>
 
 <style>
+  /* Center the fixed-width Product cards when they fit, but keep the first
+     card reachable when the track overflows (safe alignment falls back to start). */
+  @media (min-width: 768px) {
+    #a-track {
+      justify-content: safe center;
+    }
+  }
+
   /* The last section can only reach the top of the viewport when navigated
      to if there is room to scroll past it. Add that room only while it is
      the active target, so the page does not end with a large empty gap. */
