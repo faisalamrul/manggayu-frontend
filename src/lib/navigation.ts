@@ -57,7 +57,7 @@ const inquiry = buildOrderInquiry({ customMessage: 'Halo Manggayu, saya mau bert
 /** Primary header call to action; opens a WhatsApp inquiry. */
 export const PRIMARY_CTA: CtaItem = {
   label: 'Hubungi Kami',
-  href: inquiry.available ? inquiry.url : '/#a-kontak',
+  href: inquiry.available ? inquiry.url : '/produk',
 };
 
 function normalizePathname(pathname: string): string {

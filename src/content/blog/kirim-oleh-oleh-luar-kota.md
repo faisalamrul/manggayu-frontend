@@ -58,6 +58,6 @@ Simpan nomor resi dan foto kondisi paket sebelum dikirim. Keduanya berguna kalau
 - Alamat lengkap dengan nomor telepon penerima.
 - Resi disimpan.
 
-Kalau kamu ingin produk yang memang sudah siap dikirim, lihat [katalog Manggayu](/produk). Untuk pertanyaan tentang pengiriman ke kotamu, hubungi tim kami lewat [WhatsApp](/#a-kontak).
+Kalau kamu ingin produk yang memang sudah siap dikirim, lihat [katalog Manggayu](/produk). Untuk pertanyaan tentang pengiriman ke kotamu, sampaikan saat memesan lewat WhatsApp dari halaman produk.
 
 Untuk pilihan produk yang cocok dijadikan hadiah, baca juga [ide hampers mangga](/blog/ide-hampers-mangga).

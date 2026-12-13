@@ -67,17 +67,11 @@ describe('home content', () => {
       'faq',
       'artikel',
       'reseller',
-      'kontak',
     ]);
   });
 
-  it('puts reseller after articles and before contact', () => {
+  it('puts reseller after articles', () => {
     expect(sectionIds.indexOf('reseller')).toBeGreaterThan(sectionIds.indexOf('artikel'));
-    expect(sectionIds.indexOf('reseller')).toBeLessThan(sectionIds.indexOf('kontak'));
-  });
-
-  it('keeps contact to WhatsApp only', () => {
-    expect(getHomeSection('kontak')?.contactChannel).toBe('whatsapp');
   });
 
   it('has no testimonial section', () => {

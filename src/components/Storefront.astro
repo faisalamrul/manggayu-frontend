@@ -42,11 +42,10 @@ const productItemList = buildProductItemList({ products, pageUrl: catalogUrl });
 
 function generalInquiryUrl(message: string) {
   const inquiry = buildOrderInquiry({ customMessage: message });
-  return inquiry.available ? inquiry.url : '#a-kontak';
+  return inquiry.available ? inquiry.url : '/produk';
 }
 
 const resellerUrl = generalInquiryUrl('Halo Manggayu, saya tertarik menjadi reseller/mitra.');
-const contactUrl = generalInquiryUrl('Halo Manggayu, saya mau bertanya.');
 ---
 
 <div class="bg-warm-cream text-ink-dark font-sans min-h-screen pb-24">
@@ -495,25 +494,6 @@ const contactUrl = generalInquiryUrl('Halo Manggayu, saya mau bertanya.');
     </div>
   </section>
 
-  <!-- 8. Kontak -->
-  <section id="a-kontak" class="max-w-6xl mx-auto px-4 sm:px-6 pt-2 pb-16">
-    <div data-reveal class="rounded-3xl bg-white border border-forest-green/10 p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center gap-6 justify-between">
-      <div class="space-y-2">
-        <p class="text-xs uppercase tracking-[0.2em] text-terracotta">Kontak</p>
-        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-green">Ada pertanyaan?</h2>
-        <p class="text-sm text-ink-dark/75 leading-relaxed">
-          Kami berbasis di Indramayu, Jawa Barat. Tanyakan stok, harga, atau pengiriman langsung
-          lewat WhatsApp.
-        </p>
-      </div>
-      <a
-        href={contactUrl}
-        class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-forest-green px-6 py-3 text-sm font-semibold text-warm-cream transition hover:bg-forest-green/90"
-      >
-        Chat WhatsApp
-      </a>
-    </div>
-  </section>
 </div>
 
 <script>
@@ -589,7 +569,7 @@ const contactUrl = generalInquiryUrl('Halo Manggayu, saya mau bertanya.');
   /* The last section can only reach the top of the viewport when navigated
      to if there is room to scroll past it. Add that room only while it is
      the active target, so the page does not end with a large empty gap. */
-  #a-kontak:target {
+  #a-reseller:target {
     margin-bottom: calc(100dvh - 10rem);
   }
 </style>

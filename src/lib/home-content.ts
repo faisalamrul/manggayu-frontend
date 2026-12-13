@@ -12,11 +12,7 @@ export type HomeSectionId =
   | 'cerita'
   | 'faq'
   | 'artikel'
-  | 'reseller'
-  | 'kontak';
-
-export type ContactChannel = 'whatsapp';
-
+  | 'reseller';
 
 export type TrustIconName = 'mango' | 'package' | 'leaf' | 'chat';
 
@@ -30,7 +26,6 @@ export interface HomeSection {
   id: HomeSectionId;
   heading?: HomeHeading;
   trustItems?: readonly TrustItem[];
-  contactChannel?: ContactChannel;
 }
 
 const HOME_TRUST_ITEMS: readonly TrustItem[] = [
@@ -67,7 +62,6 @@ export const HOME_SECTIONS: readonly HomeSection[] = [
   { id: 'faq' },
   { id: 'artikel' },
   { id: 'reseller' },
-  { id: 'kontak', contactChannel: 'whatsapp' },
 ];
 
 export function getHomeHeadings(): readonly HomeHeading[] {
