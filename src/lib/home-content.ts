@@ -54,21 +54,8 @@ export function getHomeSection(id: HomeSectionId): HomeSection | undefined {
   return HOME_SECTIONS.find((section) => section.id === id);
 }
 
-export interface HomeProduct {
-  slug: string;
-}
-
-export interface HomeProductLink {
-  slug: string;
-  href: string;
-}
-
 export const HOME_CATALOG_HREF = '/produk';
 
 export function getHomeProductHref(slug: string): string {
   return `${HOME_CATALOG_HREF}#${slug}`;
-}
-
-export function getHomeProductLinks(products: readonly HomeProduct[]): readonly HomeProductLink[] {
-  return products.map(({ slug }) => ({ slug, href: getHomeProductHref(slug) }));
 }

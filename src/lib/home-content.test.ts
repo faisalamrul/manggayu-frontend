@@ -3,7 +3,7 @@ import {
   HOME_CATALOG_HREF,
   HOME_SECTIONS,
   getHomeHeadings,
-  getHomeProductLinks,
+  getHomeProductHref,
   getHomeSection,
 } from './home-content';
 
@@ -34,19 +34,14 @@ describe('home content', () => {
   });
 
   it('links every displayed Product to its catalog anchor', () => {
-    expect(
-      getHomeProductLinks([{ slug: 'manisan-mangga' }, { slug: 'pie-mangga' }]),
-    ).toEqual([
-      { slug: 'manisan-mangga', href: '/produk#manisan-mangga' },
-      { slug: 'pie-mangga', href: '/produk#pie-mangga' },
+    expect(['manisan-mangga', 'pie-mangga'].map(getHomeProductHref)).toEqual([
+      '/produk#manisan-mangga',
+      '/produk#pie-mangga',
     ]);
   });
 
   it('exposes one catalog link and no links to empty pages', () => {
-    const hrefs = [
-      HOME_CATALOG_HREF,
-      ...getHomeProductLinks([{ slug: 'dodol-mangga' }]).map((link) => link.href),
-    ];
+    const hrefs = [HOME_CATALOG_HREF, getHomeProductHref('dodol-mangga')];
 
     expect(hrefs.filter((href) => href === '/produk')).toHaveLength(1);
     for (const emptyPage of ['/blog', '/faq', '/cerita-kami']) {
