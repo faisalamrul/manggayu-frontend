@@ -27,7 +27,7 @@ const product: Product = {
 const outOfStock: Product = {
   ...product,
   slug: 'dodol-mangga-tradisional',
-  name: 'Dodol Mangga Tradisional',
+  name: 'Dodol Mangga',
   variants: [{ label: 'Box 250g', priceIDR: 21000, inStock: false }],
 };
 
@@ -79,7 +79,7 @@ describe('buildProductItemList', () => {
       {
         '@type': 'ListItem',
         position: 2,
-        name: 'Dodol Mangga Tradisional',
+        name: 'Dodol Mangga',
         url: 'https://manggayu.example/produk#dodol-mangga-tradisional',
       },
     ]);
