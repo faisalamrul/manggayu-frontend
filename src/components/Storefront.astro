@@ -14,6 +14,7 @@ import { HeroCarousel } from '@/components/ui/hero-carousel';
 import { getCatalog } from '@/lib/catalog';
 import { buildOrderInquiry, getStartingPrice } from '@/lib/order-inquiry';
 import { resolveProductAsset } from '@/lib/catalog-assets';
+import { buildProductItemList } from '@/lib/structured-data';
 
 const catalog = getCatalog();
 
@@ -31,6 +32,13 @@ const products = SLIDER_PRODUCT_SLUGS.map((slug) => {
 });
 const heroBackgrounds = [heroBackground, heroBackground2, heroBackground3];
 
+const siteUrl = Astro.site ?? Astro.url;
+const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
+const productImageUrls = Object.fromEntries(
+  products.map((p) => [p.slug, new URL(resolveProductAsset(p.imageKey).src, siteUrl).href]),
+);
+const productItemList = buildProductItemList({ products, imageUrls: productImageUrls, pageUrl });
+
 function generalInquiryUrl(message: string) {
   const inquiry = buildOrderInquiry({ customMessage: message });
   return inquiry.available ? inquiry.url : '#a-kontak';
@@ -41,6 +49,7 @@ const contactUrl = generalInquiryUrl('Halo Manggayu, saya mau bertanya.');
 ---
 
 <div class="bg-warm-cream text-ink-dark font-sans min-h-screen pb-24">
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(productItemList)} />
   <div class="relative">
     <!-- 2. Hero Carousel -->
     <div id="a-top">
@@ -51,6 +60,9 @@ const contactUrl = generalInquiryUrl('Halo Manggayu, saya mau bertanya.');
             <Image
               src={background}
               alt=""
+              loading={index === 0 ? 'eager' : 'lazy'}
+              fetchpriority={index === 0 ? 'high' : 'auto'}
+              decoding="async"
               class="absolute inset-0 h-full w-full object-cover object-center"
             />
             {index === 0 && (
@@ -217,6 +229,8 @@ const contactUrl = generalInquiryUrl('Halo Manggayu, saya mau bertanya.');
                   alt={`${p.name} - ${p.tagline}`}
                   widths={[400, 640, 800]}
                   sizes="(max-width: 768px) 100vw, 33vw"
+                  loading="lazy"
+                  decoding="async"
                   class="h-full w-full object-cover"
                 />
               </div>
