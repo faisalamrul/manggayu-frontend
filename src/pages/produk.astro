@@ -1,8 +1,210 @@
 ---
+import { Image } from 'astro:assets';
 import { PageHeading } from '@/components/ui/page-heading';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { CATEGORIES, getAvailableProducts, type Category } from '@/lib/catalog';
+import { resolveProductAsset } from '@/lib/catalog-assets';
+import { buildOrderInquiry, formatPrice, getStartingPrice } from '@/lib/order-inquiry';
+import {
+  buildBreadcrumbList,
+  buildProductItemList,
+  buildProductSchema,
+} from '@/lib/structured-data';
+
+const products = getAvailableProducts();
+
+const siteUrl = Astro.site ?? Astro.url;
+const catalogUrl = new URL(Astro.url.pathname, siteUrl).href;
+
+const CATEGORY_LABELS: Record<Category, string> = {
+  makanan: 'Makanan & Camilan',
+  minuman: 'Minuman',
+  hampers: 'Hampers',
+};
+
+const groups = CATEGORIES.map((category) => ({
+  category,
+  products: products.filter((product) => product.category === category),
+})).filter((group) => group.products.length > 0);
+
+const productSchemas = products.map((product) => ({
+  slug: product.slug,
+  schema: buildProductSchema(
+    product,
+    new URL(resolveProductAsset(product.imageKey).src, siteUrl).href,
+    `${catalogUrl}#${product.slug}`,
+  ),
+}));
+
+const itemList = buildProductItemList({ products, pageUrl: catalogUrl });
+const breadcrumbs = buildBreadcrumbList([
+  { name: 'Beranda', url: new URL('/', siteUrl).href },
+  { name: 'Produk', url: catalogUrl },
+]);
+
+const generalInquiry = buildOrderInquiry({ customMessage: 'Halo Manggayu, saya mau bertanya tentang produk.' });
+const generalInquiryUrl = generalInquiry.available ? generalInquiry.url : 'https://wa.me/6281221036628';
+
+const faqs = [
+  {
+    question: 'Bagaimana cara memesan produk Manggayu?',
+    answer:
+      'Klik tombol Pesan pada produk yang kamu mau. Pesanan diteruskan ke WhatsApp Manggayu dengan nama produk sudah terisi, lalu tim kami mengonfirmasi varian dan pengiriman.',
+  },
+  {
+    question: 'Apakah pengiriman bisa ke luar Indramayu?',
+    answer:
+      'Bisa. Manggayu mengirim ke seluruh Indonesia. Ongkos kirim menyesuaikan alamat dan ekspedisi yang dipilih saat konfirmasi.',
+  },
+  {
+    question: 'Berapa lama masa simpan produknya?',
+    answer:
+      'Tergantung produk: Manisan Mangga sekitar 21 hari di suhu ruang, Dodol Mangga 30 hari, dan Pie Mangga 10 hari. Tanggal produksi tertera di kemasan.',
+  },
+  {
+    question: 'Apakah harga yang tampil sudah harga terbaru?',
+    answer:
+      'Harga di halaman ini adalah harga resmi per varian. Untuk paket atau jumlah besar, silakan tanya lewat WhatsApp.',
+  },
+];
+
+const pageTitle = 'Produk Manggayu — Oleh-Oleh Mangga Indramayu: Harga & Varian';
+const pageDescription =
+  'Katalog lengkap Manisan, Dodol, dan Pie Mangga Manggayu: varian, harga, masa simpan, dan pesan langsung via WhatsApp.';
 ---
 
-<BaseLayout title="Produk — Manggayu" description="Katalog produk mangga Manggayu dari Indramayu.">
+<BaseLayout title={pageTitle} description={pageDescription}>
+  {productSchemas.map(({ slug, schema }) => (
+    <script is:inline type="application/ld+json" data-product-schema={slug} set:html={JSON.stringify(schema)} />
+  ))}
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(itemList)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
+
   <PageHeading title="Produk" />
+
+  <nav aria-label="Breadcrumb" class="mx-auto max-w-6xl px-4 pb-4 text-sm text-ink-dark/70 sm:px-6">
+    <ol class="flex flex-wrap items-center gap-2">
+      <li><a class="hover:text-forest-green" href="/">Beranda</a></li>
+      <li aria-hidden="true">/</li>
+      <li aria-current="page" class="text-forest-green">Produk</li>
+    </ol>
+  </nav>
+
+  <section class="mx-auto max-w-6xl px-4 pb-10 sm:px-6">
+    <p class="max-w-3xl text-base leading-relaxed text-ink-dark/80">
+      Manggayu mengolah mangga Indramayu menjadi oleh-oleh yang praktis dan higienis. Di halaman ini kamu
+      bisa melihat varian, harga, dan masa simpan setiap produk, lalu memesan langsung lewat WhatsApp.
+    </p>
+  </section>
+
+  {groups.map((group) => (
+    <section class="mx-auto max-w-6xl px-4 pb-14 sm:px-6" aria-labelledby={`kategori-${group.category}`}>
+      <h2 id={`kategori-${group.category}`} class="mb-5 font-serif text-2xl font-bold text-forest-green">
+        {CATEGORY_LABELS[group.category]}
+      </h2>
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {group.products.map((product) => {
+          const image = resolveProductAsset(product.imageKey);
+          const startingPrice = getStartingPrice(product);
+          const inquiry = buildOrderInquiry({
+            product,
+            customMessage: `Halo Manggayu, saya mau pesan ${product.name}`,
+          });
+
+          return (
+            <article
+              id={product.slug}
+              class="scroll-mt-32 flex flex-col overflow-hidden rounded-3xl border border-forest-green/15 bg-warm-cream shadow-sm"
+            >
+              <div class={`aspect-square overflow-hidden ${product.surfaceClass}`}>
+                <Image
+                  src={image}
+                  alt={`${product.name} - ${product.tagline}`}
+                  widths={[400, 640, 800]}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover"
+                />
+              </div>
+
+              <div class="flex flex-1 flex-col gap-3 p-5 sm:p-6">
+                <h3 class="font-serif text-xl font-bold text-forest-green">{product.name}</h3>
+                <p class="text-sm leading-relaxed text-ink-dark/80">{product.description}</p>
+
+                <ul class="mt-1 space-y-1 text-sm text-ink-dark">
+                  {product.variants.map((variant) => (
+                    <li class="flex items-center justify-between gap-3 border-b border-forest-green/10 pb-1">
+                      <span>
+                        {variant.label}
+                        {!variant.inStock && <span class="ml-2 text-xs text-terracotta">(habis)</span>}
+                      </span>
+                      <strong class="font-semibold text-terracotta">{formatPrice(variant.priceIDR)}</strong>
+                    </li>
+                  ))}
+                </ul>
+
+                <p class="text-xs text-ink-dark/60">Masa simpan: {product.shelfLife}</p>
+
+                <div class="mt-auto flex items-center justify-between gap-3 pt-2">
+                  <span class="text-sm text-ink-dark/70">
+                    Mulai <strong class="text-lg font-bold text-terracotta">{startingPrice?.formatted ?? '-'}</strong>
+                  </span>
+                  {inquiry.available ? (
+                    <a
+                      href={inquiry.url}
+                      target="_blank"
+                      rel="noopener"
+                      data-order-inquiry
+                      data-product-id={product.id}
+                      data-product-name={product.name}
+                      data-category={product.category}
+                      data-variant-label={inquiry.variant?.label ?? ''}
+                      data-price-idr={inquiry.variant?.priceIDR ?? 0}
+                      class="inline-flex min-h-11 items-center justify-center rounded-full bg-forest-green px-5 py-2.5 text-sm font-semibold text-warm-cream shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-terracotta hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta/60 focus-visible:ring-offset-2 active:translate-y-0"
+                    >
+                      Pesan
+                    </a>
+                  ) : (
+                    <span class="inline-flex min-h-11 items-center justify-center rounded-full bg-forest-green/30 px-5 py-2.5 text-sm font-semibold text-warm-cream">
+                      Stok Habis
+                    </span>
+                  )}
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  ))}
+
+  <section class="mx-auto max-w-6xl px-4 pb-14 sm:px-6">
+    <div class="rounded-3xl bg-forest-green px-6 py-10 text-center text-warm-cream sm:px-10">
+      <h2 class="font-serif text-2xl font-bold">Butuh bantuan memilih?</h2>
+      <p class="mx-auto mt-2 max-w-xl text-sm text-warm-cream/85">
+        Tanya stok, paket hampers, atau pengiriman langsung ke tim Manggayu.
+      </p>
+      <a
+        href={generalInquiryUrl}
+        target="_blank"
+        rel="noopener"
+        class="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-mango-gold px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-mango-gold-hover"
+      >
+        Hubungi Manggayu
+      </a>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pb-20 sm:px-6" aria-labelledby="faq-produk">
+    <h2 id="faq-produk" class="mb-5 font-serif text-2xl font-bold text-forest-green">Pertanyaan Umum</h2>
+    <div class="space-y-5">
+      {faqs.map((faq) => (
+        <div class="max-w-3xl">
+          <h3 class="font-semibold text-forest-green">{faq.question}</h3>
+          <p class="mt-1 text-sm leading-relaxed text-ink-dark/80">{faq.answer}</p>
+        </div>
+      ))}
+    </div>
+  </section>
 </BaseLayout>

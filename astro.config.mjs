@@ -8,4 +8,5 @@ export default defineConfig({
     sitemap({ filter: (page) => !page.includes('/hero-carousel-prototype') }),
   ],
   site: 'https://manggayu-frontend.vercel.app',
+  trailingSlash: 'never',
 });

@@ -1,6 +1,9 @@
 ---
 import GoogleTagManager from '@/components/GoogleTagManager.astro';
 import { Header } from '@/components/ui/header';
+import logo from '@/assets/logo.png';
+import { getWhatsAppPhone } from '@/lib/order-inquiry';
+import { buildOrganizationSchema } from '@/lib/structured-data';
 import '@/styles/global.css';
 
 interface Props {
@@ -9,8 +12,14 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.url);
-const ogImage = new URL('/og-image.jpg', Astro.site ?? Astro.url);
+const siteUrl = Astro.site ?? Astro.url;
+const canonical = new URL(Astro.url.pathname, siteUrl);
+const ogImage = new URL('/og-image.jpg', siteUrl);
+const organization = buildOrganizationSchema({
+  url: new URL('/', siteUrl).href,
+  logoUrl: new URL(logo.src, siteUrl).href,
+  telephone: `+${getWhatsAppPhone()}`,
+});
 ---
 
 <!doctype html>
@@ -38,6 +47,7 @@ const ogImage = new URL('/og-image.jpg', Astro.site ?? Astro.url);
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(organization)} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

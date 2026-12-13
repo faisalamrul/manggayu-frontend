@@ -11,33 +11,17 @@ import heroBackground2 from '@/assets/2.webp';
 import heroBackground3 from '@/assets/3.webp';
 import logoWhite from '@/assets/logo_white.png';
 import { HeroCarousel } from '@/components/ui/hero-carousel';
-import { getCatalog } from '@/lib/catalog';
+import { getAvailableProducts } from '@/lib/catalog';
 import { buildOrderInquiry, getStartingPrice } from '@/lib/order-inquiry';
 import { resolveProductAsset } from '@/lib/catalog-assets';
 import { buildProductItemList } from '@/lib/structured-data';
 
-const catalog = getCatalog();
-
-// Only these Products are available right now; the slider shows just them.
-const SLIDER_PRODUCT_SLUGS = [
-  'manisan-mangga-jar',
-  'dodol-mangga-tradisional',
-  'pie-mangga-khas-indramayu',
-] as const;
-
-const products = SLIDER_PRODUCT_SLUGS.map((slug) => {
-  const product = catalog.find((p) => p.slug === slug);
-  if (!product) throw new Error(`Unknown slider Product slug "${slug}"`);
-  return product;
-});
+const products = getAvailableProducts();
 const heroBackgrounds = [heroBackground, heroBackground2, heroBackground3];
 
 const siteUrl = Astro.site ?? Astro.url;
-const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
-const productImageUrls = Object.fromEntries(
-  products.map((p) => [p.slug, new URL(resolveProductAsset(p.imageKey).src, siteUrl).href]),
-);
-const productItemList = buildProductItemList({ products, imageUrls: productImageUrls, pageUrl });
+const catalogUrl = new URL('/produk', siteUrl).href;
+const productItemList = buildProductItemList({ products, pageUrl: catalogUrl });
 
 function generalInquiryUrl(message: string) {
   const inquiry = buildOrderInquiry({ customMessage: message });

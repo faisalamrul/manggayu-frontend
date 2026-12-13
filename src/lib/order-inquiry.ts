@@ -40,6 +40,11 @@ function resolveWhatsAppPhone(override?: string): string {
   return String(raw).replace(/\D/g, '') || DEFAULT_WHATSAPP_PHONE;
 }
 
+/** Public WhatsApp number (digits with country code) used for Order Inquiry links. */
+export function getWhatsAppPhone(override?: string): string {
+  return resolveWhatsAppPhone(override);
+}
+
 function buildWhatsAppUrl(phone: string, message?: string): string {
   const base = `https://wa.me/${phone}`;
   if (!message) return base;

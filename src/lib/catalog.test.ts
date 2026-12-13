@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { CATEGORY_FILTERS, getCatalog, getFeaturedHampers, parseCatalog } from './catalog';
+import {
+  CATEGORY_FILTERS,
+  getAvailableProducts,
+  getCatalog,
+  getFeaturedHampers,
+  parseCatalog,
+} from './catalog';
 
 const validProduct = {
   id: 'prod-test',
@@ -24,6 +30,14 @@ describe('catalog module', () => {
 
   it('derives CATEGORY_FILTERS from canonical Categories', () => {
     expect(CATEGORY_FILTERS).toEqual(['semua', 'minuman', 'makanan', 'hampers']);
+  });
+
+  it('returns the available Products in display order', () => {
+    expect(getAvailableProducts().map((product) => product.slug)).toEqual([
+      'manisan-mangga-jar',
+      'dodol-mangga-tradisional',
+      'pie-mangga-khas-indramayu',
+    ]);
   });
 
   it('rejects unknown Category values', () => {

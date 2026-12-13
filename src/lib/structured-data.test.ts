@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import type { Product } from './catalog';
-import { buildProductItemList, buildProductSchema } from './structured-data';
+import {
+  buildBreadcrumbList,
+  buildOrganizationSchema,
+  buildProductItemList,
+  buildProductSchema,
+} from './structured-data';
 
 const product: Product = {
   id: 'prod-1',
@@ -56,27 +61,66 @@ describe('buildProductSchema', () => {
 });
 
 describe('buildProductItemList', () => {
-  it('lists the Products in display order with their images', () => {
+  it('lists the Products in display order, linking to their catalog anchors', () => {
     const list = buildProductItemList({
       products: [product, outOfStock],
-      imageUrls: {
-        [product.slug]: 'https://manggayu.example/pie.jpg',
-        [outOfStock.slug]: 'https://manggayu.example/dodol.jpg',
-      },
-      pageUrl,
+      pageUrl: 'https://manggayu.example/produk',
     });
 
     expect(list['@context']).toBe('https://schema.org');
     expect(list['@type']).toBe('ItemList');
-    expect(list.itemListElement).toHaveLength(2);
-    expect(list.itemListElement[0]).toMatchObject({
-      '@type': 'ListItem',
-      position: 1,
-      item: { name: 'Pie Mangga Khas Indramayu', image: 'https://manggayu.example/pie.jpg' },
+    expect(list.itemListElement).toEqual([
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Pie Mangga Khas Indramayu',
+        url: 'https://manggayu.example/produk#pie-mangga-khas-indramayu',
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Dodol Mangga Tradisional',
+        url: 'https://manggayu.example/produk#dodol-mangga-tradisional',
+      },
+    ]);
+  });
+});
+
+describe('buildBreadcrumbList', () => {
+  it('numbers the breadcrumb entries in order', () => {
+    const crumbs = buildBreadcrumbList([
+      { name: 'Beranda', url: 'https://manggayu.example/' },
+      { name: 'Produk', url: 'https://manggayu.example/produk' },
+    ]);
+
+    expect(crumbs['@type']).toBe('BreadcrumbList');
+    expect(crumbs.itemListElement).toEqual([
+      { '@type': 'ListItem', position: 1, name: 'Beranda', item: 'https://manggayu.example/' },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Produk',
+        item: 'https://manggayu.example/produk',
+      },
+    ]);
+  });
+});
+
+describe('buildOrganizationSchema', () => {
+  it('identifies the Manggayu brand with its logo and phone', () => {
+    const organization = buildOrganizationSchema({
+      url: 'https://manggayu.example/',
+      logoUrl: 'https://manggayu.example/logo.webp',
+      telephone: '+6281221036628',
     });
-    expect(list.itemListElement[1]).toMatchObject({
-      position: 2,
-      item: { name: 'Dodol Mangga Tradisional', image: 'https://manggayu.example/dodol.jpg' },
+
+    expect(organization).toEqual({
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: 'Manggayu',
+      url: 'https://manggayu.example/',
+      logo: 'https://manggayu.example/logo.webp',
+      telephone: '+6281221036628',
     });
   });
 });

@@ -130,6 +130,25 @@ export function getCatalog(): readonly Product[] {
   return cachedCatalog;
 }
 
+/** Products currently available for sale, in display order. */
+export const AVAILABLE_PRODUCT_SLUGS = [
+  'manisan-mangga-jar',
+  'dodol-mangga-tradisional',
+  'pie-mangga-khas-indramayu',
+] as const;
+
+/**
+ * Return the available Products in display order. Throws loudly when a slug
+ * no longer exists in the catalog so a rename cannot silently drop a product.
+ */
+export function getAvailableProducts(catalog: readonly Product[] = getCatalog()): readonly Product[] {
+  return AVAILABLE_PRODUCT_SLUGS.map((slug) => {
+    const product = catalog.find((p) => p.slug === slug);
+    if (!product) throw new Error(`Unknown available Product slug "${slug}"`);
+    return product;
+  });
+}
+
 /** Return the primary Hampers Product from the catalog, if present. */
 export function getFeaturedHampers(catalog: readonly Product[] = getCatalog()): Product | undefined {
   return catalog.find((p) => p.category === 'hampers');

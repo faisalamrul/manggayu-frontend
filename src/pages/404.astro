@@ -1,0 +1,31 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Halaman tidak ditemukan — Manggayu"
+  description="Halaman yang kamu cari tidak ada. Jelajahi produk oleh-oleh mangga Manggayu atau kembali ke beranda."
+>
+  <section class="mx-auto flex max-w-6xl flex-col items-start px-4 py-20 sm:px-6">
+    <p class="font-serif text-6xl font-bold text-mango-gold">404</p>
+    <h1 class="mt-3 font-serif text-3xl font-bold text-forest-green">Halaman tidak ditemukan</h1>
+    <p class="mt-3 max-w-xl text-ink-dark/80">
+      Tautan yang kamu buka mungkin sudah berubah atau salah ketik. Kamu bisa kembali ke beranda atau
+      melihat produk Manggayu.
+    </p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a
+        href="/"
+        class="inline-flex min-h-11 items-center rounded-full bg-forest-green px-5 py-2.5 text-sm font-semibold text-warm-cream transition hover:bg-terracotta"
+      >
+        Ke Beranda
+      </a>
+      <a
+        href="/produk/"
+        class="inline-flex min-h-11 items-center rounded-full border border-forest-green/25 px-5 py-2.5 text-sm font-semibold text-forest-green transition hover:bg-forest-green/5"
+      >
+        Lihat Produk
+      </a>
+    </div>
+  </section>
+</BaseLayout>

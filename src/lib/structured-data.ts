@@ -1,8 +1,6 @@
 import type { Product } from './catalog';
 import { getStartingPrice } from './order-inquiry';
 
-type SchemaContext = 'https://schema.org';
-
 export interface ProductSchema {
   '@type': 'Product';
   name: string;
@@ -18,24 +16,50 @@ export interface ProductSchema {
   };
 }
 
+export interface ListItemSchema {
+  '@type': 'ListItem';
+  position: number;
+  name: string;
+  url: string;
+}
+
 export interface ItemListSchema {
-  '@context': SchemaContext;
+  '@context': 'https://schema.org';
   '@type': 'ItemList';
   name: string;
-  itemListElement: {
-    '@type': 'ListItem';
-    position: number;
-    item: ProductSchema;
-  }[];
+  itemListElement: ListItemSchema[];
 }
 
 export interface ProductItemListOptions {
   products: readonly Product[];
-  /** Absolute URL for each Product's image, keyed by Product slug. */
-  imageUrls: Readonly<Record<string, string>>;
-  /** Absolute URL of the page that lists the Products. */
+  /** Absolute URL of the catalog page. Each entry links to `#<slug>`. */
   pageUrl: string;
   name?: string;
+}
+
+export interface BreadcrumbEntry {
+  name: string;
+  url: string;
+}
+
+export interface BreadcrumbListSchema {
+  '@context': 'https://schema.org';
+  '@type': 'BreadcrumbList';
+  itemListElement: {
+    '@type': 'ListItem';
+    position: number;
+    name: string;
+    item: string;
+  }[];
+}
+
+export interface OrganizationSchema {
+  '@context': 'https://schema.org';
+  '@type': 'Organization';
+  name: string;
+  url: string;
+  logo: string;
+  telephone: string;
 }
 
 const IN_STOCK = 'https://schema.org/InStock';
@@ -67,13 +91,12 @@ export function buildProductSchema(
 }
 
 /**
- * Build a schema.org ItemList whose entries are the Products rendered on the page.
- * Structured data must describe content a visitor can actually see, so this is
- * emitted where the Products are displayed, not on an empty catalog page.
+ * Build a schema.org ItemList linking to the Products shown on the catalog
+ * page. The Product nodes live on that page; the homepage only points at them
+ * so the same Product is not declared twice.
  */
 export function buildProductItemList({
   products,
-  imageUrls,
   pageUrl,
   name = 'Produk Manggayu',
 }: ProductItemListOptions): ItemListSchema {
@@ -84,7 +107,44 @@ export function buildProductItemList({
     itemListElement: products.map((product, index) => ({
       '@type': 'ListItem',
       position: index + 1,
-      item: buildProductSchema(product, imageUrls[product.slug] ?? '', pageUrl),
+      name: product.name,
+      url: `${pageUrl}#${product.slug}`,
     })),
+  };
+}
+
+/** Build a schema.org BreadcrumbList from ordered page entries. */
+export function buildBreadcrumbList(entries: readonly BreadcrumbEntry[]): BreadcrumbListSchema {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: entries.map((entry, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: entry.name,
+      item: entry.url,
+    })),
+  };
+}
+
+/** Build the site-wide Organization node that identifies the Manggayu brand. */
+export function buildOrganizationSchema({
+  url,
+  logoUrl,
+  telephone,
+  name = 'Manggayu',
+}: {
+  url: string;
+  logoUrl: string;
+  telephone: string;
+  name?: string;
+}): OrganizationSchema {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name,
+    url,
+    logo: logoUrl,
+    telephone,
   };
 }
