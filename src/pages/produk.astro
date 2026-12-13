@@ -147,9 +147,7 @@ const pageDescription =
                 <p class="text-xs text-ink-dark/60">Masa simpan: {product.shelfLife}</p>
 
                 <div class="mt-auto flex items-center justify-between gap-3 pt-2">
-                  <span class="text-sm text-ink-dark/70">
-                    Mulai <strong class="text-lg font-bold text-terracotta">{startingPrice?.formatted ?? '-'}</strong>
-                  </span>
+                  <strong class="text-lg font-bold text-terracotta">{startingPrice?.formatted ?? '-'}</strong>
                   {inquiry.available ? (
                     <a
                       href={inquiry.url}
