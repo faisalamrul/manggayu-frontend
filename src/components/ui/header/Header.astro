@@ -6,13 +6,13 @@ import {
   MOBILE_NAV_ITEMS,
   NAV_ITEMS,
   PRIMARY_CTA,
+  getPublishedNavItems,
   isNavItemActive,
-  isPublishedHref,
 } from '@/lib/navigation';
 
 const pathname = Astro.url.pathname;
-const navItems = NAV_ITEMS.filter((item) => isPublishedHref(item.href));
-const mobileNavItems = MOBILE_NAV_ITEMS.filter((item) => isPublishedHref(item.href));
+const navItems = getPublishedNavItems(NAV_ITEMS);
+const mobileNavItems = getPublishedNavItems(MOBILE_NAV_ITEMS);
 
 function trackAttrs(label: string, href: string, kind: 'nav' | 'cta') {
   return {

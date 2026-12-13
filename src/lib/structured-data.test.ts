@@ -106,6 +106,33 @@ describe('buildBreadcrumbList', () => {
   });
 });
 
+describe('homepage structured data guardrail', () => {
+  it('stays on Organization and ItemList without unsupported claims', () => {
+    const organization = buildOrganizationSchema({
+      url: 'https://manggayu.example/',
+      logoUrl: 'https://manggayu.example/logo.webp',
+      telephone: '+6281221036628',
+    });
+    const itemList = buildProductItemList({
+      products: [product],
+      pageUrl: 'https://manggayu.example/produk',
+    });
+
+    expect([organization['@type'], itemList['@type']]).toEqual(['Organization', 'ItemList']);
+
+    const serialized = JSON.stringify([organization, itemList]);
+    for (const forbidden of [
+      'WebSite',
+      'SearchAction',
+      'LocalBusiness',
+      'aggregateRating',
+      'review',
+    ]) {
+      expect(serialized).not.toContain(forbidden);
+    }
+  });
+});
+
 describe('buildOrganizationSchema', () => {
   it('identifies the Manggayu brand with its logo and phone', () => {
     const organization = buildOrganizationSchema({

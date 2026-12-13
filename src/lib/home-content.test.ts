@@ -7,6 +7,8 @@ import {
   getHomeSection,
 } from './home-content';
 
+const sectionIds = HOME_SECTIONS.map((section) => section.id);
+
 describe('home content', () => {
   it('exposes exactly one H1 with the agreed copy', () => {
     const h1s = getHomeHeadings().filter((heading) => heading.level === 1);
@@ -18,9 +20,7 @@ describe('home content', () => {
   });
 
   it('places the trust strip directly after the hero with four claims', () => {
-    const ids = HOME_SECTIONS.map((section) => section.id);
-
-    expect(ids.indexOf('trust-strip')).toBe(ids.indexOf('hero') + 1);
+    expect(sectionIds.indexOf('trust-strip')).toBe(sectionIds.indexOf('hero') + 1);
     expect(getHomeSection('trust-strip')?.trustItems?.map((item) => item.title)).toEqual([
       '100% Mangga Asli',
       'Kemasan Aman',
@@ -50,7 +50,7 @@ describe('home content', () => {
   });
 
   it('locks the final homepage section order', () => {
-    expect(HOME_SECTIONS.map((section) => section.id)).toEqual([
+    expect(sectionIds).toEqual([
       'hero',
       'trust-strip',
       'produk',
@@ -63,17 +63,15 @@ describe('home content', () => {
   });
 
   it('puts reseller after articles and before contact', () => {
-    const ids = HOME_SECTIONS.map((section) => section.id);
-
-    expect(ids.indexOf('reseller')).toBeGreaterThan(ids.indexOf('artikel'));
-    expect(ids.indexOf('reseller')).toBeLessThan(ids.indexOf('kontak'));
+    expect(sectionIds.indexOf('reseller')).toBeGreaterThan(sectionIds.indexOf('artikel'));
+    expect(sectionIds.indexOf('reseller')).toBeLessThan(sectionIds.indexOf('kontak'));
   });
 
   it('keeps contact to WhatsApp only', () => {
-    expect(getHomeSection('kontak')?.channels).toEqual(['whatsapp']);
+    expect(getHomeSection('kontak')?.contactChannel).toBe('whatsapp');
   });
 
   it('has no testimonial section', () => {
-    expect(HOME_SECTIONS.map((section) => section.id)).not.toContain('testimoni');
+    expect(sectionIds).not.toContain('testimoni');
   });
 });

@@ -43,6 +43,10 @@ export function isPublishedHref(href: string): boolean {
   return !UNPUBLISHED_PAGE_HREFS.includes(href);
 }
 
+export function getPublishedNavItems<T extends NavItem>(items: readonly T[]): readonly T[] {
+  return items.filter((item) => isPublishedHref(item.href));
+}
+
 export interface CtaItem {
   label: string;
   href: string;

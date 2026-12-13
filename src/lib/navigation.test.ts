@@ -3,6 +3,7 @@ import {
   MOBILE_NAV_ITEMS,
   NAV_ITEMS,
   PRIMARY_CTA,
+  getPublishedNavItems,
   isNavItemActive,
   isPublishedHref,
 } from './navigation';
@@ -87,6 +88,17 @@ describe('isPublishedHref', () => {
     for (const href of ['/', '/produk', '/#a-reseller']) {
       expect(isPublishedHref(href), href).toBe(true);
     }
+  });
+});
+
+describe('getPublishedNavItems', () => {
+  it('drops unpublished destinations from both nav sets', () => {
+    expect(getPublishedNavItems(NAV_ITEMS).map((item) => item.href)).toEqual(['/', '/produk']);
+    expect(getPublishedNavItems(MOBILE_NAV_ITEMS).map((item) => item.href)).toEqual([
+      '/',
+      '/produk',
+      '/#a-reseller',
+    ]);
   });
 });
 

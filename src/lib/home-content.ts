@@ -17,6 +17,7 @@ export type HomeSectionId =
 
 export type ContactChannel = 'whatsapp';
 
+
 export interface TrustItem {
   title: string;
   description: string;
@@ -26,7 +27,7 @@ export interface HomeSection {
   id: HomeSectionId;
   heading?: HomeHeading;
   trustItems?: readonly TrustItem[];
-  channels?: readonly ContactChannel[];
+  contactChannel?: ContactChannel;
 }
 
 const HOME_TRUST_ITEMS: readonly TrustItem[] = [
@@ -59,7 +60,7 @@ export const HOME_SECTIONS: readonly HomeSection[] = [
   { id: 'faq' },
   { id: 'artikel' },
   { id: 'reseller' },
-  { id: 'kontak', channels: ['whatsapp'] },
+  { id: 'kontak', contactChannel: 'whatsapp' },
 ];
 
 export function getHomeHeadings(): readonly HomeHeading[] {
