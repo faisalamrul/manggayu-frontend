@@ -30,12 +30,11 @@ const year = new Date().getFullYear();
         <ul class="mt-4 flex flex-wrap gap-2">
           {SOCIALS.map((social) => (
             <li>
-              <a
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${social.label} Manggayu`}
-                class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-warm-cream/25 text-warm-cream transition-colors hover:border-mango-gold hover:bg-mango-gold hover:text-ink-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mango-gold focus-visible:ring-offset-2 focus-visible:ring-offset-forest-green"
+              <span
+                aria-disabled="true"
+                title="Segera hadir"
+                aria-label={`${social.label} Manggayu (segera hadir)`}
+                class="inline-flex h-10 w-10 cursor-not-allowed items-center justify-center rounded-full border border-warm-cream/20 text-warm-cream/50"
               >
                 <svg
                   class="h-4 w-4"
@@ -45,7 +44,7 @@ const year = new Date().getFullYear();
                 >
                   <path d={social.icon.path} />
                 </svg>
-              </a>
+              </span>
             </li>
           ))}
         </ul>
