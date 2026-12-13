@@ -1,0 +1,48 @@
+---
+import type { TrustIconName } from './type';
+
+interface Props {
+  name: TrustIconName;
+  class?: string;
+}
+
+const { name, class: className = 'h-5 w-5' } = Astro.props;
+---
+
+<svg
+  class={className}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  {name === 'mango' && (
+    <>
+      <path d="M12 5c4 0 7 3.4 7 7.7S15.9 21 12 21s-7-4-7-8.3S8 5 12 5Z" />
+      <path d="M12 5V2.5" />
+      <path d="M12 4c1.8-1.6 4-1.4 5 0-1.4 1.4-3.4 1.5-5 0Z" />
+    </>
+  )}
+  {name === 'package' && (
+    <>
+      <path d="M3.5 8 12 3.5 20.5 8 12 12.5 3.5 8Z" />
+      <path d="M3.5 8v8L12 20.5 20.5 16V8" />
+      <path d="M12 12.5v8" />
+    </>
+  )}
+  {name === 'leaf' && (
+    <>
+      <path d="M20 4C11 4 5 8 5 14c0 3.3 2.4 6 6 6 6 0 9-8 9-16Z" />
+      <path d="M6 19c2.5-4.5 6-7.5 11-10" />
+    </>
+  )}
+  {name === 'chat' && (
+    <>
+      <path d="M20 11.5a7.5 7.5 0 0 1-11 6.7L4 20l1.8-5A7.5 7.5 0 1 1 20 11.5Z" />
+      <path d="M9 11.5h.01M12 11.5h.01M15 11.5h.01" />
+    </>
+  )}
+</svg>

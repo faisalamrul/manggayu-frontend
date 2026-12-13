@@ -11,6 +11,7 @@ import heroBackground2 from '@/assets/2.webp';
 import heroBackground3 from '@/assets/3.webp';
 import logoWhite from '@/assets/logo_white.png';
 import { HeroCarousel } from '@/components/ui/hero-carousel';
+import { TrustIcon } from '@/components/ui/trust-icon';
 import { getAvailableProducts } from '@/lib/catalog';
 import {
   HOME_CATALOG_HREF,
@@ -205,14 +206,23 @@ const contactUrl = generalInquiryUrl('Halo Manggayu, saya mau bertanya.');
   <!-- Trust strip -->
   <section id="a-trust-strip" class="max-w-6xl mx-auto px-4 sm:px-6 py-5">
     <h2 class="sr-only">Keunggulan Manggayu</h2>
-    <div data-reveal class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      {trustItems.map(({ title, description }) => (
-        <div class="p-5 rounded-2xl bg-white border border-forest-green/10">
-          <h3 class="font-serif font-bold text-forest-green">{title}</h3>
-          <p class="text-xs sm:text-sm text-ink-dark/75 mt-1">{description}</p>
-        </div>
+    <ul data-reveal class="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+      {trustItems.map(({ icon, title, description }) => (
+        <li class="group flex items-center gap-3 rounded-2xl border border-forest-green/10 bg-white p-3.5 transition-colors hover:border-forest-green/25 sm:flex-col sm:items-start sm:gap-3 sm:p-5">
+          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-mango-gold/15 text-forest-green ring-1 ring-inset ring-mango-gold/25 transition-colors group-hover:bg-mango-gold/25">
+            <TrustIcon name={icon} class="h-5 w-5" />
+          </span>
+          <div class="min-w-0">
+            <h3 class="font-serif text-sm font-bold leading-snug text-forest-green sm:text-base">
+              {title}
+            </h3>
+            <p class="mt-0.5 text-xs leading-relaxed text-ink-dark/70 sm:mt-1 sm:text-sm">
+              {description}
+            </p>
+          </div>
+        </li>
       ))}
-    </div>
+    </ul>
   </section>
 
   <!-- 3. Full-Width Split-Stage Product Carousel -->

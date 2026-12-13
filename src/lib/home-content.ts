@@ -18,7 +18,10 @@ export type HomeSectionId =
 export type ContactChannel = 'whatsapp';
 
 
+export type TrustIconName = 'mango' | 'package' | 'leaf' | 'chat';
+
 export interface TrustItem {
+  icon: TrustIconName;
   title: string;
   description: string;
 }
@@ -32,18 +35,22 @@ export interface HomeSection {
 
 const HOME_TRUST_ITEMS: readonly TrustItem[] = [
   {
+    icon: 'mango',
     title: '100% Mangga Asli',
     description: 'Dipetik dari kebun mitra petani Indramayu.',
   },
   {
+    icon: 'package',
     title: 'Kemasan Aman',
     description: 'Tahan kirim jarak jauh & cocok untuk hampers.',
   },
   {
+    icon: 'leaf',
     title: 'Tanpa Pengawet',
     description: 'Proses higienis menjaga cita rasa alami.',
   },
   {
+    icon: 'chat',
     title: 'Pesan Cepat via WA',
     description: 'Konsultasi varian & stok langsung dengan tim kami.',
   },

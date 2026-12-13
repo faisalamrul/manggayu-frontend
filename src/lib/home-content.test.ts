@@ -33,6 +33,15 @@ describe('home content', () => {
     expect(getHomeSection('faq')?.trustItems).toBeUndefined();
   });
 
+  it('gives every trust item an icon', () => {
+    expect(getHomeSection('trust-strip')?.trustItems?.map((item) => item.icon)).toEqual([
+      'mango',
+      'package',
+      'leaf',
+      'chat',
+    ]);
+  });
+
   it('links every displayed Product to its catalog anchor', () => {
     expect(['manisan-mangga', 'pie-mangga'].map(getHomeProductHref)).toEqual([
       '/produk#manisan-mangga',
