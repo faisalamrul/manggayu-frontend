@@ -24,6 +24,7 @@ import { buildProductItemList } from '@/lib/structured-data';
 
 const products = getAvailableProducts();
 const homeH1 = getHomeHeadings().find((heading) => heading.level === 1);
+const [h1Lead = '', h1Tail = ''] = homeH1?.text.split(' — ') ?? [];
 const trustItems = getHomeSection('trust-strip')?.trustItems;
 if (!trustItems) throw new Error('Home trust strip section is missing its items');
 const heroBackgrounds = [heroBackground, heroBackground2, heroBackground3];
@@ -188,7 +189,12 @@ const contactUrl = generalInquiryUrl('Halo Manggayu, saya mau bertanya.');
       {homeH1 && (
         <div class="mx-auto max-w-6xl px-4 pb-8 pt-6 sm:px-6">
           <h1 class="max-w-4xl font-serif text-3xl font-bold leading-tight text-forest-green sm:text-4xl lg:text-5xl">
-            {homeH1.text}
+            {h1Lead}
+            {h1Tail && (
+              <span class="mt-1 block text-lg font-normal leading-snug text-forest-green/75 sm:text-xl lg:text-2xl">
+                — {h1Tail}
+              </span>
+            )}
           </h1>
         </div>
       )}
