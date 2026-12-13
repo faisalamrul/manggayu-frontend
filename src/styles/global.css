@@ -36,7 +36,7 @@
      ever fully transparent to a crawler. */
   @media (prefers-reduced-motion: no-preference) {
     html.reveal-enabled [data-reveal] {
-      transform: translateY(2rem);
+      transform: translateY(3rem);
       transition: transform 600ms ease-out;
     }
 
