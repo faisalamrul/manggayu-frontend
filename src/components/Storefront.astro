@@ -206,20 +206,25 @@ const contactUrl = generalInquiryUrl('Halo Manggayu, saya mau bertanya.');
   <!-- Trust strip -->
   <section id="a-trust-strip" class="max-w-6xl mx-auto px-4 sm:px-6 py-5">
     <h2 class="sr-only">Keunggulan Manggayu</h2>
-    <ul data-reveal class="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
-      {trustItems.map(({ icon, title, description }) => (
-        <li class="group flex items-center gap-3 rounded-2xl border border-forest-green/10 bg-white p-3.5 transition-colors hover:border-forest-green/25 sm:flex-col sm:items-start sm:gap-3 sm:p-5">
-          <span class="grid h-10 w-10 shrink-0 place-items-center text-forest-green">
-            <TrustIcon name={icon} class="h-5 w-5" />
-          </span>
-          <div class="min-w-0">
+    <ul data-reveal class="grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-0 lg:gap-y-0">
+      {trustItems.map(({ icon, title, description }, index) => (
+        <li
+          class:list={[
+            'lg:px-6',
+            index > 0 && 'lg:border-l lg:border-forest-green/15',
+            index === 0 && 'lg:pl-0',
+            index === trustItems.length - 1 && 'lg:pr-0',
+          ]}
+        >
+          <div class="flex flex-col items-start gap-2 text-terracotta sm:flex-row sm:items-center">
+            <TrustIcon name={icon} class="h-5 w-5 shrink-0" />
             <h3 class="font-serif text-sm font-bold leading-snug text-forest-green sm:text-base">
               {title}
             </h3>
-            <p class="mt-0.5 text-xs leading-relaxed text-ink-dark/70 sm:mt-1 sm:text-sm">
-              {description}
-            </p>
           </div>
+          <p class="mt-1.5 text-xs leading-relaxed text-ink-dark/70 sm:text-sm">
+            {description}
+          </p>
         </li>
       ))}
     </ul>
