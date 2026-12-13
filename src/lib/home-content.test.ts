@@ -15,7 +15,7 @@ describe('home content', () => {
 
     expect(h1s).toHaveLength(1);
     expect(h1s.map((heading) => heading.text)).toEqual([
-      'Manggayu — Oleh-Oleh Mangga Asli Indramayu',
+      'Manggayu Oleh-Oleh Mangga Asli Indramayu',
     ]);
   });
 

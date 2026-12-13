@@ -52,7 +52,7 @@ const HOME_TRUST_ITEMS: readonly TrustItem[] = [
 export const HOME_SECTIONS: readonly HomeSection[] = [
   {
     id: 'hero',
-    heading: { level: 1, text: 'Manggayu — Oleh-Oleh Mangga Asli Indramayu' },
+    heading: { level: 1, text: 'Manggayu Oleh-Oleh Mangga Asli Indramayu' },
   },
   { id: 'trust-strip', trustItems: HOME_TRUST_ITEMS },
   { id: 'produk' },
