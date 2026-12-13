@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getHomeHeadings, getHomeSection, getHomeSectionIds } from './home-content';
+import { HOME_SECTIONS, getHomeHeadings, getHomeSection } from './home-content';
 
 describe('home content', () => {
   it('exposes exactly one H1 with the agreed copy', () => {
@@ -12,7 +12,7 @@ describe('home content', () => {
   });
 
   it('places the trust strip directly after the hero with four claims', () => {
-    const ids = getHomeSectionIds();
+    const ids = HOME_SECTIONS.map((section) => section.id);
 
     expect(ids.indexOf('trust-strip')).toBe(ids.indexOf('hero') + 1);
     expect(getHomeSection('trust-strip')?.trustItems?.map((item) => item.title)).toEqual([

@@ -18,7 +18,7 @@ export interface HomeSection {
   trustItems?: readonly TrustItem[];
 }
 
-export const HOME_TRUST_ITEMS: readonly TrustItem[] = [
+const HOME_TRUST_ITEMS: readonly TrustItem[] = [
   {
     title: '100% Mangga Asli',
     description: 'Dipetik dari kebun mitra petani Indramayu.',
@@ -52,8 +52,4 @@ export function getHomeHeadings(): readonly HomeHeading[] {
 
 export function getHomeSection(id: HomeSectionId): HomeSection | undefined {
   return HOME_SECTIONS.find((section) => section.id === id);
-}
-
-export function getHomeSectionIds(): readonly HomeSectionId[] {
-  return HOME_SECTIONS.map((section) => section.id);
 }
